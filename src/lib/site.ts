@@ -1,0 +1,66 @@
+import { siteMeta } from '@/lib/siteMeta';
+
+export interface NavLinkItem {
+  label: string;
+  href: string;
+}
+
+export interface FooterLinkGroup {
+  title: string;
+  links: NavLinkItem[];
+}
+
+const rawSellerWhatsApp = import.meta.env.VITE_SELLER_WHATSAPP?.trim();
+export const SELLER_WHATSAPP =
+  rawSellerWhatsApp && rawSellerWhatsApp.length > 0
+    ? rawSellerWhatsApp.replace(/[\s+()-]/g, '')
+    : '971XXXXXXXXX';
+
+const rawAdminPasscode = import.meta.env.VITE_ADMIN_PASSCODE?.trim();
+export const ADMIN_PASSCODE =
+  rawAdminPasscode && rawAdminPasscode.length > 0 ? rawAdminPasscode : 'changeme';
+
+export const isDefaultAdminPasscode = ADMIN_PASSCODE === 'changeme';
+export const isPlaceholderWhatsApp =
+  SELLER_WHATSAPP.includes('X') || !/^\d{8,15}$/.test(SELLER_WHATSAPP);
+export const isDemoMode = isPlaceholderWhatsApp;
+
+export const PRICE_ON_REQUEST_LABEL = 'Price on request';
+
+export const siteConfig = {
+  ...siteMeta,
+  navLinks: [
+    { label: 'Home', href: '/' },
+    { label: 'About Us', href: '/about' },
+    { label: 'Products', href: '/products' },
+    { label: 'Wholesale', href: '/contact?topic=wholesale' },
+    { label: 'Contact Us', href: '/contact' },
+  ] satisfies NavLinkItem[],
+  footerGroups: [
+    {
+      title: 'Company',
+      links: [
+        { label: 'About Us', href: '/about' },
+        { label: 'Quality Process', href: '/about#process' },
+        { label: 'Wholesale & Trade', href: '/contact?topic=wholesale' },
+        { label: 'Seller Admin', href: '/admin' },
+      ],
+    },
+    {
+      title: 'Catalog',
+      links: [
+        { label: 'All Products', href: '/products' },
+        { label: 'Request Price List', href: '/contact?topic=price-list' },
+        { label: 'Trade-In Inquiry', href: '/contact?topic=trade-in' },
+      ],
+    },
+    {
+      title: 'Support',
+      links: [
+        { label: 'Contact Us', href: '/contact' },
+        { label: 'Terms of Service', href: '/terms' },
+        { label: 'Return Policy', href: '/returns' },
+      ],
+    },
+  ] satisfies FooterLinkGroup[],
+} as const;

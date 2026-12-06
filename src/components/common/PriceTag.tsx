@@ -1,0 +1,30 @@
+import { PRICE_ON_REQUEST_LABEL } from '@/lib/site';
+import { cn } from '@/lib/utils';
+
+export interface PriceTagProps {
+  label?: string;
+  size?: 'sm' | 'md' | 'lg';
+  className?: string;
+}
+
+/**
+ * Displays "Price on request" consistently across product cards, Quick View, and detail views.
+ */
+export function PriceTag({
+  label = PRICE_ON_REQUEST_LABEL,
+  size = 'md',
+  className,
+}: PriceTagProps) {
+  return (
+    <div className={cn('flex flex-wrap items-center gap-2', className)}>
+      <span
+        className={cn(
+          'inline-flex items-center rounded-pill border border-lime/35 bg-surface-raised px-2.5 py-0.5 font-semibold text-lime',
+          size === 'lg' ? 'px-3.5 py-1 text-base' : size === 'sm' ? 'text-xs' : 'text-sm',
+        )}
+      >
+        {label}
+      </span>
+    </div>
+  );
+}
