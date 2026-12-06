@@ -2,6 +2,11 @@ export { BrandLogo, type BrandLogoProps } from './BrandLogo';
 export { EmptyState, type EmptyStateProps } from './EmptyState';
 export { FilterSidebar, type FilterSidebarProps } from './FilterSidebar';
 export {
+  HeroProductShowcase,
+  type HeroProductShowcaseProps,
+  type HeroShowcaseItem,
+} from './HeroProductShowcase';
+export {
   MobileFilterSheet,
   type MobileFilterSheetProps,
 } from './MobileFilterSheet';
