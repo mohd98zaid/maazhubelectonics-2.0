@@ -6,6 +6,7 @@ export {
   type HeroProductShowcaseProps,
   type HeroShowcaseItem,
 } from './HeroProductShowcase';
+export { HeroPromoSlot, type HeroPromoSlotProps } from './HeroPromoSlot';
 export {
   MobileFilterSheet,
   type MobileFilterSheetProps,

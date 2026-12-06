@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   ArrowRight,
-  ArrowUpRight,
   Building2,
   CheckCircle2,
   Clock,
@@ -14,8 +13,8 @@ import {
 import { Link, useNavigate } from 'react-router-dom';
 import {
   HeroProductShowcase,
+  HeroPromoSlot,
   PageMeta,
-  PriceTag,
   ProductCard,
   ProductGridSkeleton,
   QuickViewDialog,
@@ -28,7 +27,6 @@ import { Input } from '@/components/ui/input';
 import { PRICE_ON_REQUEST_LABEL, siteConfig } from '@/lib/site';
 import { useToast } from '@/lib/toastContext';
 import { useCatalog } from '@/lib/useCatalog';
-import { cn } from '@/lib/utils';
 import { openGeneralWhatsApp, openQuoteRequestWhatsApp } from '@/lib/whatsapp';
 import type { Product } from '@/types/store';
 
@@ -87,8 +85,6 @@ export function HomePage() {
     products.find((item) => item.id === 'mh-lns-001') ?? products[1];
   const promoConsole =
     products.find((item) => item.id === 'mh-con-001') ?? products[2];
-  const promoRetro =
-    products.find((item) => item.id === 'mh-cam-004') ?? products[3];
 
   const heroItems: HeroShowcaseItem[] = useMemo(() => {
     const list: HeroShowcaseItem[] = [];
@@ -97,6 +93,7 @@ export function HomePage() {
         id: heroProduct.id,
         title: heroProduct.name,
         subtitle: `${heroProduct.brand} • Cameras`,
+        specs: heroProduct.shortSpecs,
         image: './images/products/hero-gear.jpg',
         href: `/products/${heroProduct.id}`,
       });
@@ -106,6 +103,7 @@ export function HomePage() {
         id: promoLens.id,
         title: promoLens.name,
         subtitle: `${promoLens.brand} • Optics`,
+        specs: promoLens.shortSpecs,
         image: promoLens.images[0] ?? './images/products/lens-prime-black.jpg',
         href: `/products/${promoLens.id}`,
       });
@@ -115,35 +113,57 @@ export function HomePage() {
         id: promoConsole.id,
         title: promoConsole.name,
         subtitle: `${promoConsole.brand} • Gaming`,
+        specs: promoConsole.shortSpecs,
         image: promoConsole.images[0] ?? './images/products/console-ps-tower.jpg',
         href: `/products/${promoConsole.id}`,
       });
     }
-    if (promoRetro) {
-      list.push({
-        id: promoRetro.id,
-        title: promoRetro.name,
-        subtitle: `${promoRetro.brand} • Mirrorless`,
-        image: promoRetro.images[0] ?? './images/products/cam-retro-silver.jpg',
-        href: `/products/${promoRetro.id}`,
-      });
-    }
     return list;
-  }, [heroProduct, promoLens, promoConsole, promoRetro]);
+  }, [heroProduct, promoLens, promoConsole]);
 
-  const [heroIndex, setHeroIndex] = useState(0);
+  const [heroRotation, setHeroRotation] = useState<{
+    index: number;
+    prevIndex: number | null;
+    tick: number;
+  }>({ index: 0, prevIndex: null, tick: 0 });
   const [heroPaused, setHeroPaused] = useState(false);
+
+  const selectHeroIndex = useCallback(
+    (nextIndex: number) => {
+      if (heroItems.length <= 1) return;
+      const total = heroItems.length;
+      const wrapped = ((nextIndex % total) + total) % total;
+      setHeroRotation((prev) =>
+        prev.index === wrapped
+          ? prev
+          : { index: wrapped, prevIndex: prev.index, tick: prev.tick + 1 },
+      );
+    },
+    [heroItems.length],
+  );
 
   useEffect(() => {
     if (heroPaused || heroItems.length <= 1) return;
+    const total = heroItems.length;
     const timer = window.setInterval(() => {
-      setHeroIndex((prev) => (prev + 1) % heroItems.length);
+      setHeroRotation((prev) => ({
+        index: (prev.index + 1) % total,
+        prevIndex: prev.index,
+        tick: prev.tick + 1,
+      }));
     }, 3500);
     return () => window.clearInterval(timer);
   }, [heroPaused, heroItems.length]);
 
-  const activeHeroItem =
-    heroItems.length > 0 ? heroItems[heroIndex % heroItems.length] : undefined;
+  const getSlotItem = (slotOffset: number, idx: number | null) => {
+    if (idx === null || heroItems.length === 0) return null;
+    return heroItems[(idx + slotOffset) % heroItems.length];
+  };
+
+  const slot1Current = getSlotItem(1, heroRotation.index);
+  const slot1Exiting = getSlotItem(1, heroRotation.prevIndex);
+  const slot2Current = getSlotItem(2, heroRotation.index);
+  const slot2Exiting = getSlotItem(2, heroRotation.prevIndex);
 
   const featuredProducts = products.slice(0, 4);
 
@@ -253,8 +273,10 @@ export function HomePage() {
               <div className="mt-4">
                 <HeroProductShowcase
                   items={heroItems}
-                  activeIndex={heroIndex}
-                  onSelectIndex={setHeroIndex}
+                  activeIndex={heroRotation.index}
+                  prevIndex={heroRotation.prevIndex}
+                  turnTick={heroRotation.tick}
+                  onSelectIndex={selectHeroIndex}
                   onPauseChange={setHeroPaused}
                 />
               </div>
@@ -315,85 +337,35 @@ export function HomePage() {
               <div className="mt-6 shrink-0 lg:mt-0">
                 <HeroProductShowcase
                   items={heroItems}
-                  activeIndex={heroIndex}
-                  onSelectIndex={setHeroIndex}
+                  activeIndex={heroRotation.index}
+                  prevIndex={heroRotation.prevIndex}
+                  turnTick={heroRotation.tick}
+                  onSelectIndex={selectHeroIndex}
                   onPauseChange={setHeroPaused}
                 />
               </div>
             ) : null}
           </div>
 
-          <div className="grid gap-5 md:col-span-4">
-            {promoLens ? (
-              <Link
-                to={`/products/${promoLens.id}`}
-                onMouseEnter={() => {
-                  const idx = heroItems.findIndex((item) => item.id === promoLens.id);
-                  if (idx >= 0) setHeroIndex(idx);
-                }}
-                className={cn(
-                  'group flex items-center justify-between gap-4 rounded-card-lg border bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                  activeHeroItem?.id === promoLens.id
-                    ? 'border-lime shadow-sm'
-                    : 'border-border',
-                )}
-              >
-                <div className="space-y-2">
-                  <p className="text-h3 font-semibold text-text-primary transition-colors group-hover:text-lime">
-                    {promoLens.name}
-                  </p>
-                  <p className="text-caption text-text-secondary">
-                    {promoLens.shortSpecs}
-                  </p>
-                  <PriceTag size="sm" />
-                </div>
-                <div className="relative shrink-0">
-                  <img
-                    src={promoLens.images[0]}
-                    alt={promoLens.name}
-                    className="size-24 rounded-input border border-border object-cover"
-                  />
-                  <span className="mt-2 flex justify-end text-text-secondary transition-colors group-hover:text-lime">
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
+          <div className="grid grid-rows-2 gap-5 md:col-span-4">
+            {slot1Current ? (
+              <HeroPromoSlot
+                currentItem={slot1Current}
+                exitingItem={slot1Exiting}
+                turnTick={heroRotation.tick}
+                stagger={1}
+                onPauseChange={setHeroPaused}
+              />
             ) : null}
 
-            {promoConsole ? (
-              <Link
-                to={`/products/${promoConsole.id}`}
-                onMouseEnter={() => {
-                  const idx = heroItems.findIndex((item) => item.id === promoConsole.id);
-                  if (idx >= 0) setHeroIndex(idx);
-                }}
-                className={cn(
-                  'group flex items-center justify-between gap-4 rounded-card-lg border bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                  activeHeroItem?.id === promoConsole.id
-                    ? 'border-lime shadow-sm'
-                    : 'border-border',
-                )}
-              >
-                <div className="space-y-2">
-                  <p className="text-h3 font-semibold text-text-primary transition-colors group-hover:text-lime">
-                    Gaming &amp; Consoles
-                  </p>
-                  <p className="text-caption text-text-secondary">
-                    {promoConsole.name}
-                  </p>
-                  <PriceTag size="sm" />
-                </div>
-                <div className="relative shrink-0">
-                  <img
-                    src={promoConsole.images[0]}
-                    alt={promoConsole.name}
-                    className="size-24 rounded-input border border-border object-cover"
-                  />
-                  <span className="mt-2 flex justify-end text-text-secondary transition-colors group-hover:text-lime">
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
+            {slot2Current ? (
+              <HeroPromoSlot
+                currentItem={slot2Current}
+                exitingItem={slot2Exiting}
+                turnTick={heroRotation.tick}
+                stagger={2}
+                onPauseChange={setHeroPaused}
+              />
             ) : null}
           </div>
         </section>

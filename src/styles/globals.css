@@ -175,3 +175,50 @@
     -moz-osx-font-smoothing: grayscale;
   }
 }
+
+@keyframes hero-dice-in {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-72deg) translateY(28px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+@keyframes hero-dice-out {
+  0% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(900px) rotateX(72deg) translateY(-28px) scale(0.92);
+  }
+}
+
+.animate-dice-in {
+  animation: hero-dice-in 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center center;
+}
+
+.animate-dice-out {
+  animation: hero-dice-out 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center center;
+}
+
+.animate-dice-delay-1 {
+  animation-delay: 90ms;
+}
+
+.animate-dice-delay-2 {
+  animation-delay: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dice-in,
+  .animate-dice-out {
+    animation: none;
+  }
+}

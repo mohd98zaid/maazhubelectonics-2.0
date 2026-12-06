@@ -7,6 +7,7 @@ export interface HeroShowcaseItem {
   id: string;
   title: string;
   subtitle: string;
+  specs: string;
   image: string;
   href: string;
 }
@@ -14,29 +15,38 @@ export interface HeroShowcaseItem {
 export interface HeroProductShowcaseProps {
   items: HeroShowcaseItem[];
   activeIndex: number;
+  prevIndex: number | null;
+  turnTick: number;
   onSelectIndex: (index: number) => void;
   onPauseChange?: (paused: boolean) => void;
   className?: string;
 }
 
 /**
- * Smooth crossfade + zoom-settle product spotlight carousel for the main Hero section.
+ * 3D dice-roll product spotlight carousel for the main Hero slot.
  */
 export function HeroProductShowcase({
   items,
   activeIndex,
+  prevIndex,
+  turnTick,
   onSelectIndex,
   onPauseChange,
   className,
 }: HeroProductShowcaseProps) {
   if (items.length === 0) return null;
 
-  const safeIndex = ((activeIndex % items.length) + items.length) % items.length;
+  const total = items.length;
+  const safeIndex = ((activeIndex % total) + total) % total;
   const currentItem = items[safeIndex];
-  const hasMultiple = items.length > 1;
+  const exitingItem =
+    turnTick > 0 && prevIndex !== null
+      ? items[((prevIndex % total) + total) % total]
+      : null;
+  const hasMultiple = total > 1;
 
   const handleStep = (delta: number) => {
-    onSelectIndex((safeIndex + delta + items.length) % items.length);
+    onSelectIndex((safeIndex + delta + total) % total);
   };
 
   return (
@@ -53,39 +63,43 @@ export function HeroProductShowcase({
       aria-roledescription="carousel"
       aria-label="Featured equipment spotlight"
     >
-      <div className="relative h-60 w-full sm:h-68 lg:h-72 lg:w-88">
-        {items.map((item, idx) => {
-          const isActive = idx === safeIndex;
-          return (
-            <Link
-              key={item.id}
-              to={item.href}
-              tabIndex={isActive ? 0 : -1}
-              aria-hidden={!isActive}
-              className={cn(
-                'absolute inset-0 block size-full transition-all duration-700 ease-out motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                isActive
-                  ? 'z-10 scale-100 opacity-100'
-                  : 'pointer-events-none z-0 scale-105 opacity-0',
-              )}
-            >
-              <img
-                src={item.image}
-                alt={item.title}
-                className="size-full object-cover"
-              />
-            </Link>
-          );
-        })}
+      <div className="relative h-60 w-full overflow-hidden sm:h-68 lg:h-72 lg:w-88">
+        {exitingItem && exitingItem.id !== currentItem.id ? (
+          <div
+            key={`hero-out-${turnTick}-${exitingItem.id}`}
+            aria-hidden="true"
+            className="animate-dice-out pointer-events-none absolute inset-0 z-10 size-full"
+          >
+            <img
+              src={exitingItem.image}
+              alt=""
+              className="size-full object-cover"
+            />
+          </div>
+        ) : null}
 
-        {/* Dark bottom gradient overlay for legible product caption */}
+        <Link
+          key={`hero-in-${turnTick}-${currentItem.id}`}
+          to={currentItem.href}
+          className={cn(
+            'absolute inset-0 z-20 block size-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            turnTick > 0 && 'animate-dice-in',
+          )}
+        >
+          <img
+            src={currentItem.image}
+            alt={currentItem.title}
+            className="size-full object-cover"
+          />
+        </Link>
+
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-t from-bg/95 via-bg/70 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-28 bg-gradient-to-t from-bg/95 via-bg/70 to-transparent"
         />
 
         {hasMultiple ? (
-          <div className="absolute top-3 right-3 z-30 flex items-center gap-1.5">
+          <div className="absolute top-3 right-3 z-40 flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => handleStep(-1)}
@@ -105,11 +119,10 @@ export function HeroProductShowcase({
           </div>
         ) : null}
 
-        {/* Active Item Caption + Turn-by-Turn Indicators */}
-        <div className="absolute inset-x-0 bottom-0 z-30 flex items-end justify-between gap-3 p-3.5 sm:p-4">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40 flex items-end justify-between gap-3 p-3.5 sm:p-4">
           <Link
             to={currentItem.href}
-            className="min-w-0 space-y-0.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="pointer-events-auto min-w-0 space-y-0.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <p className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-lime">
               <span>{currentItem.subtitle}</span>
@@ -125,7 +138,7 @@ export function HeroProductShowcase({
 
           {hasMultiple ? (
             <div
-              className="flex shrink-0 items-center gap-1.5 pb-1"
+              className="pointer-events-auto flex shrink-0 items-center gap-1.5 pb-1"
               role="group"
               aria-label="Select spotlight product"
             >
