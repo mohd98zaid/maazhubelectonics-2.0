@@ -2,9 +2,9 @@ export const siteMeta = {
   name: 'Maaz Hub Electronics Trading LLC',
   shortName: 'Maaz Hub',
   domain: 'maazhubelectonics.com',
-  tagline: 'Global B2B Cameras, Optics & Electronics Trading.',
+  tagline: 'Cameras, Optics & Gaming Gear — UAE & GCC.',
   description:
-    'Maaz Hub Electronics Trading LLC — Trusted UAE B2B wholesale & trading partner for cameras, lenses, gaming consoles, and accessories. All items price on request via WhatsApp.',
+    'Maaz Hub Electronics Trading LLC — Verified cameras, lenses, gaming consoles, and accessories across the UAE and GCC. Price on request & product on demand via WhatsApp.',
   supportEmail: 'support@maazhubelectonics.com',
   location: 'Dubai, UAE',
 } as const;

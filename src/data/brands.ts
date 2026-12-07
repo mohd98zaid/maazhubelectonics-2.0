@@ -36,7 +36,7 @@ export const SPOTLIGHT_BRANDS: readonly SpotlightBrand[] = [
     monogram: 'SONY',
     sectorLabel: 'Imaging · Audio · Gaming',
     description:
-      'From Alpha mirrorless cameras and G Master optics to pro audio and PlayStation ecosystems — high-velocity global B2B demand.',
+      'From Alpha mirrorless cameras and G Master optics to pro audio and PlayStation systems — trusted demand across the UAE and GCC.',
     tags: ['Imaging', 'Audio', 'Gaming'],
     catalogBrand: 'Sony',
   },
@@ -45,7 +45,7 @@ export const SPOTLIGHT_BRANDS: readonly SpotlightBrand[] = [
     monogram: 'FUJIFILM',
     sectorLabel: 'Cameras · Instant',
     description:
-      'X-Series mirrorless bodies, GFX medium-format rigs, and Instax instant cameras stocked for studios and wholesale partners.',
+      'X-Series mirrorless bodies, GFX medium-format rigs, and Instax instant cameras stocked for creators and studios in the UAE and GCC.',
     tags: ['Cameras', 'Mirrorless', 'Instant'],
     catalogBrand: 'Fujifilm',
   },
@@ -62,7 +62,7 @@ export const SPOTLIGHT_BRANDS: readonly SpotlightBrand[] = [
     monogram: 'CLICKS',
     sectorLabel: 'Mobile Accessories',
     description:
-      'Tactile physical keyboard cases turning modern smartphones into mobile productivity rigs for creators and resellers.',
+      'Tactile physical keyboard cases turning modern smartphones into mobile productivity rigs for creators across the UAE and GCC.',
     tags: ['Accessories', 'Mobile'],
   },
 ] as const;
@@ -226,28 +226,13 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
   },
 ] as const;
 
-export const EXPORT_MARKETS: readonly string[] = [
-  'UAE',
-  'Saudi Arabia',
-  'Kuwait',
+export const SERVICE_REGIONS: readonly string[] = [
+  'Dubai, UAE',
+  'Abu Dhabi, UAE',
+  'Sharjah & Northern Emirates',
+  'Saudi Arabia (KSA)',
   'Qatar',
+  'Kuwait',
   'Oman',
   'Bahrain',
-  'Egypt',
-  'Kenya',
-  'Nigeria',
-  'South Africa',
-  'Tanzania',
-  'Ghana',
-  'Kazakhstan',
-  'Uzbekistan',
-  'Azerbaijan',
-  'Georgia',
-  'India',
-  'Singapore',
-  'Hong Kong',
-  'Australia',
-  'United Kingdom',
-  'Germany',
-  '+ 30 More',
 ] as const;

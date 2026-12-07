@@ -20,8 +20,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
   BRAND_SECTORS,
-  EXPORT_MARKETS,
   PORTFOLIO_BRANDS,
+  SERVICE_REGIONS,
   SPOTLIGHT_BRANDS,
   type BrandSector,
 } from '@/data/brands';
@@ -35,15 +35,15 @@ import { cn } from '@/lib/utils';
 import { openGeneralWhatsApp } from '@/lib/whatsapp';
 
 const HERO_STATS = [
-  { value: `${PORTFOLIO_BRANDS.length}+`, label: 'Global Brands' },
-  { value: '50+', label: 'Export Markets' },
-  { value: 'B2B', label: 'Wholesale & Trade' },
+  { value: `${PORTFOLIO_BRANDS.length}+`, label: 'Carried Brands' },
+  { value: 'UAE & GCC', label: 'Service Region' },
+  { value: 'On Demand', label: 'Custom Sourcing' },
   { value: '24h', label: 'Quote Turnaround' },
 ] as const;
 
 /**
- * Modern wholesale brand portfolio page inspired by whizzfze.com/our-brands/
- * featuring spotlight brands, all 24+ carried brands, global export reach, and sourcing CTAs.
+ * Modern brand portfolio page for Maaz Hub Electronics Trading LLC
+ * serving UAE & GCC customers with spotlight brands, 24+ carried lines, and custom sourcing.
  */
 export function BrandsPage() {
   const { showToast } = useToast();
@@ -80,7 +80,7 @@ export function BrandsPage() {
     <PageShell>
       <PageMeta
         title={`Our Brands — ${siteConfig.name}`}
-        description={`Explore ${PORTFOLIO_BRANDS.length}+ global electronics, camera, audio, and gaming brands supplied by ${siteConfig.name}. ${PRICE_ON_REQUEST_LABEL}.`}
+        description={`Explore ${PORTFOLIO_BRANDS.length}+ leading camera, audio, gaming, and tech brands supplied across the UAE & GCC by ${siteConfig.name}. ${PRICE_ON_REQUEST_LABEL}.`}
       />
 
       <div className="mx-auto max-w-7xl space-y-14 px-4 py-6 sm:px-6 md:py-10">
@@ -93,16 +93,16 @@ export function BrandsPage() {
             <div className="min-w-0 space-y-4 lg:col-span-7">
               <Badge className="h-auto min-h-6 max-w-full whitespace-normal py-1 text-left leading-snug">
                 <Sparkles className="shrink-0" aria-hidden="true" />
-                <span>{siteConfig.name} &middot; Wholesale Portfolio</span>
+                <span>{siteConfig.name} &middot; UAE &amp; GCC</span>
               </Badge>
 
               <h1 className="text-h1 font-bold tracking-tight text-text-primary sm:text-display">
-                Trusted Global Brands,{' '}
-                <span className="text-lime">All in One Place.</span>
+                Trusted Tech Brands,{' '}
+                <span className="text-lime">UAE &amp; GCC Delivery.</span>
               </h1>
 
               <p className="text-body leading-relaxed text-text-secondary">
-                We supply {PORTFOLIO_BRANDS.length}+ world-class camera, audio, gaming, smart tech, and appliance brands from approved regional hubs to B2B partners across the UAE and 50+ export destinations.
+                We supply {PORTFOLIO_BRANDS.length}+ leading camera, audio, gaming, smart tech, and appliance brands across the UAE and GCC — {PRICE_ON_REQUEST_LABEL.toLowerCase()} &amp; {PRODUCT_ON_DEMAND_LABEL.toLowerCase()}.
               </p>
 
               <div className="flex flex-wrap gap-3 pt-1">
@@ -123,11 +123,11 @@ export function BrandsPage() {
                   variant="outline"
                   size="lg"
                   onClick={() =>
-                    handleWhatsAppEnquiry('wholesale brand pricing list')
+                    handleWhatsAppEnquiry('UAE & GCC quote inquiry')
                   }
                 >
                   <MessageCircle aria-hidden="true" />
-                  Get Wholesale Price
+                  Request Price Quote
                 </Button>
               </div>
             </div>
@@ -161,7 +161,7 @@ export function BrandsPage() {
               </h2>
             </div>
             <p className="text-body text-text-secondary">
-              Core brands we supply in depth — backed by serial inspection and dedicated B2B allocation.
+              Core brands we supply across the UAE and GCC — backed by serial inspection and quick quote turnaround.
             </p>
           </div>
 
@@ -218,8 +218,9 @@ export function BrandsPage() {
                     <Button
                       type="button"
                       size="sm"
+                      className="min-h-11 rounded-pill"
                       onClick={() =>
-                        handleWhatsAppEnquiry(`${brand.name} wholesale pricing`)
+                        handleWhatsAppEnquiry(`${brand.name} pricing and availability`)
                       }
                     >
                       <MessageCircle aria-hidden="true" />
@@ -232,32 +233,32 @@ export function BrandsPage() {
           </div>
         </section>
 
-        {/* Mid-Page Wholesale Pricing Callout */}
+        {/* Mid-Page Pricing Callout */}
         <section
-          aria-label="Wholesale price list inquiry"
+          aria-label="Direct price quote inquiry"
           className="flex flex-col justify-between gap-5 rounded-card-lg border border-border bg-surface p-6 sm:flex-row sm:items-center sm:p-8"
         >
           <div className="min-w-0 space-y-1.5">
             <p className="inline-flex items-center gap-2 text-caption font-semibold uppercase tracking-wide text-lime">
               <Clock className="size-4" aria-hidden="true" />
-              B2B Trading Desk &middot; 24h Turnaround
+              UAE &amp; GCC Trading Desk &middot; 24h Turnaround
             </p>
             <h2 className="text-h2 font-bold text-text-primary">
-              Looking for Wholesale Pricing?
+              Looking for Pricing or Availability?
             </h2>
             <p className="text-body text-text-secondary">
-              Send us your brand, model, and estimated quantity — our Dubai team replies with current trade quotes.
+              Send us your brand, model, and Emirates / GCC delivery location — our team replies within 24 hours.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
             <Button
               type="button"
               onClick={() =>
-                handleWhatsAppEnquiry('wholesale brand price list')
+                handleWhatsAppEnquiry('UAE & GCC quote and availability')
               }
             >
               <MessageCircle aria-hidden="true" />
-              WhatsApp for Price List
+              WhatsApp for Quote
             </Button>
             <Button asChild variant="outline">
               <a href={`mailto:${siteConfig.supportEmail}`}>
@@ -282,7 +283,7 @@ export function BrandsPage() {
                 </h2>
               </div>
               <p className="text-body text-text-secondary">
-                Authorized &amp; genuine wholesale lines — tap any brand to request availability or pricing.
+                Genuine hardware across {PORTFOLIO_BRANDS.length} brands — tap any brand to request availability, price on request, or product on demand.
               </p>
             </div>
 
@@ -387,7 +388,7 @@ export function BrandsPage() {
                       className="min-h-11 flex-1 rounded-pill text-xs sm:min-h-9"
                       onClick={() =>
                         handleWhatsAppEnquiry(
-                          `${brand.name} wholesale pricing and availability`,
+                          `${brand.name} pricing and availability`,
                         )
                       }
                     >
@@ -417,7 +418,7 @@ export function BrandsPage() {
           )}
         </section>
 
-        {/* Global Export Reach */}
+        {/* UAE & GCC Service Regions */}
         <section
           id="markets"
           aria-labelledby="markets-heading"
@@ -426,31 +427,26 @@ export function BrandsPage() {
           <div className="space-y-2">
             <Badge variant="outline">
               <Globe2 aria-hidden="true" />
-              Global Reach
+              Service Region
             </Badge>
             <h2
               id="markets-heading"
               className="text-h2 font-bold text-text-primary"
             >
-              Supplying Across the UAE &amp; 50+ Countries
+              Serving the UAE &amp; GCC Exclusively
             </h2>
             <p className="max-w-2xl text-body text-text-secondary">
-              From our Dubai trading hub, we coordinate air freight, sea cargo, and insured UAE courier dispatch for B2B buyers worldwide.
+              From our Dubai trading base, we handle courier dispatch across all Emirates and insured regional shipping across the GCC.
             </p>
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {EXPORT_MARKETS.map((market) => (
+            {SERVICE_REGIONS.map((region) => (
               <span
-                key={market}
-                className={cn(
-                  'rounded-pill border px-3 py-1 text-caption font-medium',
-                  market.startsWith('+')
-                    ? 'border-lime/50 bg-surface-raised text-lime'
-                    : 'border-border bg-surface-raised text-text-primary',
-                )}
+                key={region}
+                className="rounded-pill border border-border bg-surface-raised px-3.5 py-1.5 text-caption font-medium text-text-primary"
               >
-                {market}
+                {region}
               </span>
             ))}
           </div>
@@ -470,7 +466,7 @@ export function BrandsPage() {
               Can&apos;t Find a Specific Brand or Model?
             </h2>
             <p className="text-body text-text-secondary">
-              Our sourcing network expands weekly. Share any brand, SKU, or quantity and we source products directly on demand.
+              Share any brand, SKU, or model and our team will check availability on demand across the UAE and GCC.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">

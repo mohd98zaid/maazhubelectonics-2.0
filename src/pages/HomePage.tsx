@@ -39,7 +39,7 @@ const QUALITY_STEPS = [
     step: 'STEP 01',
     title: 'Direct Sourcing',
     description:
-      'Authorized distributors and verified trade partners for cameras, optics, and gaming hardware.',
+      'Verified trading partners and authorized channels for cameras, optics, and gaming hardware.',
   },
   {
     step: 'STEP 02',
@@ -49,17 +49,17 @@ const QUALITY_STEPS = [
   },
   {
     step: 'STEP 03',
-    title: 'Sealed B2B Logistics',
+    title: 'UAE & GCC Logistics',
     description:
-      'Carefully packed air, courier, and local UAE fulfillment with transparent quote confirmation.',
+      'Carefully packed same-day UAE courier and insured GCC shipping across neighboring Gulf states.',
   },
 ] as const;
 
 const PARTNER_GROUPS = [
-  'Retailers & Resellers',
-  'Production & Rental Studios',
-  'Corporate Procurement',
-  'Regional Distributors',
+  'Photographers & Filmmakers',
+  'Production Studios',
+  'Gaming Enthusiasts',
+  'UAE & GCC Corporate Buyers',
 ] as const;
 
 /**
@@ -221,10 +221,10 @@ export function HomePage() {
             <div className="space-y-3">
               <Badge>
                 <Sparkles aria-hidden="true" />
-                {siteConfig.location} &middot; B2B Trading
+                UAE &amp; GCC Trading
               </Badge>
               <h1 className="text-h2 font-bold leading-tight text-text-primary">
-                Wholesale Cameras, Optics &amp; Gaming Hardware.
+                Cameras, Optics &amp; Gaming Hardware.
               </h1>
               <p className="text-caption leading-relaxed text-text-secondary">
                 {siteConfig.name} supplies inspected imaging and gaming gear.{' '}
@@ -277,7 +277,7 @@ export function HomePage() {
             <div className="z-10 max-w-lg space-y-4">
               <Badge>
                 <Globe2 aria-hidden="true" />
-                DUBAI &middot; UAE &middot; GLOBAL B2B TRADING
+                DUBAI &middot; UAE &amp; GCC
               </Badge>
 
               <h1 className="text-display font-bold tracking-tight text-text-primary">
@@ -286,7 +286,7 @@ export function HomePage() {
               </h1>
 
               <p className="text-body leading-relaxed text-text-secondary">
-                {siteConfig.name} supplies verified mirrorless cameras, cinema rigs, lenses, consoles, and accessories for B2B partners and creators. {PRICE_ON_REQUEST_LABEL} &amp; custom {PRODUCT_ON_DEMAND_LABEL.toLowerCase()} sourcing.
+                {siteConfig.name} supplies verified mirrorless cameras, cinema rigs, lenses, consoles, and accessories across the UAE and GCC. {PRICE_ON_REQUEST_LABEL} &amp; {PRODUCT_ON_DEMAND_LABEL.toLowerCase()}.
               </p>
 
               <div className="flex flex-wrap gap-3 pt-1">
@@ -407,10 +407,10 @@ export function HomePage() {
                 {siteConfig.name}
               </h2>
               <p className="text-body leading-relaxed text-text-secondary">
-                Based in Dubai, UAE, {siteConfig.name} is an independent electronics and imaging hardware trading partner serving retail resellers, creative studios, and corporate buyers across the Gulf and international markets.
+                Based in Dubai, UAE, {siteConfig.name} supplies verified mirrorless cameras, cinema rigs, precision lenses, and gaming hardware across the Emirates and wider GCC (Saudi Arabia, Qatar, Kuwait, Oman, and Bahrain).
               </p>
               <p className="text-body leading-relaxed text-text-secondary">
-                We focus on inspected mirrorless bodies, cinema rigs, precision lenses, and gaming consoles with straightforward B2B quoting—every SKU is quoted directly on request so partners always get current market availability and bulk tiers.
+                Whether you need ready stock or a specific model sourced on demand, every item is quoted directly on request with straightforward UAE and GCC delivery.
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
                 {PARTNER_GROUPS.map((partner) => (
@@ -477,7 +477,7 @@ export function HomePage() {
               Get a Quote in 24 Hours
             </h2>
             <p className="text-body text-text-secondary">
-              Need unit pricing, bulk allocation, or UAE/export dispatch timelines? Share your requested models and our trading desk replies directly on WhatsApp.
+              Need live pricing, product on demand sourcing, or UAE &amp; GCC delivery timelines? Share your requested models and our trading desk replies directly on WhatsApp.
             </p>
             <ul className="space-y-2.5 text-sm text-text-secondary">
               <li className="flex items-center gap-2">
@@ -486,7 +486,7 @@ export function HomePage() {
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="size-4 shrink-0 text-lime" aria-hidden="true" />
-                <span>{PRODUCT_ON_DEMAND_LABEL} — custom SKU &amp; bulk sourcing</span>
+                <span>{PRODUCT_ON_DEMAND_LABEL} — custom model sourcing</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="size-4 shrink-0 text-lime" aria-hidden="true" />
@@ -494,14 +494,14 @@ export function HomePage() {
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="size-4 shrink-0 text-lime" aria-hidden="true" />
-                <span>UAE delivery &amp; international export coordination</span>
+                <span>UAE &amp; GCC courier delivery</span>
               </li>
             </ul>
             <Button
               type="button"
               variant="outline"
               onClick={() => {
-                const res = openGeneralWhatsApp('wholesale price list');
+                const res = openGeneralWhatsApp('UAE & GCC quote inquiry');
                 if (res.demoMode) {
                   showToast({
                     title: 'Demo Mode Active',

@@ -35,7 +35,6 @@ export const siteConfig = {
     { label: 'About Us', href: '/about' },
     { label: 'Brands', href: '/brands' },
     { label: 'Products', href: '/products' },
-    { label: 'Wholesale', href: '/contact?topic=wholesale' },
     { label: 'Contact Us', href: '/contact' },
   ] satisfies NavLinkItem[],
   footerGroups: [
@@ -45,7 +44,7 @@ export const siteConfig = {
         { label: 'About Us', href: '/about' },
         { label: 'Our Brands', href: '/brands' },
         { label: 'Quality Process', href: '/about#process' },
-        { label: 'Wholesale & Trade', href: '/contact?topic=wholesale' },
+        { label: 'Product on Demand', href: '/contact?topic=product-on-demand' },
         { label: 'Seller Admin', href: '/admin' },
       ],
     },

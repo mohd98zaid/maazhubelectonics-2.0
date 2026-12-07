@@ -28,7 +28,7 @@ export function Footer({ className }: FooterProps) {
               {siteConfig.tagline}
             </p>
             <p className="text-caption text-text-secondary">
-              UAE-based wholesale and B2B electronics trading in cameras, lenses, gaming consoles, and accessories. All items are price on request.
+              UAE &amp; GCC electronics trading in cameras, lenses, gaming consoles, and accessories. Price on request &amp; product on demand.
             </p>
             <p className="text-caption">
               Email:{' '}

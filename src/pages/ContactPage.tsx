@@ -31,7 +31,7 @@ export function ContactPage() {
             </h1>
           </div>
           <p className="text-body text-text-secondary">
-            Request unit or bulk pricing ({PRICE_ON_REQUEST_LABEL.toLowerCase()}), trade-in valuations, or wholesale stock lists directly from our UAE trading desk.
+            Request pricing ({PRICE_ON_REQUEST_LABEL.toLowerCase()}), product on demand sourcing, or trade-in valuations directly from our UAE &amp; GCC trading desk.
           </p>
         </div>
 
@@ -45,7 +45,7 @@ export function ContactPage() {
                 WhatsApp Trading &amp; Quotes
               </h2>
               <p className="text-body text-text-secondary">
-                Fastest way to check real-time unit pricing, inspection photos, trade-in quotes, or wholesale allocations.
+                Fastest way to check real-time pricing, inspection photos, trade-in quotes, or UAE &amp; GCC delivery timelines.
               </p>
             </div>
             <Button
@@ -77,7 +77,7 @@ export function ContactPage() {
                 Email Trading Desk
               </h2>
               <p className="text-body text-text-secondary">
-                For formal B2B RFQs, studio procurement lists, or partnership inquiries, write directly to our team.
+                For formal UAE &amp; GCC quotations, studio procurement lists, or custom sourcing inquiries, write directly to our team.
               </p>
               <p className="pt-1 text-base font-semibold text-lime">
                 {siteConfig.supportEmail}

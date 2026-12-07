@@ -256,7 +256,7 @@ function ProductDetailView({ id }: { id?: string }) {
               <div className="flex items-start gap-3">
                 <Truck className="mt-0.5 size-5 shrink-0 text-lime" aria-hidden="true" />
                 <p>
-                  Submit your model inquiry via WhatsApp or email to receive live unit or bulk allocation pricing, condition &amp; serial confirmation, and UAE courier or international export timelines.
+                  Submit your model inquiry via WhatsApp or email to receive live unit pricing, condition &amp; serial confirmation, and UAE courier or GCC delivery timelines.
                 </p>
               </div>
             </TabsContent>

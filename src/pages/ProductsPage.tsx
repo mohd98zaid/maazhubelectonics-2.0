@@ -384,10 +384,10 @@ export function ProductsPage() {
                   {PRODUCT_ON_DEMAND_LABEL}
                 </p>
                 <h2 className="text-h3 font-bold text-text-primary">
-                  Can&apos;t see the exact model or bulk volume you need?
+                  Can&apos;t see the exact model you need?
                 </h2>
                 <p className="text-caption text-text-secondary">
-                  Share any SKU, camera kit, or lens mount — we source unlisted equipment directly on demand.
+                  Share any SKU, camera kit, or lens mount — we source unlisted equipment across the UAE &amp; GCC on demand.
                 </p>
               </div>
               <Button

@@ -23,7 +23,7 @@ const PROCESS_CARDS = [
     step: 'STEP 01',
     title: 'Direct Sourcing',
     detail:
-      'Authorized wholesale distribution channels and verified trade-in stock across the UAE.',
+      'Authorized channels and verified trade-in hardware across the UAE.',
   },
   {
     step: 'STEP 02',
@@ -33,9 +33,9 @@ const PROCESS_CARDS = [
   },
   {
     step: 'STEP 03',
-    title: 'Custom B2B Quoting & Logistics',
+    title: 'On-Request Quoting & GCC Delivery',
     detail:
-      'Every item is quoted directly on request for accurate daily market pricing and insured delivery.',
+      'Every item is quoted directly on request (or sourced on demand) with UAE & GCC delivery.',
   },
 ] as const;
 
@@ -60,7 +60,7 @@ export function AboutPage() {
             </h1>
           </div>
           <p className="text-body leading-relaxed text-text-secondary">
-            {siteConfig.name} ({siteConfig.domain}) is a UAE-registered trading company specializing in professional photography equipment, cinema lenses, gaming hardware, and studio accessories. Whether you are procuring single camera bodies or commercial stock allocations, our team handles quoting, verification, and dispatch directly on request.
+            {siteConfig.name} ({siteConfig.domain}) is a UAE-registered trading company specializing in cameras, cinema lenses, gaming hardware, and studio accessories for customers across the UAE and GCC. Our team handles quoting, verification, product-on-demand sourcing, and regional delivery directly on request.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <span className="rounded-pill border border-border bg-surface-raised px-3 py-1 text-caption font-medium text-lime">
@@ -70,10 +70,10 @@ export function AboutPage() {
               {PRODUCT_ON_DEMAND_LABEL}
             </span>
             <span className="rounded-pill border border-border bg-surface-raised px-3 py-1 text-caption font-medium text-text-primary">
-              UAE &amp; Export Logistics
+              UAE &amp; GCC Coverage
             </span>
             <span className="rounded-pill border border-border bg-surface-raised px-3 py-1 text-caption font-medium text-text-primary">
-              B2B &amp; Studio Supply
+              Direct Trading &amp; Studio Supply
             </span>
           </div>
         </section>
@@ -95,17 +95,17 @@ export function AboutPage() {
               Consoles &amp; Gaming Hardware
             </h2>
             <p className="text-caption text-text-secondary">
-              PlayStation, Xbox, Nintendo hardware, controllers, headsets, and simulation accessories sourced for retail and direct buyers.
+              PlayStation, Xbox, Nintendo hardware, controllers, headsets, and simulation accessories sourced for creators and buyers across the UAE and GCC.
             </p>
           </div>
 
           <div className="space-y-2 rounded-card border border-border bg-surface p-5">
             <Building2 className="size-6 text-lime" aria-hidden="true" />
             <h2 className="text-h3 font-semibold text-text-primary">
-              Wholesale &amp; Trade Partnerships
+              UAE &amp; GCC Product on Demand
             </h2>
             <p className="text-caption text-text-secondary">
-              Dedicated pricing tiers for resellers, rental houses, corporate media teams, and regional electronics distributors.
+              Looking for a specific camera body, specialty lens, or console edition across the UAE or GCC? Request any unlisted hardware on demand.
             </p>
           </div>
 
