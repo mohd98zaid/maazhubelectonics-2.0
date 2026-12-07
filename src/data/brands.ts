@@ -28,7 +28,7 @@ export interface PortfolioBrand {
   categoryLine: string;
   sector: Exclude<BrandSector, 'All'>;
   catalogBrand?: string;
-  onNoon?: boolean;
+  featuredPartner?: boolean;
 }
 
 export const SPOTLIGHT_BRANDS: readonly SpotlightBrand[] = [
@@ -37,8 +37,8 @@ export const SPOTLIGHT_BRANDS: readonly SpotlightBrand[] = [
     monogram: 'SONY',
     sectorLabel: 'Imaging · Optics · Gaming',
     description:
-      'Alpha full-frame mirrorless cameras, G Master lenses, and cinema gear — popular across our UAE & GCC Noon storefront and direct inquiries.',
-    tags: ['Imaging', 'G Master', 'Noon Top Brand'],
+      'Alpha full-frame mirrorless cameras, G Master lenses, and cinema gear — popular across our UAE & GCC storefront and direct inquiries.',
+    tags: ['Imaging', 'G Master', 'UAE Top Brand'],
     catalogBrand: 'Sony',
   },
   {
@@ -71,14 +71,14 @@ export const SPOTLIGHT_BRANDS: readonly SpotlightBrand[] = [
 ] as const;
 
 export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
-  // All 20 Brands from Maaz Hub Noon UAE Seller Storefront (p-18706)
+  // Core 20 Brands in the Maaz Hub Verified UAE & GCC Catalog
   {
     name: 'Canon',
     monogram: 'CANON',
     categoryLine: 'Cameras · L-Series Lenses · Printing',
     sector: 'Imaging & Optics',
     catalogBrand: 'Canon',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'Sony',
@@ -86,7 +86,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: 'Alpha Cameras · G Master · Gaming',
     sector: 'Imaging & Optics',
     catalogBrand: 'Sony',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'FUJIFILM',
@@ -94,7 +94,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: 'Cameras · Instax Film',
     sector: 'Imaging & Optics',
     catalogBrand: 'FUJIFILM',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'DJI',
@@ -102,7 +102,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: 'Osmo Pocket · Action · Wireless Mic',
     sector: 'Imaging & Optics',
     catalogBrand: 'DJI',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'Insta360',
@@ -110,7 +110,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: '8K 360 Cameras · Gimbal Bundles',
     sector: 'Imaging & Optics',
     catalogBrand: 'Insta360',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'SIGMA',
@@ -118,7 +118,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: 'Art & Contemporary Lenses',
     sector: 'Imaging & Optics',
     catalogBrand: 'SIGMA',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'Tamron',
@@ -126,7 +126,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: 'Mirrorless Zoom Optics',
     sector: 'Imaging & Optics',
     catalogBrand: 'Tamron',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'Nikon',
@@ -134,7 +134,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: 'Z-Series Bodies · NIKKOR Lenses',
     sector: 'Imaging & Optics',
     catalogBrand: 'Nikon',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'Panasonic',
@@ -142,7 +142,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: 'Imaging · Studio Power Cells',
     sector: 'Imaging & Optics',
     catalogBrand: 'Panasonic',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'GoPro',
@@ -150,7 +150,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: 'Max2 8K 360 · Action Mounts',
     sector: 'Imaging & Optics',
     catalogBrand: 'GoPro',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'Kodak',
@@ -158,7 +158,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: 'PIXPRO Digital Cameras',
     sector: 'Imaging & Optics',
     catalogBrand: 'Kodak',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'RODE',
@@ -166,7 +166,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: 'Shotgun Mics · Blimp Systems',
     sector: 'Audio & Smart Tech',
     catalogBrand: 'RODE',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'ZOOM',
@@ -174,7 +174,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: 'Digital Field Audio Recorders',
     sector: 'Audio & Smart Tech',
     catalogBrand: 'ZOOM',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'Zhiyun-Tech',
@@ -182,7 +182,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: 'WEEBILL Gimbal Stabilizers',
     sector: 'Imaging & Optics',
     catalogBrand: 'Zhiyun-Tech',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'Transcend',
@@ -190,7 +190,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: 'Rugged Backup Drives · Memory',
     sector: 'Audio & Smart Tech',
     catalogBrand: 'Transcend',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'Microsoft',
@@ -198,7 +198,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: 'Elite Controllers · Accessories',
     sector: 'Gaming & Consoles',
     catalogBrand: 'Microsoft',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'XBOX',
@@ -206,7 +206,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: 'Series Controllers · Gaming Gear',
     sector: 'Gaming & Consoles',
     catalogBrand: 'XBOX',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'INSOMNIAC GAMES',
@@ -214,7 +214,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: 'PlayStation Physical Editions',
     sector: 'Gaming & Consoles',
     catalogBrand: 'INSOMNIAC GAMES',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'GAEMS',
@@ -222,7 +222,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: 'Portable HD Gaming Monitors',
     sector: 'Gaming & Consoles',
     catalogBrand: 'GAEMS',
-    onNoon: true,
+    featuredPartner: true,
   },
   {
     name: 'bebouze',
@@ -230,7 +230,7 @@ export const PORTFOLIO_BRANDS: readonly PortfolioBrand[] = [
     categoryLine: 'Vanguard Portable Displays',
     sector: 'Gaming & Consoles',
     catalogBrand: 'bebouze',
-    onNoon: true,
+    featuredPartner: true,
   },
 
   // Extended UAE & GCC Trading Portfolio Brands

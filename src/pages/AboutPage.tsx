@@ -14,7 +14,7 @@ import { PageMeta } from '@/components/common';
 import { PageShell } from '@/components/layout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { NOON_SELLER_PROFILE, NOON_SELLER_REVIEWS } from '@/data/noonSeller';
+import { SELLER_PROFILE, SELLER_REVIEWS } from '@/data/sellerProfile';
 import {
   PRICE_ON_REQUEST_LABEL,
   PRODUCT_ON_DEMAND_LABEL,
@@ -44,14 +44,14 @@ const PROCESS_CARDS = [
 
 /**
  * Corporate About Us page for Maaz Hub Electronics Trading LLC (Est. 2013),
- * including verified Noon UAE seller metrics & customer reviews (p-18706).
+ * including verified UAE & GCC customer metrics & reviews.
  */
 export function AboutPage() {
   return (
     <PageShell>
       <PageMeta
         title={`About Us — ${siteConfig.name}`}
-        description={`Learn about ${siteConfig.name} (Est. ${siteConfig.establishedYear}) — UAE & GCC electronics trading with 4.8★ verified Noon UAE seller track record.`}
+        description={`Learn about ${siteConfig.name} (Est. ${siteConfig.establishedYear}) — UAE & GCC electronics trading with 4.8★ verified customer track record.`}
       />
 
       <div className="w-full space-y-10 px-4 py-8 sm:px-6 lg:px-10 xl:px-12">
@@ -60,7 +60,7 @@ export function AboutPage() {
             <Badge>{siteConfig.location} &middot; Electronics Trading LLC</Badge>
             <Badge variant="outline">Est. {siteConfig.establishedYear}</Badge>
             <Badge variant="secondary">
-              Noon UAE Seller: {NOON_SELLER_PROFILE.rating}★ ({NOON_SELLER_PROFILE.ratingsCount} Ratings)
+              Verified UAE Rating: {SELLER_PROFILE.rating}★ ({SELLER_PROFILE.ratingsCount} Ratings)
             </Badge>
           </div>
           <div className="flex items-center gap-3">
@@ -70,7 +70,7 @@ export function AboutPage() {
             </h1>
           </div>
           <p className="text-body leading-relaxed text-text-secondary">
-            Established in {siteConfig.establishedYear} in Dubai, {siteConfig.name} ({siteConfig.domain}) is a UAE-registered trading company specializing in cameras, cinema lenses, gaming hardware, and studio accessories across the UAE and GCC. For over a decade—including 7+ years as a verified Noon UAE seller ({NOON_SELLER_PROFILE.sellerId})—our team has handled quoting, verification, product-on-demand sourcing, and regional delivery directly on request.
+            Established in {siteConfig.establishedYear} in Dubai, {siteConfig.name} ({siteConfig.domain}) is a UAE-registered trading company specializing in cameras, cinema lenses, gaming hardware, and studio accessories across the UAE and GCC. For over a decade—backed by 7+ years of verified UAE &amp; GCC buyer ratings—our team has handled quoting, verification, product-on-demand sourcing, and regional delivery directly on request.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <span className="rounded-pill border border-border bg-surface-raised px-3 py-1 text-caption font-medium text-lime">
@@ -88,33 +88,29 @@ export function AboutPage() {
           </div>
         </section>
 
-        {/* Verified Noon UAE Seller Scorecard & Reviews */}
+        {/* Verified UAE & GCC Seller Scorecard & Reviews */}
         <section
-          aria-labelledby="noon-scorecard-heading"
+          aria-labelledby="seller-scorecard-heading"
           className="space-y-6 rounded-card-lg border border-border bg-surface p-6 sm:p-8"
         >
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
               <p className="text-caption font-semibold uppercase tracking-wider text-lime">
-                Verified Marketplace Track Record &middot; Noon UAE ({NOON_SELLER_PROFILE.sellerId})
+                Verified UAE &amp; GCC Track Record &middot; Since 2013
               </p>
               <h2
-                id="noon-scorecard-heading"
+                id="seller-scorecard-heading"
                 className="text-h2 font-bold text-text-primary"
               >
-                {NOON_SELLER_PROFILE.sellerName}
+                {SELLER_PROFILE.sellerName}
               </h2>
             </div>
 
             <Button asChild variant="outline">
-              <a
-                href={NOON_SELLER_PROFILE.profileUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open Noon Seller Profile
+              <Link to="/products">
+                Browse Verified Catalog
                 <ArrowUpRight aria-hidden="true" />
-              </a>
+              </Link>
             </Button>
           </div>
 
@@ -122,15 +118,15 @@ export function AboutPage() {
             <div className="rounded-card border border-border bg-surface-raised p-4">
               <p className="flex items-center gap-1.5 text-h2 font-bold text-lime">
                 <Star className="size-5 fill-rating text-rating" aria-hidden="true" />
-                {NOON_SELLER_PROFILE.rating}
+                {SELLER_PROFILE.rating}
               </p>
               <p className="mt-1 text-caption text-text-secondary">
-                {NOON_SELLER_PROFILE.ratingsCount} Ratings &middot; {NOON_SELLER_PROFILE.reviewsCount} Reviews
+                {SELLER_PROFILE.ratingsCount} Ratings &middot; {SELLER_PROFILE.reviewsCount} Reviews
               </p>
             </div>
             <div className="rounded-card border border-border bg-surface-raised p-4">
               <p className="text-h2 font-bold text-text-primary">
-                {NOON_SELLER_PROFILE.positiveRatingPercent}
+                {SELLER_PROFILE.positiveRatingPercent}
               </p>
               <p className="mt-1 text-caption text-text-secondary">
                 Positive Seller Ratings
@@ -138,7 +134,7 @@ export function AboutPage() {
             </div>
             <div className="rounded-card border border-border bg-surface-raised p-4">
               <p className="text-h2 font-bold text-text-primary">
-                {NOON_SELLER_PROFILE.customersLast90Days}
+                {SELLER_PROFILE.customersLast90Days}
               </p>
               <p className="mt-1 text-caption text-text-secondary">
                 Customers (Last 90 Days)
@@ -146,7 +142,7 @@ export function AboutPage() {
             </div>
             <div className="rounded-card border border-border bg-surface-raised p-4">
               <p className="text-h2 font-bold text-text-primary">
-                {NOON_SELLER_PROFILE.productAsDescribedPercent}
+                {SELLER_PROFILE.productAsDescribedPercent}
               </p>
               <p className="mt-1 text-caption text-text-secondary">
                 Product as Described
@@ -154,10 +150,10 @@ export function AboutPage() {
             </div>
             <div className="col-span-2 rounded-card border border-border bg-surface-raised p-4 lg:col-span-1">
               <p className="text-h3 font-bold text-lime">
-                {NOON_SELLER_PROFILE.partnerSince}
+                {SELLER_PROFILE.partnerSince}
               </p>
               <p className="mt-1 text-caption text-text-secondary">
-                {NOON_SELLER_PROFILE.activeListingsLabel}
+                {SELLER_PROFILE.activeListingsLabel}
               </p>
             </div>
           </div>
@@ -166,7 +162,7 @@ export function AboutPage() {
             <span className="text-caption font-semibold text-text-secondary">
               Rating Breakdown:
             </span>
-            {NOON_SELLER_PROFILE.starBreakdown.map((row) => (
+            {SELLER_PROFILE.starBreakdown.map((row) => (
               <span
                 key={row.stars}
                 className="rounded-pill border border-border bg-surface-raised px-3 py-1 text-caption font-medium text-text-primary"
@@ -177,7 +173,7 @@ export function AboutPage() {
           </div>
 
           <div className="grid gap-4 md:grid-cols-3">
-            {NOON_SELLER_REVIEWS.slice(0, 3).map((review) => (
+            {SELLER_REVIEWS.slice(0, 3).map((review) => (
               <article
                 key={review.id}
                 className="flex flex-col justify-between gap-2 rounded-card border border-border bg-surface-raised p-4"
@@ -197,7 +193,7 @@ export function AboutPage() {
                   </p>
                 </div>
                 <p className="text-[11px] text-text-muted">
-                  Verified Noon UAE Purchase &middot; {review.date}
+                  Verified UAE &amp; GCC Purchase &middot; {review.date}
                 </p>
               </article>
             ))}

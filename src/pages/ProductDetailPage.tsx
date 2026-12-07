@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   ArrowLeft,
-  ArrowUpRight,
   CheckCircle2,
   ChevronRight,
   Mail,
@@ -27,7 +26,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { NOON_SELLER_PROFILE, NOON_SELLER_REVIEWS } from '@/data/noonSeller';
+import { SELLER_PROFILE, SELLER_REVIEWS } from '@/data/sellerProfile';
 import { siteConfig } from '@/lib/site';
 import { useToast } from '@/lib/toastContext';
 import { useCatalog } from '@/lib/useCatalog';
@@ -301,10 +300,10 @@ function ProductDetailView({ id }: { id?: string }) {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-0.5">
                   <h2 className="text-h3 font-semibold text-text-primary">
-                    Verified Noon UAE Reviews &amp; Seller Rating
+                    Verified UAE &amp; GCC Reviews &amp; Seller Rating
                   </h2>
                   <p className="text-caption text-text-secondary">
-                    Seller score: {NOON_SELLER_PROFILE.rating}/5 ({NOON_SELLER_PROFILE.ratingsCount} ratings, {NOON_SELLER_PROFILE.positiveRatingPercent} positive on Noon UAE)
+                    Seller score: {SELLER_PROFILE.rating}/5 ({SELLER_PROFILE.ratingsCount} ratings, {SELLER_PROFILE.positiveRatingPercent} positive across UAE &amp; GCC)
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
@@ -312,31 +311,22 @@ function ProductDetailView({ id }: { id?: string }) {
                     rating={product.rating}
                     reviewCount={product.reviewCount}
                   />
-                  <a
-                    href={NOON_SELLER_PROFILE.profileUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-lime hover:underline"
-                  >
-                    Noon Profile
-                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                  </a>
                 </div>
               </div>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {(() => {
-                  const matched = NOON_SELLER_REVIEWS.filter(
+                  const matched = SELLER_REVIEWS.filter(
                     (rev) => rev.productId === product.id,
                   );
                   const displayReviews =
                     matched.length > 0
                       ? [
                           ...matched,
-                          ...NOON_SELLER_REVIEWS.filter(
+                          ...SELLER_REVIEWS.filter(
                             (rev) => !rev.productId,
                           ),
                         ].slice(0, 3)
-                      : NOON_SELLER_REVIEWS.slice(0, 3);
+                      : SELLER_REVIEWS.slice(0, 3);
                   return displayReviews.map((rev) => (
                     <div
                       key={rev.id}
@@ -357,7 +347,7 @@ function ProductDetailView({ id }: { id?: string }) {
                         </p>
                       </div>
                       <p className="text-[11px] text-text-muted">
-                        {rev.productLabel ?? 'Verified Noon UAE Purchase'} &middot; {rev.date}
+                        {rev.productLabel ?? 'Verified UAE & GCC Purchase'} &middot; {rev.date}
                       </p>
                     </div>
                   ));

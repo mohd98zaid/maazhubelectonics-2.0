@@ -373,9 +373,9 @@ export function BrandsPage() {
                         <h3 className="truncate text-base font-bold text-text-primary">
                           {brand.name}
                         </h3>
-                        {brand.onNoon ? (
+                        {brand.featuredPartner ? (
                           <span className="shrink-0 rounded-pill border border-border bg-surface-raised px-2 py-0.5 text-[10px] font-semibold text-lime">
-                            On Noon
+                            UAE Stock
                           </span>
                         ) : null}
                       </div>

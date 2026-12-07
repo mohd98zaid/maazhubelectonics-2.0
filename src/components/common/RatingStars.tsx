@@ -15,7 +15,7 @@ function formatReviewCount(count: number): string {
 }
 
 /**
- * Displays a lime star icon, formatted rating, and optional Noon review count.
+ * Displays a lime star icon, formatted rating, and optional verified review count.
  */
 export function RatingStars({
   rating,
