@@ -6,11 +6,10 @@ import {
   Clock,
   Globe2,
   MessageCircle,
-  Search,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   HeroProductShowcase,
   HeroPromoSlot,
@@ -24,9 +23,14 @@ import { PageShell } from '@/components/layout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { PRICE_ON_REQUEST_LABEL, siteConfig } from '@/lib/site';
+import {
+  PRICE_ON_REQUEST_LABEL,
+  PRODUCT_ON_DEMAND_LABEL,
+  siteConfig,
+} from '@/lib/site';
 import { useToast } from '@/lib/toastContext';
 import { useCatalog } from '@/lib/useCatalog';
+import { cn } from '@/lib/utils';
 import { openGeneralWhatsApp, openQuoteRequestWhatsApp } from '@/lib/whatsapp';
 import type { Product } from '@/types/store';
 
@@ -65,11 +69,10 @@ const PARTNER_GROUPS = [
 export function HomePage() {
   const { products, isLoading } = useCatalog();
   const { showToast } = useToast();
-  const navigate = useNavigate();
 
-  const [mobileSearch, setMobileSearch] = useState('');
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [quoteForm, setQuoteForm] = useState({
+    requestType: 'Quote Inquiry' as 'Quote Inquiry' | 'Product on Demand',
     name: '',
     company: '',
     country: 'UAE',
@@ -167,12 +170,6 @@ export function HomePage() {
 
   const featuredProducts = products.slice(0, 4);
 
-  const handleMobileSearch = (event: FormEvent) => {
-    event.preventDefault();
-    const trimmed = mobileSearch.trim();
-    navigate(trimmed ? `/products?q=${encodeURIComponent(trimmed)}` : '/products');
-  };
-
   const handleQuoteSubmit = (event: FormEvent) => {
     event.preventDefault();
     if (
@@ -185,6 +182,7 @@ export function HomePage() {
 
     setQuoteError('');
     const result = openQuoteRequestWhatsApp({
+      requestType: quoteForm.requestType,
       name: quoteForm.name.trim(),
       company: quoteForm.company.trim() || 'Individual / Direct Buyer',
       country: quoteForm.country.trim() || 'UAE',
@@ -217,23 +215,8 @@ export function HomePage() {
       />
 
       <div className="mx-auto max-w-7xl space-y-14 px-4 py-6 sm:px-6 md:py-10">
-        {/* Mobile Hero & Search (< md) */}
+        {/* Mobile Hero (< md) — Single Navbar search handles search cleanly */}
         <section className="space-y-4 md:hidden" aria-label="Featured company overview">
-          <form onSubmit={handleMobileSearch} role="search" className="relative">
-            <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-text-muted"
-              aria-hidden="true"
-            />
-            <Input
-              type="search"
-              value={mobileSearch}
-              onChange={(e) => setMobileSearch(e.target.value)}
-              placeholder="Search cameras, lenses, consoles..."
-              aria-label="Search products"
-              className="pl-10"
-            />
-          </form>
-
           <div className="rounded-card-lg border border-border bg-surface p-5">
             <div className="space-y-3">
               <Badge>
@@ -244,8 +227,9 @@ export function HomePage() {
                 Wholesale Cameras, Optics &amp; Gaming Hardware.
               </h1>
               <p className="text-caption leading-relaxed text-text-secondary">
-                {siteConfig.name} connects studios, retailers, and buyers with inspected imaging and gaming stock. All items are{' '}
-                <strong className="text-lime">{PRICE_ON_REQUEST_LABEL}</strong>.
+                {siteConfig.name} supplies inspected imaging and gaming gear.{' '}
+                <strong className="text-lime">{PRICE_ON_REQUEST_LABEL}</strong> &middot;{' '}
+                <strong className="text-text-primary">{PRODUCT_ON_DEMAND_LABEL}</strong>.
               </p>
               <div className="flex flex-wrap gap-2.5 pt-1">
                 <Button asChild size="sm" className="min-h-11 px-5">
@@ -302,7 +286,7 @@ export function HomePage() {
               </h1>
 
               <p className="text-body leading-relaxed text-text-secondary">
-                {siteConfig.name} supplies verified mirrorless cameras, cinema rigs, lenses, consoles, and accessories for B2B partners and creators. Transparent trade quotes — {PRICE_ON_REQUEST_LABEL.toLowerCase()}.
+                {siteConfig.name} supplies verified mirrorless cameras, cinema rigs, lenses, consoles, and accessories for B2B partners and creators. {PRICE_ON_REQUEST_LABEL} &amp; custom {PRODUCT_ON_DEMAND_LABEL.toLowerCase()} sourcing.
               </p>
 
               <div className="flex flex-wrap gap-3 pt-1">
@@ -328,7 +312,7 @@ export function HomePage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Building2 className="size-4 text-lime" aria-hidden="true" />
-                  B2B &amp; Trade-In Supply
+                  {PRODUCT_ON_DEMAND_LABEL}
                 </span>
               </div>
             </div>
@@ -438,10 +422,16 @@ export function HomePage() {
                   </span>
                 ))}
               </div>
-              <div className="pt-2">
+              <div className="flex flex-wrap gap-3 pt-2">
                 <Button asChild variant="outline">
                   <Link to="/about">
                     Read More About Us
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                </Button>
+                <Button asChild variant="secondary">
+                  <Link to="/brands">
+                    Explore Our Brands
                     <ArrowRight aria-hidden="true" />
                   </Link>
                 </Button>
@@ -496,6 +486,10 @@ export function HomePage() {
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="size-4 shrink-0 text-lime" aria-hidden="true" />
+                <span>{PRODUCT_ON_DEMAND_LABEL} — custom SKU &amp; bulk sourcing</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="size-4 shrink-0 text-lime" aria-hidden="true" />
                 <span>Serial verification &amp; inspection confirmation</span>
               </li>
               <li className="flex items-center gap-2">
@@ -527,6 +521,34 @@ export function HomePage() {
             onSubmit={handleQuoteSubmit}
             className="min-w-0 space-y-4 rounded-card border border-border bg-surface-raised p-4 sm:p-6 lg:col-span-7"
           >
+            <div
+              role="group"
+              aria-label="Request type"
+              className="flex flex-wrap gap-2"
+            >
+              {(['Quote Inquiry', 'Product on Demand'] as const).map((mode) => {
+                const active = quoteForm.requestType === mode;
+                return (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() =>
+                      setQuoteForm({ ...quoteForm, requestType: mode })
+                    }
+                    aria-pressed={active}
+                    className={cn(
+                      'min-h-10 rounded-pill px-4 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                      active
+                        ? 'bg-lime text-on-lime'
+                        : 'border border-border bg-surface text-text-secondary hover:text-text-primary',
+                    )}
+                  >
+                    {mode}
+                  </button>
+                );
+              })}
+            </div>
+
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <label

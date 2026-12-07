@@ -75,10 +75,10 @@ export function Navbar({ className }: NavbarProps) {
               role="search"
             >
               <Input
-                type="search"
+                type="text"
                 value={searchValue}
                 onChange={(e) => setSearchValue(e.target.value)}
-                placeholder="Search products..."
+                placeholder="Search gear..."
                 aria-label="Search products"
                 className="h-10 w-36 sm:w-52"
                 autoFocus

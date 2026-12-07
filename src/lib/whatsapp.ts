@@ -1,6 +1,7 @@
 import {
   isDemoMode,
   PRICE_ON_REQUEST_LABEL,
+  PRODUCT_ON_DEMAND_LABEL,
   SELLER_WHATSAPP,
   siteConfig,
 } from '@/lib/site';
@@ -13,6 +14,7 @@ export interface WhatsAppOpenResult {
 }
 
 export interface WholesaleQuoteInput {
+  requestType?: 'Quote Inquiry' | 'Product on Demand';
   name: string;
   company: string;
   country: string;
@@ -56,8 +58,9 @@ export function openProductWhatsApp(product: Product, quantity = 1) {
 }
 
 export function openQuoteRequestWhatsApp(quote: WholesaleQuoteInput) {
+  const requestType = quote.requestType ?? 'Quote Inquiry';
   const message = [
-    `Wholesale / B2B Quote Request — ${siteConfig.name}`,
+    `${requestType} — ${siteConfig.name}`,
     `Name: ${quote.name}`,
     `Company: ${quote.company}`,
     `Country: ${quote.country}`,
@@ -67,6 +70,13 @@ export function openQuoteRequestWhatsApp(quote: WholesaleQuoteInput) {
     `Pricing: ${PRICE_ON_REQUEST_LABEL}`,
     `Notes: ${quote.notes?.trim() ? quote.notes.trim() : 'None'}`,
   ].join('\n');
+  return openWhatsAppMessage(message);
+}
+
+export function openProductOnDemandWhatsApp(requestedModel?: string) {
+  const message = requestedModel?.trim()
+    ? `Hi ${siteConfig.name} team, I would like to source "${requestedModel.trim()}" (${PRODUCT_ON_DEMAND_LABEL} / ${PRICE_ON_REQUEST_LABEL}).`
+    : `Hi ${siteConfig.name} team, I am looking to source a custom model (${PRODUCT_ON_DEMAND_LABEL} / ${PRICE_ON_REQUEST_LABEL}).`;
   return openWhatsAppMessage(message);
 }
 

@@ -1,4 +1,5 @@
 export { BrandLogo, type BrandLogoProps } from './BrandLogo';
+export { BrandLogoMark, type BrandLogoMarkProps } from './BrandLogoMark';
 export { EmptyState, type EmptyStateProps } from './EmptyState';
 export { FilterSidebar, type FilterSidebarProps } from './FilterSidebar';
 export {

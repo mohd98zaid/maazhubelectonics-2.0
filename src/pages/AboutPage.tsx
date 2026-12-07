@@ -12,7 +12,11 @@ import { PageMeta } from '@/components/common';
 import { PageShell } from '@/components/layout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { PRICE_ON_REQUEST_LABEL, siteConfig } from '@/lib/site';
+import {
+  PRICE_ON_REQUEST_LABEL,
+  PRODUCT_ON_DEMAND_LABEL,
+  siteConfig,
+} from '@/lib/site';
 
 const PROCESS_CARDS = [
   {
@@ -61,6 +65,9 @@ export function AboutPage() {
           <div className="flex flex-wrap gap-3 pt-2">
             <span className="rounded-pill border border-border bg-surface-raised px-3 py-1 text-caption font-medium text-lime">
               {PRICE_ON_REQUEST_LABEL}
+            </span>
+            <span className="rounded-pill border border-border bg-surface-raised px-3 py-1 text-caption font-medium text-lime">
+              {PRODUCT_ON_DEMAND_LABEL}
             </span>
             <span className="rounded-pill border border-border bg-surface-raised px-3 py-1 text-caption font-medium text-text-primary">
               UAE &amp; Export Logistics

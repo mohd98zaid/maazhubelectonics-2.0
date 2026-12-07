@@ -26,12 +26,14 @@ export const isPlaceholderWhatsApp =
 export const isDemoMode = isPlaceholderWhatsApp;
 
 export const PRICE_ON_REQUEST_LABEL = 'Price on request';
+export const PRODUCT_ON_DEMAND_LABEL = 'Product on demand';
 
 export const siteConfig = {
   ...siteMeta,
   navLinks: [
     { label: 'Home', href: '/' },
     { label: 'About Us', href: '/about' },
+    { label: 'Brands', href: '/brands' },
     { label: 'Products', href: '/products' },
     { label: 'Wholesale', href: '/contact?topic=wholesale' },
     { label: 'Contact Us', href: '/contact' },
@@ -41,6 +43,7 @@ export const siteConfig = {
       title: 'Company',
       links: [
         { label: 'About Us', href: '/about' },
+        { label: 'Our Brands', href: '/brands' },
         { label: 'Quality Process', href: '/about#process' },
         { label: 'Wholesale & Trade', href: '/contact?topic=wholesale' },
         { label: 'Seller Admin', href: '/admin' },

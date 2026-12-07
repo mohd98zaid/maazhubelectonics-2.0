@@ -1,5 +1,12 @@
 import { useMemo, useState } from 'react';
-import { ChevronRight, PackageSearch, Search, X } from 'lucide-react';
+import {
+  ChevronRight,
+  MessageCircle,
+  PackageSearch,
+  Search,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   EmptyState,
@@ -32,8 +39,14 @@ import {
   filterAndSortProducts,
   type ProductFilterState,
 } from '@/lib/productFilters';
-import { PRICE_ON_REQUEST_LABEL, siteConfig } from '@/lib/site';
+import {
+  PRICE_ON_REQUEST_LABEL,
+  PRODUCT_ON_DEMAND_LABEL,
+  siteConfig,
+} from '@/lib/site';
+import { useToast } from '@/lib/toastContext';
 import { useCatalog } from '@/lib/useCatalog';
+import { openProductOnDemandWhatsApp } from '@/lib/whatsapp';
 import {
   STOCK_STATUSES,
   type Product,
@@ -64,6 +77,7 @@ function parseCsvList<T extends string>(
  */
 export function ProductsPage() {
   const { products, isLoading } = useCatalog();
+  const { showToast } = useToast();
   const [searchParams, setSearchParams] = useSearchParams();
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(
     null,
@@ -210,8 +224,9 @@ export function ProductsPage() {
             </h1>
           </div>
           <p className="text-body text-text-secondary">
-            Cameras, lenses, consoles, and hardware supplied by {siteConfig.name}. All items are{' '}
-            <span className="font-semibold text-lime">{PRICE_ON_REQUEST_LABEL}</span>.
+            Cameras, lenses, consoles, and hardware supplied by {siteConfig.name}.{' '}
+            <span className="font-semibold text-lime">{PRICE_ON_REQUEST_LABEL}</span> &middot;{' '}
+            <span className="font-semibold text-text-primary">{PRODUCT_ON_DEMAND_LABEL}</span>.
           </p>
         </div>
 
@@ -222,7 +237,7 @@ export function ProductsPage() {
               aria-hidden="true"
             />
             <Input
-              type="search"
+              type="text"
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="Search by product name or brand..."
@@ -320,11 +335,30 @@ export function ProductsPage() {
               <EmptyState
                 icon={<PackageSearch className="size-7" aria-hidden="true" />}
                 title="No matching hardware found"
-                description="Try clearing a filter or searching with another brand or model name."
+                description="Need a specific model not listed here? Request it as a Product on Demand or reset filters."
                 action={
-                  <Button type="button" onClick={handleClearAll}>
-                    Clear All Filters
-                  </Button>
+                  <div className="flex flex-wrap justify-center gap-3">
+                    <Button
+                      type="button"
+                      onClick={() => {
+                        const res = openProductOnDemandWhatsApp(searchQuery);
+                        if (res.demoMode) {
+                          showToast({
+                            title: 'Product on Demand (Demo Mode)',
+                            description:
+                              'WhatsApp dispatch is disabled on this public preview.',
+                            variant: 'info',
+                          });
+                        }
+                      }}
+                    >
+                      <MessageCircle aria-hidden="true" />
+                      Request on Demand
+                    </Button>
+                    <Button type="button" variant="outline" onClick={handleClearAll}>
+                      Clear All Filters
+                    </Button>
+                  </div>
                 }
               />
             ) : (
@@ -339,6 +373,42 @@ export function ProductsPage() {
                 ))}
               </div>
             )}
+
+            <section
+              aria-label="Product on demand sourcing"
+              className="flex flex-col justify-between gap-4 rounded-card-lg border border-border bg-surface p-5 sm:flex-row sm:items-center"
+            >
+              <div className="min-w-0 space-y-1">
+                <p className="inline-flex items-center gap-1.5 text-caption font-semibold text-lime">
+                  <Sparkles className="size-4" aria-hidden="true" />
+                  {PRODUCT_ON_DEMAND_LABEL}
+                </p>
+                <h2 className="text-h3 font-bold text-text-primary">
+                  Can&apos;t see the exact model or bulk volume you need?
+                </h2>
+                <p className="text-caption text-text-secondary">
+                  Share any SKU, camera kit, or lens mount — we source unlisted equipment directly on demand.
+                </p>
+              </div>
+              <Button
+                type="button"
+                className="shrink-0"
+                onClick={() => {
+                  const res = openProductOnDemandWhatsApp(searchQuery);
+                  if (res.demoMode) {
+                    showToast({
+                      title: 'Product on Demand (Demo Mode)',
+                      description:
+                        'WhatsApp dispatch is disabled on this public preview.',
+                      variant: 'info',
+                    });
+                  }
+                }}
+              >
+                <MessageCircle aria-hidden="true" />
+                Request Product on Demand
+              </Button>
+            </section>
 
             {totalPages > 1 ? (
               <Pagination className="pt-2">
