@@ -16,7 +16,7 @@ export const STOCK_STATUSES = [
 
 export type StockStatus = (typeof STOCK_STATUSES)[number];
 
-export type ProductSortOption = 'newest' | 'rating' | 'name-asc';
+export type ProductSortOption = 'relevance' | 'newest' | 'rating' | 'name-asc';
 
 export interface Product {
   id: string;

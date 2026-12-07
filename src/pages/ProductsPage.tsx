@@ -96,11 +96,16 @@ export function ProductsPage() {
 
   const sort: ProductSortOption = useMemo(() => {
     const param = searchParams.get('sort');
-    if (param === 'newest' || param === 'rating' || param === 'name-asc') {
+    if (
+      param === 'relevance' ||
+      param === 'newest' ||
+      param === 'rating' ||
+      param === 'name-asc'
+    ) {
       return param;
     }
-    return 'newest';
-  }, [searchParams]);
+    return searchQuery.trim().length > 0 ? 'relevance' : 'newest';
+  }, [searchParams, searchQuery]);
 
   const page = useMemo(() => {
     const raw = Number(searchParams.get('page'));
@@ -289,6 +294,7 @@ export function ProductsPage() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="border-border bg-surface-raised text-text-primary">
+                  <SelectItem value="relevance">Best Match</SelectItem>
                   <SelectItem value="newest">Newest First</SelectItem>
                   <SelectItem value="rating">Top Rated</SelectItem>
                   <SelectItem value="name-asc">Name (A–Z)</SelectItem>

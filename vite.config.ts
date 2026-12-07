@@ -9,8 +9,10 @@ function siteMetaHtmlPlugin(): Plugin {
     name: 'site-meta-html',
     transformIndexHtml(html) {
       return html
-        .replace('%SITE_TITLE%', `${siteMeta.name} — ${siteMeta.tagline}`)
-        .replace('%SITE_DESCRIPTION%', siteMeta.description);
+        .replaceAll('%SITE_TITLE%', `${siteMeta.name} — ${siteMeta.tagline}`)
+        .replaceAll('%SITE_DESCRIPTION%', siteMeta.description)
+        .replaceAll('%SITE_KEYWORDS%', siteMeta.keywords)
+        .replaceAll('%SITE_URL%', siteMeta.siteUrl);
     },
   };
 }

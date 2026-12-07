@@ -84,7 +84,34 @@ function ProductDetailView({ id }: { id?: string }) {
     <PageShell>
       <PageMeta
         title={`${product.name} — ${siteConfig.name}`}
-        description={product.shortSpecs}
+        description={`${product.name} by ${product.brand} — ${product.shortSpecs}. Available in UAE & GCC (Price on request) from ${siteConfig.name}.`}
+        keywords={`${product.brand}, ${product.name}, ${product.category}, Dubai, UAE, GCC, Maaz Hub Electronics Trading LLC`}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: product.name,
+          brand: { '@type': 'Brand', name: product.brand },
+          category: product.category,
+          description: product.description,
+          image: product.images,
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: product.rating.toFixed(1),
+            ratingCount: product.reviewCount ?? 1,
+          },
+          offers: {
+            '@type': 'Offer',
+            availability:
+              product.stockStatus === 'Out of Stock'
+                ? 'https://schema.org/OutOfStock'
+                : 'https://schema.org/InStock',
+            priceCurrency: 'AED',
+            seller: {
+              '@type': 'Organization',
+              name: siteConfig.name,
+            },
+          },
+        }}
       />
 
       <div className="w-full space-y-10 px-4 py-6 sm:px-6 md:py-8 lg:px-10 xl:px-12">
