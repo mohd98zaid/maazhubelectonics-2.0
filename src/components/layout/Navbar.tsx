@@ -35,7 +35,7 @@ export function Navbar({ className }: NavbarProps) {
         className,
       )}
     >
-      <div className="flex h-16 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-10 xl:px-12">
+      <div className="flex h-20 w-full items-center justify-between gap-3 px-3 sm:px-6 lg:px-10 xl:px-12">
         <BrandLogo to="/" />
 
         <nav

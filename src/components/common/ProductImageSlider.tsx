@@ -89,7 +89,7 @@ export function ProductImageSlider({
       aria-label={`${alt} gallery`}
       onKeyDown={handleKeyDown}
     >
-      <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-border bg-surface-raised">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-border bg-text-primary">
         <div
           ref={trackRef}
           onScroll={handleScroll}
@@ -116,7 +116,8 @@ export function ProductImageSlider({
                 src={src}
                 alt={hasMultiple ? `${alt} — view ${index + 1}` : alt}
                 draggable={false}
-                className="size-full select-none object-cover"
+                referrerPolicy="no-referrer"
+                className="size-full select-none object-contain p-3"
               />
             </div>
           ))}
@@ -183,7 +184,7 @@ export function ProductImageSlider({
                 aria-label={`View image ${index + 1}`}
                 aria-pressed={isSelected}
                 className={cn(
-                  'size-12 overflow-hidden rounded-input border-2 bg-surface-raised transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  'size-12 overflow-hidden rounded-input border-2 bg-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   isSelected
                     ? 'border-lime'
                     : 'border-border hover:border-text-muted',
@@ -193,7 +194,8 @@ export function ProductImageSlider({
                   src={src}
                   alt={`${alt} thumbnail ${index + 1}`}
                   draggable={false}
-                  className="size-full select-none object-cover"
+                  referrerPolicy="no-referrer"
+                  className="size-full select-none object-contain p-1"
                 />
               </button>
             );

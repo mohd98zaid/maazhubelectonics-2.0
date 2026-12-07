@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   ArrowRight,
+  ArrowUpRight,
   Building2,
   CheckCircle2,
   Clock,
@@ -8,6 +9,7 @@ import {
   MessageCircle,
   ShieldCheck,
   Sparkles,
+  Star,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
@@ -23,6 +25,7 @@ import { PageShell } from '@/components/layout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { NOON_SELLER_PROFILE, NOON_SELLER_REVIEWS } from '@/data/noonSeller';
 import {
   PRICE_ON_REQUEST_LABEL,
   PRODUCT_ON_DEMAND_LABEL,
@@ -105,8 +108,8 @@ export function HomePage() {
     for (const item of products) {
       if (isHeroTagged(item)) addUnique(item);
     }
-    addUnique(products.find((item) => item.id === 'mh-lns-001'));
-    addUnique(products.find((item) => item.id === 'mh-con-001'));
+    addUnique(products.find((item) => item.id === 'mh-cam-sony-a7iv'));
+    addUnique(products.find((item) => item.id === 'mh-lns-sigma-2470'));
     for (const item of products) {
       addUnique(item);
     }
@@ -116,10 +119,7 @@ export function HomePage() {
       title: item.name,
       subtitle: `${item.brand} • ${item.category}`,
       specs: item.shortSpecs,
-      image:
-        item.id === 'mh-cam-001' && item.source !== 'seller'
-          ? './images/products/hero-gear.jpg'
-          : item.images[0] ?? './images/products/angle-detail.svg',
+      image: item.images[0] ?? './images/products/angle-detail.svg',
       href: `/products/${item.id}`,
     }));
   }, [products]);
@@ -438,6 +438,16 @@ export function HomePage() {
                     <ArrowRight aria-hidden="true" />
                   </Link>
                 </Button>
+                <Button asChild variant="outline">
+                  <a
+                    href={NOON_SELLER_PROFILE.profileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Verified Noon Seller ({NOON_SELLER_PROFILE.rating}★)
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </Button>
               </div>
             </div>
 
@@ -457,6 +467,92 @@ export function HomePage() {
                     {item.description}
                   </p>
                 </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Verified Noon UAE Seller Metrics & Customer Reviews */}
+          <div className="space-y-5 border-t border-border pt-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1">
+                <p className="text-caption font-semibold uppercase tracking-wider text-lime">
+                  Noon UAE Verified Seller Profile &middot; {NOON_SELLER_PROFILE.sellerId}
+                </p>
+                <h3 className="text-h3 font-bold text-text-primary">
+                  Rated {NOON_SELLER_PROFILE.rating}/5 across {NOON_SELLER_PROFILE.ratingsCount} Customer Ratings ({NOON_SELLER_PROFILE.reviewsCount} Reviews)
+                </h3>
+              </div>
+              <a
+                href={NOON_SELLER_PROFILE.profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-pill border border-border bg-surface-raised px-4 text-xs font-semibold text-lime transition-colors hover:border-lime"
+              >
+                <span>View on Noon UAE</span>
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="rounded-input border border-border bg-surface-raised p-3.5">
+                <p className="flex items-center gap-1.5 text-lg font-bold text-lime">
+                  <Star className="size-4 fill-rating text-rating" aria-hidden="true" />
+                  {NOON_SELLER_PROFILE.rating}
+                </p>
+                <p className="text-caption text-text-secondary">
+                  {NOON_SELLER_PROFILE.positiveRatingPercent} Positive Ratings
+                </p>
+              </div>
+              <div className="rounded-input border border-border bg-surface-raised p-3.5">
+                <p className="text-lg font-bold text-text-primary">
+                  {NOON_SELLER_PROFILE.customersLast90Days}
+                </p>
+                <p className="text-caption text-text-secondary">
+                  Customers (Last 90 Days)
+                </p>
+              </div>
+              <div className="rounded-input border border-border bg-surface-raised p-3.5">
+                <p className="text-lg font-bold text-text-primary">
+                  {NOON_SELLER_PROFILE.productAsDescribedPercent}
+                </p>
+                <p className="text-caption text-text-secondary">
+                  Product as Described
+                </p>
+              </div>
+              <div className="rounded-input border border-border bg-surface-raised p-3.5">
+                <p className="text-lg font-bold text-text-primary">
+                  {NOON_SELLER_PROFILE.partnerSince}
+                </p>
+                <p className="text-caption text-text-secondary">
+                  {NOON_SELLER_PROFILE.partnerTenure}
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-3 md:grid-cols-3">
+              {NOON_SELLER_REVIEWS.slice(0, 3).map((review) => (
+                <article
+                  key={review.id}
+                  className="flex flex-col justify-between gap-2 rounded-card border border-border bg-surface-raised p-4"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-text-primary">
+                        {review.author}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-lime">
+                        <Star className="size-3 fill-rating text-rating" aria-hidden="true" />
+                        {review.rating}.0
+                      </span>
+                    </div>
+                    <p className="text-caption text-text-secondary">
+                      &ldquo;{review.comment}&rdquo;
+                    </p>
+                  </div>
+                  <p className="text-[11px] text-text-muted">
+                    Verified Purchase &middot; {review.date}
+                  </p>
+                </article>
               ))}
             </div>
           </div>

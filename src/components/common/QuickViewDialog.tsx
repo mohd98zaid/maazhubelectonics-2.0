@@ -86,7 +86,10 @@ export function QuickViewDialog({
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <PriceTag size="lg" />
-                <RatingStars rating={product.rating} />
+                <RatingStars
+                  rating={product.rating}
+                  reviewCount={product.reviewCount}
+                />
               </div>
               <p className="text-body text-text-secondary">{product.description}</p>
             </div>

@@ -34,7 +34,7 @@ export function ProductCard({
       )}
     >
       <div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-input bg-surface-raised">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-input bg-text-primary">
           <Link
             to={`/products/${product.id}`}
             className="block size-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -43,7 +43,8 @@ export function ProductCard({
               src={imageSrc}
               alt={`${product.brand} ${product.name}`}
               loading="lazy"
-              className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              referrerPolicy="no-referrer"
+              className="size-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.04]"
             />
           </Link>
 
@@ -63,7 +64,11 @@ export function ProductCard({
             <span className="truncate text-caption font-medium text-text-muted">
               {product.brand}
             </span>
-            <RatingStars rating={product.rating} className="shrink-0" />
+            <RatingStars
+              rating={product.rating}
+              reviewCount={product.reviewCount}
+              className="shrink-0"
+            />
           </div>
 
           <Link

@@ -8,31 +8,37 @@ export interface BrandLogoProps {
 }
 
 /**
- * Brand emblem + full company name ("Maaz Hub Electronics Trading LLC").
+ * Stacked corporate brand lockup matching the screenshot aesthetic:
+ * custom icon + "MAAZ HUB / — ELECTRONICS TRADING LLC — / Est. 2013" on mobile & desktop.
  */
 export function BrandLogo({ className, to = '/' }: BrandLogoProps) {
   return (
     <Link
       to={to}
-      aria-label={`${siteConfig.name} home`}
+      aria-label={`${siteConfig.name} — Est. ${siteConfig.establishedYear}`}
       className={cn(
-        'inline-flex min-w-0 items-center gap-2 rounded-pill px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-2.5',
+        'inline-flex min-w-0 items-center gap-2 rounded-pill px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-3',
         className,
       )}
     >
       <img
         src="./favicon.jpg"
         alt=""
-        className="h-7 w-auto shrink-0 rounded-sm object-contain sm:h-8"
+        className="h-8 w-auto shrink-0 rounded-sm object-contain sm:h-10"
       />
-      <span className="inline-flex min-w-0 flex-col leading-tight sm:flex-row sm:items-baseline sm:gap-1.5">
-        <span className="whitespace-nowrap text-base font-bold tracking-tight text-text-primary sm:text-lg">
+      <div className="flex min-w-0 flex-col items-center text-center leading-none">
+        <span className="whitespace-nowrap text-sm font-extrabold uppercase tracking-[0.16em] text-text-primary sm:text-base sm:tracking-[0.2em]">
           Maaz <span className="text-lime">Hub</span>
         </span>
-        <span className="truncate text-[11px] font-medium tracking-wide text-text-secondary sm:text-sm sm:font-semibold sm:text-text-primary">
-          Electronics Trading LLC
+        <div className="mt-1 flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.08em] text-text-secondary sm:text-[10px] sm:tracking-[0.14em]">
+          <span className="h-px w-2.5 shrink-0 bg-text-muted sm:w-4" aria-hidden="true" />
+          <span className="whitespace-nowrap">Electronics Trading LLC</span>
+          <span className="h-px w-2.5 shrink-0 bg-text-muted sm:w-4" aria-hidden="true" />
+        </div>
+        <span className="mt-0.5 text-[9px] font-bold tracking-[0.16em] text-lime sm:text-[10px]">
+          Est. {siteConfig.establishedYear}
         </span>
-      </span>
+      </div>
     </Link>
   );
 }

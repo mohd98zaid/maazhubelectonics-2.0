@@ -63,7 +63,7 @@ export function HeroProductShowcase({
       aria-roledescription="carousel"
       aria-label="Featured equipment spotlight"
     >
-      <div className="relative h-60 w-full overflow-hidden sm:h-68 lg:h-72 lg:w-96 xl:w-[440px]">
+      <div className="relative h-60 w-full overflow-hidden bg-text-primary sm:h-68 lg:h-72 lg:w-96 xl:w-[440px]">
         {exitingItem && exitingItem.id !== currentItem.id ? (
           <div
             key={`hero-out-${turnTick}-${exitingItem.id}`}
@@ -73,7 +73,8 @@ export function HeroProductShowcase({
             <img
               src={exitingItem.image}
               alt=""
-              className="size-full object-cover"
+              referrerPolicy="no-referrer"
+              className="size-full object-contain p-4 pb-16"
             />
           </div>
         ) : null}
@@ -89,7 +90,8 @@ export function HeroProductShowcase({
           <img
             src={currentItem.image}
             alt={currentItem.title}
-            className="size-full object-cover"
+            referrerPolicy="no-referrer"
+            className="size-full object-contain p-4 pb-16"
           />
         </Link>
 

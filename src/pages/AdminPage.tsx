@@ -758,7 +758,8 @@ export function AdminPage() {
                         <img
                           src={product.images[0]}
                           alt={product.name}
-                          className="size-16 shrink-0 rounded-input border border-border object-cover"
+                          referrerPolicy="no-referrer"
+                          className="size-16 shrink-0 rounded-input border border-border bg-text-primary object-contain p-1"
                         />
                         <div className="space-y-0.5">
                           <div className="flex flex-wrap items-center gap-2">

@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import {
   ArrowLeft,
+  ArrowUpRight,
   CheckCircle2,
   ChevronRight,
   Mail,
   MessageCircle,
   PackageX,
   ShieldCheck,
+  Star,
   Truck,
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
@@ -25,6 +27,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { NOON_SELLER_PROFILE, NOON_SELLER_REVIEWS } from '@/data/noonSeller';
 import { siteConfig } from '@/lib/site';
 import { useToast } from '@/lib/toastContext';
 import { useCatalog } from '@/lib/useCatalog';
@@ -126,6 +129,9 @@ function ProductDetailView({ id }: { id?: string }) {
                 >
                   {product.stockStatus}
                 </Badge>
+                {product.warranty ? (
+                  <Badge variant="outline">{product.warranty}</Badge>
+                ) : null}
               </div>
 
               <div className="space-y-2">
@@ -139,7 +145,10 @@ function ProductDetailView({ id }: { id?: string }) {
 
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <PriceTag size="lg" />
-                <RatingStars rating={product.rating} />
+                <RatingStars
+                  rating={product.rating}
+                  reviewCount={product.reviewCount}
+                />
               </div>
 
               <Separator className="bg-border" />
@@ -262,29 +271,70 @@ function ProductDetailView({ id }: { id?: string }) {
             </TabsContent>
 
             <TabsContent value="reviews" className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-h3 font-semibold text-text-primary">
-                  Verified Trade Rating
-                </h2>
-                <RatingStars rating={product.rating} />
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="space-y-0.5">
+                  <h2 className="text-h3 font-semibold text-text-primary">
+                    Verified Noon UAE Reviews &amp; Seller Rating
+                  </h2>
+                  <p className="text-caption text-text-secondary">
+                    Seller score: {NOON_SELLER_PROFILE.rating}/5 ({NOON_SELLER_PROFILE.ratingsCount} ratings, {NOON_SELLER_PROFILE.positiveRatingPercent} positive on Noon UAE)
+                  </p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <RatingStars
+                    rating={product.rating}
+                    reviewCount={product.reviewCount}
+                  />
+                  <a
+                    href={NOON_SELLER_PROFILE.profileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-lime hover:underline"
+                  >
+                    Noon Profile
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-card border border-border bg-surface-raised p-4">
-                  <p className="text-sm font-semibold text-text-primary">
-                    Tariq A. — Dubai
-                  </p>
-                  <p className="mt-1 text-caption text-text-secondary">
-                    Fast WhatsApp quote turnaround and verified optics. Hardware arrived sealed as promised.
-                  </p>
-                </div>
-                <div className="rounded-card border border-border bg-surface-raised p-4">
-                  <p className="text-sm font-semibold text-text-primary">
-                    Zaid M. — Abu Dhabi
-                  </p>
-                  <p className="mt-1 text-caption text-text-secondary">
-                    Reliable B2B sourcing and responsive dispatch coordination for studio gear.
-                  </p>
-                </div>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {(() => {
+                  const matched = NOON_SELLER_REVIEWS.filter(
+                    (rev) => rev.productId === product.id,
+                  );
+                  const displayReviews =
+                    matched.length > 0
+                      ? [
+                          ...matched,
+                          ...NOON_SELLER_REVIEWS.filter(
+                            (rev) => !rev.productId,
+                          ),
+                        ].slice(0, 3)
+                      : NOON_SELLER_REVIEWS.slice(0, 3);
+                  return displayReviews.map((rev) => (
+                    <div
+                      key={rev.id}
+                      className="flex flex-col justify-between gap-2 rounded-card border border-border bg-surface-raised p-4"
+                    >
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="text-sm font-semibold text-text-primary">
+                            {rev.author}
+                          </p>
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-lime">
+                            <Star className="size-3 fill-rating text-rating" aria-hidden="true" />
+                            {rev.rating}.0
+                          </span>
+                        </div>
+                        <p className="text-caption text-text-secondary">
+                          &ldquo;{rev.comment}&rdquo;
+                        </p>
+                      </div>
+                      <p className="text-[11px] text-text-muted">
+                        {rev.productLabel ?? 'Verified Noon UAE Purchase'} &middot; {rev.date}
+                      </p>
+                    </div>
+                  ));
+                })()}
               </div>
             </TabsContent>
           </Tabs>

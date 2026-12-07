@@ -26,8 +26,10 @@ export interface Product {
   price: number;
   oldPrice?: number;
   rating: number;
+  reviewCount?: number;
   shortSpecs: string;
   description: string;
+  warranty?: string;
   images: string[];
   stockStatus: StockStatus;
   tags: string[];

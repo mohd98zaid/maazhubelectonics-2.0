@@ -81,7 +81,8 @@ function SlotInner({ item }: { item: HeroShowcaseItem }) {
         <img
           src={item.image}
           alt={item.title}
-          className="size-24 rounded-input border border-border object-cover"
+          referrerPolicy="no-referrer"
+          className="size-24 rounded-input border border-border bg-text-primary object-contain p-1.5"
         />
         <span className="mt-2 flex justify-end text-text-secondary transition-colors group-hover:text-lime">
           <ArrowUpRight className="size-4" aria-hidden="true" />

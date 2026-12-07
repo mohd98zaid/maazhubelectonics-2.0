@@ -1,645 +1,560 @@
 [
   {
-    "id": "mh-cam-001",
-    "name": "Alpha A7 IV Mirrorless Camera",
-    "brand": "Sony",
+    "id": "mh-cam-dji-pocket4",
+    "name": "DJI Osmo Pocket 4 Creator Combo",
+    "brand": "DJI",
     "category": "Cameras",
-    "price": 7850,
-    "oldPrice": 9150,
-    "rating": 4.9,
-    "shortSpecs": "33 MP Full-Frame | 4K 60p | 5-Axis IBIS",
-    "description": "Hybrid full-frame mirrorless body engineered for commercial photography and 10-bit 4K video creators. Inspected by MaazHub technicians with clean sensor and shutter verification.",
+    "price": 0,
+    "rating": 4.2,
+    "reviewCount": 705,
+    "shortSpecs": "1\" CMOS | 4K/240fps | 3-Axis Gimbal | 107GB + Mic 3",
+    "description": "Pocket Gimbal Vlog Camera featuring 1-inch CMOS sensor, 4K/240fps capture, 2x lossless zoom, 107GB built-in storage, Mic 3 Transmitter, and Osmo Mini Tripod. Backed by 1 year manufacturer warranty via Maaz Hub Electronics Trading LLC.",
+    "warranty": "1 Year Official Manufacturer Warranty",
     "images": [
-      "./images/products/cam-mirrorless-black.jpg",
-      "./images/products/hero-gear.jpg"
+      "https://f.nooncdn.com/p/pzsku/ZA2047132A66372E2E7E6Z/45/_/1780572441/815c24c3-19c1-4606-b946-7db02e2ed98d.jpg?width=800"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Hero Featured", "Bestseller"],
-    "createdAt": "2026-12-05T10:00:00.000Z"
+    "tags": ["Hero Featured", "Best Seller"],
+    "createdAt": "2026-12-07T10:30:00.000Z"
   },
   {
-    "id": "mh-cam-002",
-    "name": "Alpha A7 III Mirrorless Camera",
+    "id": "mh-cam-sony-a7iv",
+    "name": "Sony Alpha 7 IV Full-Frame Mirrorless Camera",
     "brand": "Sony",
     "category": "Cameras",
-    "price": 5200,
-    "oldPrice": 6500,
+    "price": 0,
+    "rating": 4.4,
+    "reviewCount": 68,
+    "shortSpecs": "33 MP Full-Frame Exmor R | 4K Video | ILCE-7M4",
+    "description": "Sony Alpha 7 IV Full-Frame Mirrorless Interchangeable Lens Camera (ILCE-7M4) with 33 MP back-illuminated Exmor R CMOS sensor. Inspected and supplied by Maaz Hub Electronics Trading LLC across the UAE & GCC.",
+    "warranty": "1 Year Seller Warranty",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/Z8ED40E8DEBC12F87600BZ/45/_/1780467187/74c08ce0-b1c8-4996-9b9b-e9675f55b691.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Hero Featured", "Popular"],
+    "createdAt": "2026-12-07T10:25:00.000Z"
+  },
+  {
+    "id": "mh-lns-sigma-2470",
+    "name": "SIGMA 24-70mm F2.8 DG DN II | Art (Sony E-Mount)",
+    "brand": "SIGMA",
+    "category": "Lenses",
+    "price": 0,
+    "rating": 4.4,
+    "reviewCount": 42,
+    "shortSpecs": "F2.8 Art Zoom | Sony E-Mount | Fast Autofocus",
+    "description": "SIGMA 24-70mm F2.8 DG DN II | Art lens engineered for Sony E-Mount mirrorless cameras with tactile aperture ring and razor-sharp corner-to-corner optics. Model 57A965 with 1 year seller warranty.",
+    "warranty": "1 Year Seller Warranty",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/Z74787E185A3EB7C104E7Z/45/_/1778591975/e3d75557-f64e-4c3c-927f-aa20cf51e7d3.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Hero Featured", "Art Series"],
+    "createdAt": "2026-12-07T10:20:00.000Z"
+  },
+  {
+    "id": "mh-cam-insta360-x6",
+    "name": "Insta360 X6 360 Camera Essentials Bundle",
+    "brand": "Insta360",
+    "category": "Cameras",
+    "price": 0,
+    "rating": 4.5,
+    "reviewCount": 98,
+    "shortSpecs": "8K 360 Video | 120MP | 2x Batteries + 114cm Selfie Stick",
+    "description": "Complete Insta360 X6 8K 360 Essentials Bundle including 2 Extreme Batteries, 114cm Invisible Selfie Stick, Lens Cap, Fast Charge Case, Pouch, and USB-C Cable.",
+    "warranty": "1 Year Seller Warranty",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/ZEA25C2AAFA7E7A9F9E0BZ/45/_/1795428371/550abe3d-88db-4001-820c-dfe2fd6c75aa.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Best Seller"],
+    "createdAt": "2026-12-07T10:15:00.000Z"
+  },
+  {
+    "id": "mh-cam-insta360-luna",
+    "name": "Insta360 Luna Ultra Standard Bundle",
+    "brand": "Insta360",
+    "category": "Cameras",
+    "price": 0,
+    "rating": 4.5,
+    "reviewCount": 91,
+    "shortSpecs": "8K Pocket Gimbal | 50MP | Dual Leica Lens System",
+    "description": "Pocket-size 8K gimbal camera featuring Dual Leica Lens System, protective cover, wind guard, thread handle, and wrist strap built for travel and vlogging.",
+    "warranty": "1 Year Seller Warranty",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/ZCFB06A845DF561C1BAECZ/45/_/1781097575/fccbfb68-3174-4121-9fa7-9be49c4a52f8.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Best Seller"],
+    "createdAt": "2026-12-07T10:10:00.000Z"
+  },
+  {
+    "id": "mh-cam-dji-action6",
+    "name": "DJI Osmo Action 6 Adventure Combo",
+    "brand": "DJI",
+    "category": "Cameras",
+    "price": 0,
+    "rating": 4.5,
+    "reviewCount": 232,
+    "shortSpecs": "1/1.1\" Square Sensor | f/2.0–f/4.0 | 38MP | 3 Batteries",
+    "description": "Action camera with 1/1.1-inch square sensor, variable aperture f/2.0–f/4.0, 4K extended outdoor filming, and 3-battery Adventure Combo kit.",
+    "warranty": "1 Year Official Manufacturer Warranty",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/Z2B738879E50B7AED2CD2Z/45/_/1780572152/42e0a095-50ad-43aa-baae-16edd34fd700.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Best Seller"],
+    "createdAt": "2026-12-07T10:05:00.000Z"
+  },
+  {
+    "id": "mh-cam-gopro-max2",
+    "name": "GoPro Max2 True 8K 360 Camera",
+    "brand": "GoPro",
+    "category": "Cameras",
+    "price": 0,
+    "rating": 4.8,
+    "reviewCount": 12,
+    "shortSpecs": "True 8K 360 Video | 29MP Photos | Voice Control",
+    "description": "GoPro Max2 360 action camera capturing True 8K 360 video and 29MP spherical photos with voice control and Official GoPro UAE Warranty.",
+    "warranty": "Official GoPro UAE Warranty",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/ZFBB0D95B9D7B969945DAZ/45/_/1778747961/a7348650-3714-471e-80ea-b693ce0babea.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["UAE Warranty"],
+    "createdAt": "2026-12-07T10:00:00.000Z"
+  },
+  {
+    "id": "mh-cam-fuji-instax-evo",
+    "name": "FUJIFILM Instax Mini EVO Hybrid Instant Camera",
+    "brand": "FUJIFILM",
+    "category": "Cameras",
+    "price": 0,
     "rating": 4.6,
-    "shortSpecs": "24.2 MP Full-Frame | 4K Video | IBIS",
-    "description": "Dependable full-frame workhorse with 693-point phase-detection AF, dual SD card slots, and crisp low-light performance.",
+    "reviewCount": 2300,
+    "shortSpecs": "Gentle Rose | USB-C | Digital Preview | Creative Modes",
+    "description": "FUJIFILM Instax Mini EVO Hybrid Instant Camera in Gentle Rose finish with USB-C charging, digital LCD preview, 100 lens/film effect combinations, and built-in selfie mirror.",
+    "warranty": "1 Year Seller Warranty",
     "images": [
-      "./images/products/cam-mirrorless-black.jpg",
-      "./images/products/lens-prime-black.jpg"
+      "https://f.nooncdn.com/p/pzsku/Z3166EF882FE094F4A25CZ/45/_/1779715914/0aefb76b-535f-4c32-af82-117212200cdc.jpg?width=800"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Today's Special", "Limited Stock"],
-    "createdAt": "2026-12-04T10:00:00.000Z"
+    "tags": ["Best Seller"],
+    "createdAt": "2026-12-07T09:55:00.000Z"
   },
   {
-    "id": "mh-cam-003",
-    "name": "EOS R6 Mark II Body",
+    "id": "mh-cam-kodak-fz55",
+    "name": "Kodak PIXPRO Friendly Zoom FZ55-BK Digital Camera",
+    "brand": "Kodak",
+    "category": "Cameras",
+    "price": 0,
+    "rating": 4.5,
+    "reviewCount": 2300,
+    "shortSpecs": "16 MP | 5x Optical Zoom | 28mm Wide Angle | 2.7\" LCD",
+    "description": "Compact point-and-shoot digital camera featuring a 16MP CMOS sensor, 5x optical zoom, 28mm wide-angle lens, and crisp 2.7-inch LCD viewfinder.",
+    "warranty": "1 Year Seller Warranty",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/Z3D795D8C43E6483364D6Z/45/_/1779094933/68f5566c-0386-442d-93da-78369a4109c1.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Best Seller"],
+    "createdAt": "2026-12-07T09:50:00.000Z"
+  },
+  {
+    "id": "mh-cam-canon-g7xiii",
+    "name": "Canon PowerShot G7 X Mark III Camera",
     "brand": "Canon",
     "category": "Cameras",
-    "price": 7390,
-    "oldPrice": 8490,
-    "rating": 4.7,
-    "shortSpecs": "24.2 MP | 4K 60p | In-Body IS",
-    "description": "High-speed full-frame mirrorless camera featuring 40 fps electronic burst shooting and intelligent subject tracking.",
+    "price": 0,
+    "rating": 3.6,
+    "reviewCount": 201,
+    "shortSpecs": "20.1 MP | 4.2x Optical Zoom | Tilt Touchscreen | Wi-Fi",
+    "description": "Creator-favorite Canon PowerShot G7 X Mark III point-and-shoot camera with 20.1MP 1.0-type stacked CMOS sensor, 4.2x f/1.8-2.8 zoom lens, and flip touchscreen.",
+    "warranty": "1 Year Seller Warranty",
     "images": [
-      "./images/products/cam-mirrorless-black.jpg",
-      "./images/products/lens-tele-zoom.jpg"
+      "https://f.nooncdn.com/p/pzsku/Z62AAE2724D787F44348CZ/45/_/1779791573/d790714e-32a6-4019-83d6-0e92bc6905cd.jpg?width=800"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Bestseller"],
-    "createdAt": "2026-12-03T10:00:00.000Z"
+    "tags": ["Best Seller"],
+    "createdAt": "2026-12-07T09:45:00.000Z"
   },
   {
-    "id": "mh-cam-004",
-    "name": "X-T5 APS-C Mirrorless Body",
-    "brand": "Fujifilm",
+    "id": "mh-cam-canon-r50v",
+    "name": "Canon EOS R50 V | RF-S 14-30mm F4-6.3 IS STM PZ Kit",
+    "brand": "Canon",
     "category": "Cameras",
-    "price": 6750,
-    "rating": 4.6,
-    "shortSpecs": "40.2 MP APS-C | 6.2K Video | Classic Design",
-    "description": "Tactile dial-driven APS-C camera with classic Film Simulation modes and compact weather-sealed magnesium chassis.",
+    "price": 0,
+    "rating": 4.2,
+    "reviewCount": 9,
+    "shortSpecs": "APS-C Video Hybrid | RF-S 14-30mm Power Zoom Kit",
+    "description": "Canon EOS R50 V creator mirrorless kit bundled with the compact RF-S 14-30mm F4-6.3 IS STM Power Zoom lens for smooth vlogging and 4K production.",
+    "warranty": "1 Year Seller Warranty",
     "images": [
-      "./images/products/cam-retro-silver.jpg",
-      "./images/products/lens-prime-black.jpg"
+      "https://f.nooncdn.com/p/pzsku/ZB02C8A2C8B6463594310Z/45/_/1779791794/68e96200-bb42-4dc5-ba93-c0d4157466cc.jpg?width=800"
     ],
     "stockStatus": "In Stock",
-    "tags": ["For Creators"],
-    "createdAt": "2026-12-02T10:00:00.000Z"
+    "tags": ["New Arrival"],
+    "createdAt": "2026-12-07T09:40:00.000Z"
   },
   {
-    "id": "mh-cam-005",
-    "name": "FX30 Cinema Line Camera",
-    "brand": "Sony",
-    "category": "Cameras",
-    "price": 6290,
-    "oldPrice": 6950,
-    "rating": 4.8,
-    "shortSpecs": "Super 35 | S-Cinetone | 4K 120p",
-    "description": "Dedicated compact cinema camera with active cooling, dual base ISO, and cage-ready mounting points.",
-    "images": [
-      "./images/products/cam-cinema-rig.jpg",
-      "./images/products/lens-tele-zoom.jpg"
-    ],
-    "stockStatus": "Pre Order",
-    "tags": ["Pre Order"],
-    "createdAt": "2026-12-01T10:00:00.000Z"
-  },
-  {
-    "id": "mh-cam-006",
-    "name": "Z8 Full-Frame Mirrorless Body",
+    "id": "mh-cam-nikon-z6iii",
+    "name": "Nikon Z6 III Mirrorless Camera Body",
     "brand": "Nikon",
     "category": "Cameras",
-    "price": 12590,
-    "oldPrice": 13890,
-    "rating": 4.9,
-    "shortSpecs": "45.7 MP Stacked | 8K 60p | 120 fps Burst",
-    "description": "Flagship stacked-sensor hybrid camera delivering blackout-free shooting and internal 12-bit RAW video.",
-    "images": [
-      "./images/products/cam-mirrorless-black.jpg",
-      "./images/products/cam-cinema-rig.jpg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["Pro Flagship"],
-    "createdAt": "2026-11-30T10:00:00.000Z"
-  },
-  {
-    "id": "mh-cam-007",
-    "name": "EOS R5 Mark II Mirrorless",
-    "brand": "Canon",
-    "category": "Cameras",
-    "price": 14350,
-    "oldPrice": 15650,
-    "rating": 4.9,
-    "shortSpecs": "45 MP Stacked | Eye Control AF | 8K RAW",
-    "description": "Next-gen Canon hybrid body built for wildlife, studio fashion, and broadcast cinema workflows.",
-    "images": [
-      "./images/products/cam-cinema-rig.jpg",
-      "./images/products/cam-mirrorless-black.jpg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["Pro Flagship"],
-    "createdAt": "2026-11-29T10:00:00.000Z"
-  },
-  {
-    "id": "mh-cam-008",
-    "name": "X100VI Compact Rangefinder",
-    "brand": "Fujifilm",
-    "category": "Cameras",
-    "price": 6950,
+    "price": 0,
     "rating": 4.8,
-    "shortSpecs": "40.2 MP | 23mm F2 Fixed | 6-Stop IBIS",
-    "description": "Pocketable street photography icon featuring classic silver dials, built-in ND filter, and hybrid optical viewfinder.",
+    "reviewCount": 14,
+    "shortSpecs": "Full-Frame Partially Stacked | High-Res EVF | 6K RAW",
+    "description": "Nikon Z6 III mirrorless body delivering rapid readout performance, bright EVF clarity, and high-bitrate internal video recording.",
+    "warranty": "1 Year Seller Warranty",
     "images": [
-      "./images/products/cam-retro-silver.jpg",
-      "./images/products/hero-gear.jpg"
-    ],
-    "stockStatus": "Pre Order",
-    "tags": ["Popular", "Limited Stock"],
-    "createdAt": "2026-11-28T10:00:00.000Z"
-  },
-  {
-    "id": "mh-lns-001",
-    "name": "Creator Lens 50mm F1.8",
-    "brand": "Sony",
-    "category": "Lenses",
-    "price": 950,
-    "oldPrice": 1130,
-    "rating": 4.7,
-    "shortSpecs": "For Portraits & Video | Fast F1.8 Aperture",
-    "description": "Lightweight standard prime delivering smooth bokeh and sharp edge-to-edge clarity for portraits and travel reels.",
-    "images": [
-      "./images/products/lens-prime-black.jpg",
-      "./images/products/cam-mirrorless-black.jpg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["Promo", "Bestseller"],
-    "createdAt": "2026-12-05T09:00:00.000Z"
-  },
-  {
-    "id": "mh-lns-002",
-    "name": "Zoom Lens 24-70mm F2.8 GM",
-    "brand": "Sony",
-    "category": "Lenses",
-    "price": 4790,
-    "oldPrice": 6090,
-    "rating": 4.5,
-    "shortSpecs": "Professional Zoom | AF | Weather Sealed",
-    "description": "Flagship constant-aperture standard zoom covering wide landscapes to tight portraits with quiet linear autofocus.",
-    "images": [
-      "./images/products/lens-tele-zoom.jpg",
-      "./images/products/lens-prime-black.jpg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["Today's Special", "Limited Time Deal"],
-    "createdAt": "2026-12-04T09:00:00.000Z"
-  },
-  {
-    "id": "mh-lns-003",
-    "name": "RF 70-200mm F2.8L IS USM",
-    "brand": "Canon",
-    "category": "Lenses",
-    "price": 11750,
-    "rating": 4.7,
-    "shortSpecs": "Telephoto Zoom | 5-Stop IS | Weather Sealed",
-    "description": "Collapsible professional telephoto zoom built for weddings, sports, and compressed studio portraiture.",
-    "images": [
-      "./images/products/lens-tele-zoom.jpg",
-      "./images/products/cam-mirrorless-black.jpg"
+      "https://f.nooncdn.com/p/pzsku/Z4FE43C7A4D83E71013DCZ/45/_/1779704318/fbda5956-4b16-4be2-961a-ce4523a30f8b.jpg?width=800"
     ],
     "stockStatus": "In Stock",
     "tags": ["Pro Gear"],
-    "createdAt": "2026-12-03T09:00:00.000Z"
+    "createdAt": "2026-12-07T09:35:00.000Z"
   },
   {
-    "id": "mh-lns-004",
-    "name": "FE 85mm F1.8 Portrait Prime",
+    "id": "mh-lns-sigma-1850",
+    "name": "SIGMA 18-50mm F2.8 DC DN Contemporary (Sony E)",
+    "brand": "SIGMA",
+    "category": "Lenses",
+    "price": 0,
+    "rating": 4.5,
+    "reviewCount": 16,
+    "shortSpecs": "F2.8 Constant Aperture | APS-C Sony E-Mount | Compact",
+    "description": "Ultra-compact standard zoom lens for Sony APS-C mirrorless bodies offering constant F2.8 brightness and quiet stepping motor autofocus.",
+    "warranty": "1 Year Seller Warranty",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/Z389483436F3147B032EEZ/45/_/1778592257/76db0c23-81c9-4727-9d1c-973f82493303.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Best Seller"],
+    "createdAt": "2026-12-07T09:30:00.000Z"
+  },
+  {
+    "id": "mh-lns-tamron-2875",
+    "name": "Tamron A063S 28-75mm F/2.8 Di III VXD G2 (Sony E)",
+    "brand": "Tamron",
+    "category": "Lenses",
+    "price": 0,
+    "rating": 5.0,
+    "reviewCount": 17,
+    "shortSpecs": "F/2.8 VXD G2 | Sony E-Mount | Linear AF Motor",
+    "description": "Second-generation Tamron 28-75mm F/2.8 Di III VXD G2 standard zoom delivering fast VXD linear focus tracking and high optical resolution across full-frame Sony E-Mount.",
+    "warranty": "1 Year Seller Warranty",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/ZFFE19C5CF4473271AA05Z/45/_/1780306528/c0bb78be-5226-4637-8504-e47c9c7ab1c0.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Best Seller"],
+    "createdAt": "2026-12-07T09:25:00.000Z"
+  },
+  {
+    "id": "mh-lns-sony-70200gm",
+    "name": "Sony FE 70-200mm F2.8 GM G Master Lens (SEL70200GM)",
     "brand": "Sony",
     "category": "Lenses",
-    "price": 1950,
-    "oldPrice": 2190,
-    "rating": 4.5,
-    "shortSpecs": "Portrait Lens | Sharp & Light",
-    "description": "Compact mid-telephoto prime with circular 9-blade aperture and customizable focus hold button.",
+    "price": 0,
+    "rating": 5.0,
+    "reviewCount": 1,
+    "shortSpecs": "Telephoto F2.8 G Master | Optical SteadyShot | Weather Sealed",
+    "description": "Sony flagship 70-200mm F2.8 G Master telephoto zoom lens featuring XA elements, nano AR coating, and dual focus actuators.",
+    "warranty": "1 Year Seller Warranty",
     "images": [
-      "./images/products/lens-prime-black.jpg",
-      "./images/products/cam-retro-silver.jpg"
+      "https://f.nooncdn.com/p/pzsku/Z08D83E86894738A6CD7CZ/45/_/1780466329/93fe70da-66a0-477d-9de9-21c29684fe9d.jpg?width=800"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Popular"],
-    "createdAt": "2026-12-02T09:00:00.000Z"
+    "tags": ["Pro Gear"],
+    "createdAt": "2026-12-07T09:20:00.000Z"
   },
   {
-    "id": "mh-lns-005",
-    "name": "Art Prime Lens 35mm F1.4",
-    "brand": "Sigma",
+    "id": "mh-lns-canon-100400",
+    "name": "Canon EF 100-400mm f/4.5-5.6L IS II USM Telephoto Lens",
+    "brand": "Canon",
     "category": "Lenses",
-    "price": 2390,
-    "oldPrice": 2850,
-    "rating": 4.7,
-    "shortSpecs": "Ultra Sharp | Low Light | Art Series",
-    "description": "Bright wide-standard prime designed for documentary, street, and cinematic handheld work.",
+    "price": 0,
+    "rating": 5.0,
+    "reviewCount": 49,
+    "shortSpecs": "L-Series Super Telephoto | 4-Stop IS | Air Sphere Coating",
+    "description": "Canon L-Series EF 100-400mm f/4.5-5.6L IS II USM telephoto zoom engineered for wildlife, aviation, and sports photography.",
+    "warranty": "1 Year Seller Warranty",
     "images": [
-      "./images/products/lens-prime-black.jpg",
-      "./images/products/cam-cinema-rig.jpg"
+      "https://f.nooncdn.com/p/pzsku/Z24B38F96C1A783125876Z/45/_/1779790856/8191ba4f-2cad-4e03-b907-9424500f3021.jpg?width=800"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Popular", "For Creators"],
-    "createdAt": "2026-12-01T09:00:00.000Z"
+    "tags": ["Pro Gear"],
+    "createdAt": "2026-12-07T09:15:00.000Z"
   },
   {
-    "id": "mh-lns-006",
-    "name": "FE 20mm F1.8 G Ultra-Wide",
-    "brand": "Sony",
-    "category": "Lenses",
-    "price": 3050,
-    "oldPrice": 3490,
-    "rating": 4.8,
-    "shortSpecs": "Ultra-Wide | Gimbal Friendly | 373g",
-    "description": "Featherweight ultra-wide prime ideal for vlogging, architecture, astrophotography, and gimbal stabilization.",
-    "images": [
-      "./images/products/lens-prime-black.jpg",
-      "./images/products/hero-gear.jpg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["For Creators"],
-    "createdAt": "2026-11-27T09:00:00.000Z"
-  },
-  {
-    "id": "mh-lns-007",
-    "name": "XF 56mm F1.2 R WR Portrait",
-    "brand": "Fujifilm",
-    "category": "Lenses",
-    "price": 3450,
-    "oldPrice": 3910,
-    "rating": 4.9,
-    "shortSpecs": "85mm Equiv | F1.2 Aperture | Weather Sealed",
-    "description": "Fast portrait prime engineered for Fujifilm X-mount sensors with dreamy background separation.",
-    "images": [
-      "./images/products/lens-prime-black.jpg",
-      "./images/products/cam-retro-silver.jpg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["Bestseller"],
-    "createdAt": "2026-11-26T09:00:00.000Z"
-  },
-  {
-    "id": "mh-con-001",
-    "name": "PlayStation 5 Console (1 TB)",
-    "brand": "PlayStation",
-    "category": "Consoles",
-    "price": 2390,
-    "oldPrice": 2590,
-    "rating": 4.8,
-    "shortSpecs": "4K Gaming | DualSense | Ultra-Fast SSD",
-    "description": "Sony PlayStation 5 Disc Edition with 1 TB NVMe storage, 120Hz output support, and DualSense wireless controller.",
-    "images": [
-      "./images/products/console-ps-tower.jpg",
-      "./images/products/acc-controller.jpg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["Today's Special", "Promo", "Free Delivery"],
-    "createdAt": "2026-12-05T08:00:00.000Z"
-  },
-  {
-    "id": "mh-con-002",
-    "name": "Xbox Series X (1 TB)",
-    "brand": "Xbox",
-    "category": "Consoles",
-    "price": 2150,
-    "rating": 4.5,
-    "shortSpecs": "4K Gaming | 120 FPS | Game Pass Ready",
-    "description": "True 4K console gaming powerhouse with Quick Resume, Dolby Vision support, and matte obsidian chassis.",
-    "images": [
-      "./images/products/console-tower.svg",
-      "./images/products/hero-gear.jpg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["Bestseller"],
-    "createdAt": "2026-12-04T08:00:00.000Z"
-  },
-  {
-    "id": "mh-con-003",
-    "name": "Switch OLED Model",
-    "brand": "Nintendo",
-    "category": "Consoles",
-    "price": 1390,
-    "oldPrice": 1560,
-    "rating": 4.8,
-    "shortSpecs": "7-inch OLED Screen | Docked & Handheld",
-    "description": "Vibrant 7-inch OLED handheld console with wide adjustable stand, 64 GB internal storage, and LAN dock.",
-    "images": [
-      "./images/products/console-handheld.svg",
-      "./images/products/angle-detail.svg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["Popular"],
-    "createdAt": "2026-12-03T08:00:00.000Z"
-  },
-  {
-    "id": "mh-con-004",
-    "name": "Steam Deck OLED (512 GB)",
-    "brand": "Valve",
-    "category": "Consoles",
-    "price": 2560,
-    "rating": 4.9,
-    "shortSpecs": "90Hz HDR OLED | 512 GB NVMe | Wi-Fi 6E",
-    "description": "Portable PC gaming powerhouse with high-contrast HDR OLED display, quiet thermals, and long-lasting battery.",
-    "images": [
-      "./images/products/console-handheld.svg",
-      "./images/products/angle-detail.svg"
-    ],
-    "stockStatus": "Pre Order",
-    "tags": ["Pre Order"],
-    "createdAt": "2026-12-02T08:00:00.000Z"
-  },
-  {
-    "id": "mh-con-005",
-    "name": "PlayStation 5 Slim Digital (1 TB)",
-    "brand": "PlayStation",
-    "category": "Consoles",
-    "price": 1950,
-    "oldPrice": 2090,
-    "rating": 4.7,
-    "shortSpecs": "Slim Chassis | 1 TB SSD | Digital Edition",
-    "description": "Streamlined digital-first PS5 edition for instant library downloads and whisper-quiet living room setup.",
-    "images": [
-      "./images/products/console-ps-tower.jpg",
-      "./images/products/acc-controller.jpg"
-    ],
-    "stockStatus": "Out of Stock",
-    "tags": ["Limited Stock"],
-    "createdAt": "2026-12-01T08:00:00.000Z"
-  },
-  {
-    "id": "mh-con-006",
-    "name": "PlayStation 5 Pro (2 TB)",
-    "brand": "PlayStation",
-    "category": "Consoles",
-    "price": 3050,
-    "oldPrice": 3260,
-    "rating": 4.9,
-    "shortSpecs": "2 TB SSD | Ray Tracing | AI Upscaling",
-    "description": "Enhanced PS5 Pro hardware delivering locked 60 FPS ray-traced 4K visuals and expanded 2 TB storage.",
-    "images": [
-      "./images/products/console-ps-tower.jpg",
-      "./images/products/hero-gear.jpg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["New Arrival"],
-    "createdAt": "2026-11-30T08:00:00.000Z"
-  },
-  {
-    "id": "mh-con-007",
-    "name": "ROG Ally X Handheld (1 TB)",
-    "brand": "ASUS",
-    "category": "Consoles",
-    "price": 3490,
-    "oldPrice": 3690,
-    "rating": 4.7,
-    "shortSpecs": "120Hz VRR | 24 GB RAM | 80Wh Battery",
-    "description": "High-end Windows handheld with upgraded 80Wh battery, dual USB-C ports, and full-size M.2 2280 SSD support.",
-    "images": [
-      "./images/products/console-handheld.svg",
-      "./images/products/hero-gear.jpg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["Portable PC"],
-    "createdAt": "2026-11-27T08:00:00.000Z"
-  },
-  {
-    "id": "mh-gam-001",
-    "name": "Spider-Man 2 PS5 Edition",
-    "brand": "PlayStation",
-    "category": "Games",
-    "price": 175,
-    "oldPrice": 220,
-    "rating": 4.9,
-    "shortSpecs": "PS5 Disc | DualSense Haptics | 60 FPS",
-    "description": "Sealed physical PS5 copy featuring fast travel across New York and dynamic DualSense trigger feedback.",
-    "images": [
-      "./images/products/game-case-collection.jpg",
-      "./images/products/console-ps-tower.jpg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["Bestseller"],
-    "createdAt": "2026-12-05T07:00:00.000Z"
-  },
-  {
-    "id": "mh-gam-002",
-    "name": "Elden Ring Shadow Edition (PS5)",
-    "brand": "PlayStation",
-    "category": "Games",
-    "price": 189,
-    "oldPrice": 220,
-    "rating": 4.8,
-    "shortSpecs": "Base Game + Expansion | Physical Disc",
-    "description": "Complete open-world action RPG bundle including the Shadow of the Erdtree expansion.",
-    "images": [
-      "./images/products/game-case-collection.jpg",
-      "./images/products/acc-controller.jpg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["Popular"],
-    "createdAt": "2026-12-04T07:00:00.000Z"
-  },
-  {
-    "id": "mh-gam-003",
-    "name": "Zelda: Tears of the Kingdom",
-    "brand": "Nintendo",
-    "category": "Games",
-    "price": 185,
-    "oldPrice": 210,
-    "rating": 4.9,
-    "shortSpecs": "Nintendo Switch Cartridge | Tested",
-    "description": "Acclaimed open-air adventure across Hyrule's skies and depths. Authentic tested cartridge with original case.",
-    "images": [
-      "./images/products/game-case-collection.jpg",
-      "./images/products/console-handheld.svg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["Bestseller"],
-    "createdAt": "2026-12-03T07:00:00.000Z"
-  },
-  {
-    "id": "mh-gam-004",
-    "name": "Forza Horizon 5 (Xbox)",
-    "brand": "Xbox",
-    "category": "Games",
-    "price": 130,
-    "oldPrice": 175,
-    "rating": 4.6,
-    "shortSpecs": "Xbox Series X/One | 4K HDR | Smart Delivery",
-    "description": "Open-world motorsport festival featuring hundreds of cars, dynamic seasons, and 60 FPS performance mode.",
-    "images": [
-      "./images/products/game-case-collection.jpg",
-      "./images/products/acc-racing-wheel.jpg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["Free Delivery"],
-    "createdAt": "2026-12-02T07:00:00.000Z"
-  },
-  {
-    "id": "mh-gam-005",
-    "name": "Black Myth: Wukong (PS5)",
-    "brand": "PlayStation",
-    "category": "Games",
-    "price": 195,
-    "oldPrice": 229,
-    "rating": 4.8,
-    "shortSpecs": "PS5 Physical Disc | Action RPG",
-    "description": "Mythological action RPG physical release with high-speed boss encounters and 60 FPS performance mode.",
-    "images": [
-      "./images/products/game-case-collection.jpg",
-      "./images/products/console-ps-tower.jpg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["New Arrival"],
-    "createdAt": "2026-11-29T07:00:00.000Z"
-  },
-  {
-    "id": "mh-gam-006",
-    "name": "Astro Bot PS5 Physical Edition",
-    "brand": "PlayStation",
-    "category": "Games",
-    "price": 165,
-    "oldPrice": 199,
-    "rating": 4.9,
-    "shortSpecs": "DualSense Showcase | Family Platformer",
-    "description": "Award-winning PS5 platformer packed with tactile DualSense adaptive trigger mechanics across 50+ planets.",
-    "images": [
-      "./images/products/game-case-collection.jpg",
-      "./images/products/acc-controller.jpg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["Popular"],
-    "createdAt": "2026-11-27T07:00:00.000Z"
-  },
-  {
-    "id": "mh-acc-001",
-    "name": "DualSense Wireless Controller",
-    "brand": "PlayStation",
-    "category": "Accessories",
-    "price": 239,
-    "oldPrice": 285,
-    "rating": 4.4,
-    "shortSpecs": "Haptic Feedback | Adaptive Triggers | USB-C",
-    "description": "Official Sony DualSense controller with tactile triggers, built-in mic array, and Bluetooth multi-device pairing.",
-    "images": [
-      "./images/products/acc-controller.jpg",
-      "./images/products/console-ps-tower.jpg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["Today's Special", "Bestseller"],
-    "createdAt": "2026-12-05T06:00:00.000Z"
-  },
-  {
-    "id": "mh-acc-002",
-    "name": "Xbox Wireless Controller",
-    "brand": "Xbox",
-    "category": "Accessories",
-    "price": 195,
-    "oldPrice": 239,
-    "rating": 4.4,
-    "shortSpecs": "For Xbox & PC | Bluetooth | Textured Grip",
-    "description": "Ergonomic wireless controller with hybrid D-pad, Share button, and seamless Xbox/Windows switching.",
-    "images": [
-      "./images/products/acc-controller.jpg",
-      "./images/products/hero-gear.jpg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["Value Pick"],
-    "createdAt": "2026-12-04T06:00:00.000Z"
-  },
-  {
-    "id": "mh-acc-003",
-    "name": "G Pro X Wireless Headset",
-    "brand": "Logitech",
-    "category": "Accessories",
-    "price": 435,
-    "oldPrice": 565,
-    "rating": 4.5,
-    "shortSpecs": "Blue VO!CE Mic | 7.1 Surround | Lightspeed",
-    "description": "Tournament-grade wireless gaming headset with memory foam earpads and broadcast-quality detachable mic.",
-    "images": [
-      "./images/products/accessory-headset.svg",
-      "./images/products/angle-detail.svg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["Popular", "Comfort Fit"],
-    "createdAt": "2026-12-03T06:00:00.000Z"
-  },
-  {
-    "id": "mh-acc-004",
-    "name": "G29 Driving Force Racing Wheel",
-    "brand": "Logitech",
-    "category": "Accessories",
-    "price": 1290,
-    "oldPrice": 1520,
-    "rating": 4.5,
-    "shortSpecs": "For PlayStation & PC | Force Feedback | Pedals",
-    "description": "Hand-stitched leather wheel with dual-motor force feedback, stainless paddle shifters, and responsive pedal unit.",
-    "images": [
-      "./images/products/acc-racing-wheel.jpg",
-      "./images/products/console-ps-tower.jpg"
-    ],
-    "stockStatus": "In Stock",
-    "tags": ["Sim Racing"],
-    "createdAt": "2026-12-02T06:00:00.000Z"
-  },
-  {
-    "id": "mh-acc-005",
-    "name": "Z6 II Creator Cage & Mic Kit",
+    "id": "mh-lns-nikon-80400",
+    "name": "Nikon AF-S NIKKOR 80-400mm f/4.5-5.6G ED VR Lens",
     "brand": "Nikon",
-    "category": "Accessories",
-    "price": 369,
-    "oldPrice": 435,
-    "rating": 4.6,
-    "shortSpecs": "Cold Shoe Rig | Shotgun Mic | Shock Mount",
-    "description": "All-metal camera cage paired with a compact directional condenser mic for stable run-and-gun filmmaking.",
+    "category": "Lenses",
+    "price": 0,
+    "rating": 4.8,
+    "reviewCount": 12,
+    "shortSpecs": "5x FX Telephoto Zoom | 4-Stop VR | Nano Crystal Coat",
+    "description": "Versatile FX-format NIKKOR telephoto zoom covering 80mm portrait to 400mm wildlife reach with Silent Wave Motor autofocus and Vibration Reduction.",
+    "warranty": "1 Year Seller Warranty",
     "images": [
-      "./images/products/cam-cinema-rig.jpg",
-      "./images/products/cam-mirrorless-black.jpg"
-    ],
-    "stockStatus": "Out of Stock",
-    "tags": ["Limited Stock"],
-    "createdAt": "2026-12-01T06:00:00.000Z"
-  },
-  {
-    "id": "mh-acc-006",
-    "name": "Mechanical Gaming Keyboard 75%",
-    "brand": "Keychron",
-    "category": "Accessories",
-    "price": 390,
-    "oldPrice": 520,
-    "rating": 4.7,
-    "shortSpecs": "Hot-Swappable | RGB | Aluminum Body",
-    "description": "Tactile wireless mechanical keyboard with CNC aluminum frame, gasket mount feel, and multi-device Bluetooth.",
-    "images": [
-      "./images/products/acc-keyboard.jpg",
-      "./images/products/hero-gear.jpg"
+      "https://f.nooncdn.com/p/pzsku/ZE796B10387EBE546F55BZ/45/_/1779716617/2a6ce702-7215-46e5-9b87-6b400bf527b9.jpg?width=800"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Popular", "Tactile Switches"],
-    "createdAt": "2026-11-30T06:00:00.000Z"
+    "tags": ["Pro Gear"],
+    "createdAt": "2026-12-07T09:10:00.000Z"
   },
   {
-    "id": "mh-acc-007",
-    "name": "RS 4 3-Axis Camera Gimbal",
+    "id": "mh-gam-insomniac-spiderman",
+    "name": "INSOMNIAC GAMES Spider-Man (Intl Version) — PS4",
+    "brand": "INSOMNIAC GAMES",
+    "category": "Games",
+    "price": 0,
+    "rating": 4.7,
+    "reviewCount": 185,
+    "shortSpecs": "PlayStation 4 Physical Edition | Action Adventure",
+    "description": "Marvel's Spider-Man PS4 physical edition by Insomniac Games, stocked sealed by Maaz Hub Electronics Trading LLC for UAE & GCC gamers.",
+    "warranty": "Sealed Retail Disc",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/Z04EB771D2C72CDA94F3EZ/45/_/1776946910/23a5bfa2-39c4-4d11-8a39-a24d731d3cca.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Best Seller"],
+    "createdAt": "2026-12-07T09:05:00.000Z"
+  },
+  {
+    "id": "mh-acc-dji-mic-mini",
+    "name": "DJI Mic Mini (2 TX + 1 RX + Charging Case) DMMT01",
     "brand": "DJI",
     "category": "Accessories",
-    "price": 1870,
-    "oldPrice": 2050,
-    "rating": 4.8,
-    "shortSpecs": "3 kg Payload | Native Vertical | Carbon Axis",
-    "description": "Motorized 3-axis stabilizer supporting full-frame mirrorless setups with automated axis locks and vertical switch.",
+    "price": 0,
+    "rating": 4.7,
+    "reviewCount": 485,
+    "shortSpecs": "2 Transmitters + 1 Receiver | Charging Case | Black",
+    "description": "Ultralight wireless lavalier microphone kit (DMMT01) with two transmitters, receiver, and compact charging case for cameras and smartphones.",
+    "warranty": "1 Year Manufacturer Warranty",
     "images": [
-      "./images/products/cam-cinema-rig.jpg",
-      "./images/products/lens-prime-black.jpg"
+      "https://f.nooncdn.com/p/pzsku/Z3D3FBEDB71C4EEDDDA7DZ/45/_/1791809805/12260ae0-cdb7-4720-af17-f5c834d51d59.jpg?width=800"
     ],
     "stockStatus": "In Stock",
-    "tags": ["For Creators"],
-    "createdAt": "2026-11-28T06:00:00.000Z"
+    "tags": ["Best Seller"],
+    "createdAt": "2026-12-07T09:00:00.000Z"
   },
   {
-    "id": "mh-acc-008",
-    "name": "DualSense Edge Pro Controller",
-    "brand": "PlayStation",
+    "id": "mh-acc-zhiyun-weebill2",
+    "name": "Zhiyun-Tech WEEBILL-2 Pro Kit (Transmitter, Servo & Grip)",
+    "brand": "Zhiyun-Tech",
     "category": "Accessories",
-    "price": 780,
-    "oldPrice": 870,
-    "rating": 4.8,
-    "shortSpecs": "Swappable Sticks | Back Paddles | Carry Case",
-    "description": "Customizable competitive PlayStation controller with adjustable trigger stops, remappable back buttons, and braided USB-C.",
+    "price": 0,
+    "rating": 4.7,
+    "reviewCount": 18,
+    "shortSpecs": "3-Axis Gimbal Pro Kit | TransMount Transmitter + Focus Servo",
+    "description": "Full Zhiyun-Tech WEEBILL-2 Pro Kit including image transmitter, focus/zoom servo, sling grip, and padded carrying case for DSLR and mirrorless setups.",
+    "warranty": "1 Year Seller Warranty",
     "images": [
-      "./images/products/acc-controller.jpg",
-      "./images/products/console-ps-tower.jpg"
+      "https://f.nooncdn.com/p/v1641900315/N52394712A_1.jpg?width=800"
     ],
     "stockStatus": "In Stock",
     "tags": ["Pro Gear"],
-    "createdAt": "2026-11-25T06:00:00.000Z"
+    "createdAt": "2026-12-07T08:55:00.000Z"
+  },
+  {
+    "id": "mh-acc-rode-mic",
+    "name": "RODE Compact On-Camera Shotgun Microphone",
+    "brand": "RODE",
+    "category": "Accessories",
+    "price": 0,
+    "rating": 4.8,
+    "reviewCount": 64,
+    "shortSpecs": "Compact Shotgun Mic | Rycote Lyre Shock Mount | 3.5mm",
+    "description": "Compact RODE directional on-camera microphone built for vloggers, mirrorless filmmakers, and field audio capture.",
+    "warranty": "1 Year Seller Warranty",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/ZF43A9D4862C65508F70FZ/45/_/1779199150/9b320902-16ea-4148-b336-a83e2b0bc332.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Creator Audio"],
+    "createdAt": "2026-12-07T08:50:00.000Z"
+  },
+  {
+    "id": "mh-acc-rode-blimp",
+    "name": "RODE Blimp Windshield & Shock Mount System",
+    "brand": "RODE",
+    "category": "Accessories",
+    "price": 0,
+    "rating": 4.8,
+    "reviewCount": 19,
+    "shortSpecs": "Full Wind Protection | Rycote Lyre Suspension | Dead Wombat",
+    "description": "Professional RODE Blimp windshield and Rycote Lyre suspension shock mount system for boom-mounted shotgun microphones in outdoor shoots.",
+    "warranty": "1 Year Seller Warranty",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/Z766B9AFCDDB64B2FF233Z/45/_/1778591769/e019e3f0-1ee0-4dd4-925a-2b5acff149c9.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Pro Audio"],
+    "createdAt": "2026-12-07T08:45:00.000Z"
+  },
+  {
+    "id": "mh-acc-zoom-recorder",
+    "name": "ZOOM Ultra-Portable Digital Audio Recorder",
+    "brand": "ZOOM",
+    "category": "Accessories",
+    "price": 0,
+    "rating": 5.0,
+    "reviewCount": 1,
+    "shortSpecs": "Portable Stereo Recorder | Black/Silver | Field & Podcast",
+    "description": "Compact ZOOM digital stereo audio recorder designed for interviews, music rehearsal, video production sync, and field recording.",
+    "warranty": "1 Year Seller Warranty",
+    "images": [
+      "https://f.nooncdn.com/p/v1597748530/N12844231A_1.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Field Audio"],
+    "createdAt": "2026-12-07T08:40:00.000Z"
+  },
+  {
+    "id": "mh-acc-fuji-film20",
+    "name": "FUJIFILM Instax Mini Film Photo Paper (20 Sheets)",
+    "brand": "FUJIFILM",
+    "category": "Accessories",
+    "price": 0,
+    "rating": 4.6,
+    "reviewCount": 9400,
+    "shortSpecs": "20 Instant Sheets | White Border | ISO 800",
+    "description": "Authentic FUJIFILM Instax Mini 20-sheet film pack compatible with all Instax Mini cameras and printers.",
+    "warranty": "Factory Sealed Pack",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/Z3E03814B28F1305D442EZ/45/_/1779705586/87cf4756-4108-4e17-8656-8d17050620e8.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Best Seller"],
+    "createdAt": "2026-12-07T08:35:00.000Z"
+  },
+  {
+    "id": "mh-acc-gopro-headstrap",
+    "name": "GoPro Advanced Head Strap With QuickClip",
+    "brand": "GoPro",
+    "category": "Accessories",
+    "price": 0,
+    "rating": 4.0,
+    "reviewCount": 68,
+    "shortSpecs": "Adjustable Head Strap + QuickClip Hat Mount | Black",
+    "description": "Official GoPro Head Strap and QuickClip mount for hands-free POV action camera capture.",
+    "warranty": "Original GoPro Accessory",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/Z0C05A507AB41EF20DB5AZ/45/_/1778747704/f7875147-1af3-4c39-98ad-fc7f4d39d35a.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Action Mount"],
+    "createdAt": "2026-12-07T08:30:00.000Z"
+  },
+  {
+    "id": "mh-acc-transcend-1tb",
+    "name": "Transcend 1TB StoreJet 25M3S Rugged External Drive",
+    "brand": "Transcend",
+    "category": "Accessories",
+    "price": 0,
+    "rating": 4.7,
+    "reviewCount": 27,
+    "shortSpecs": "1 TB | USB 3.1 Gen 1 | 2.5\" Shock-Resistant Chassis",
+    "description": "Transcend StoreJet 25M3S (TS1TSJ25M3S) 1TB rugged portable external hard drive built with 3-stage shock protection for camera backups on location.",
+    "warranty": "1 Year Seller Warranty",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/Z20CC8A9D4FD1CA71F616Z/45/_/1780305675/e7cf167f-e47d-42e3-aef4-12aa0e8f4506.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Storage"],
+    "createdAt": "2026-12-07T08:25:00.000Z"
+  },
+  {
+    "id": "mh-acc-panasonic-cr2032",
+    "name": "Panasonic CR2032 Lithium Coin Battery",
+    "brand": "Panasonic",
+    "category": "Accessories",
+    "price": 0,
+    "rating": 4.6,
+    "reviewCount": 520,
+    "shortSpecs": "3V Lithium Cell | Triggers, Remotes & Studio Sensors",
+    "description": "Genuine Panasonic CR2032 3V lithium coin cell batteries trusted for camera remotes, wireless triggers, and electronics.",
+    "warranty": "Sealed Fresh Stock",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/Z4D42C4D1568693C5778FZ/45/_/1780306537/23ff030c-851b-46e0-a468-614baf3be18f.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Power"],
+    "createdAt": "2026-12-07T08:20:00.000Z"
+  },
+  {
+    "id": "mh-acc-ms-elite2",
+    "name": "Microsoft Xbox Elite Wireless Controller Series 2",
+    "brand": "Microsoft",
+    "category": "Accessories",
+    "price": 0,
+    "rating": 3.9,
+    "reviewCount": 115,
+    "shortSpecs": "Adjustable-Tension Thumbsticks | 40h Battery | Carry Case",
+    "description": "Microsoft Xbox Elite Wireless Controller Series 2 with interchangeable thumbsticks, paddles, rubberized wrap-around grip, and rechargeable battery.",
+    "warranty": "1 Year Seller Warranty",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/Z0022695BFE565FFC5AE9Z/45/_/1779705826/a4ec3266-cf24-4cad-aa5a-5a7e5b78b203.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Gaming Gear"],
+    "createdAt": "2026-12-07T08:15:00.000Z"
+  },
+  {
+    "id": "mh-acc-xbox-elite2-blk",
+    "name": "XBOX Elite Wireless Controller Series 2 — Black",
+    "brand": "XBOX",
+    "category": "Accessories",
+    "price": 0,
+    "rating": 4.1,
+    "reviewCount": 8,
+    "shortSpecs": "Pro Gaming Controller | Hair Trigger Locks | Bluetooth",
+    "description": "XBOX Elite Wireless Controller 2 in matte black with customizable profiles via Xbox Accessories app and USB-C charging.",
+    "warranty": "1 Year Seller Warranty",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/Z45D319CA24FE2FF46525Z/45/_/1773139558/a3789e57-0e83-42fa-8621-20b23cfcb006.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Gaming Gear"],
+    "createdAt": "2026-12-07T08:10:00.000Z"
+  },
+  {
+    "id": "mh-acc-gaems-monitor",
+    "name": "GAEMS 19-Inch HD Gaming LED Monitor",
+    "brand": "GAEMS",
+    "category": "Accessories",
+    "price": 0,
+    "rating": 5.0,
+    "reviewCount": 1,
+    "shortSpecs": "19\" HD LED Portable Case Monitor | Console Ready",
+    "description": "GAEMS 19-inch HD LED portable gaming environment monitor built for traveling esports players and console setups.",
+    "warranty": "1 Year Seller Warranty",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/Z767768D76D0305221F0BZ/45/_/1774600733/cc2a1899-5185-479e-b8bb-563b1a010ff0.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Portable Display"],
+    "createdAt": "2026-12-07T08:05:00.000Z"
+  },
+  {
+    "id": "mh-acc-bebouze-vanguard",
+    "name": "bebouze 19-Inch HD LED Vanguard Gaming Monitor",
+    "brand": "bebouze",
+    "category": "Accessories",
+    "price": 0,
+    "rating": 4.8,
+    "reviewCount": 5,
+    "shortSpecs": "19\" HD LED Vanguard Case Display | Black",
+    "description": "bebouze 19-Inch HD LED Vanguard Gaming Monitor enclosed in a rugged travel case for portable gaming across the UAE & GCC.",
+    "warranty": "1 Year Seller Warranty",
+    "images": [
+      "https://f.nooncdn.com/p/pzsku/Z97868DDDC1D9BDBCEFACZ/45/_/1776947346/0dd90d36-de2b-4132-9c1a-6dc632ec0eee.jpg?width=800"
+    ],
+    "stockStatus": "In Stock",
+    "tags": ["Portable Display"],
+    "createdAt": "2026-12-07T08:00:00.000Z"
   }
 ]
