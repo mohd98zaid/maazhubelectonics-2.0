@@ -13,7 +13,7 @@ export function TermsPage() {
         description={`Terms of Service for trade inquiries and equipment supply with ${siteConfig.name}.`}
       />
 
-      <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6">
+      <div className="w-full space-y-6 px-4 py-8 sm:px-6 lg:px-10 xl:px-12">
         <div className="flex items-center gap-3">
           <span className="h-7 w-1 rounded-pill bg-lime" aria-hidden="true" />
           <h1 className="text-h1 font-bold text-text-primary">

@@ -22,7 +22,7 @@ export function ContactPage() {
         description={`Reach ${siteConfig.name} on WhatsApp or via ${siteConfig.supportEmail}.`}
       />
 
-      <div className="mx-auto max-w-4xl space-y-8 px-4 py-8 sm:px-6">
+      <div className="w-full space-y-8 px-4 py-8 sm:px-6 lg:px-10 xl:px-12">
         <div className="space-y-3">
           <div className="flex items-center gap-3">
             <span className="h-7 w-1 rounded-pill bg-lime" aria-hidden="true" />

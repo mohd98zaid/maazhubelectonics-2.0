@@ -36,9 +36,9 @@ import { openGeneralWhatsApp } from '@/lib/whatsapp';
 
 const HERO_STATS = [
   { value: `${PORTFOLIO_BRANDS.length}+`, label: 'Carried Brands' },
+  { value: 'Since 2013', label: 'UAE Trading Legacy' },
   { value: 'UAE & GCC', label: 'Service Region' },
   { value: 'On Demand', label: 'Custom Sourcing' },
-  { value: '24h', label: 'Quote Turnaround' },
 ] as const;
 
 /**
@@ -83,7 +83,7 @@ export function BrandsPage() {
         description={`Explore ${PORTFOLIO_BRANDS.length}+ leading camera, audio, gaming, and tech brands supplied across the UAE & GCC by ${siteConfig.name}. ${PRICE_ON_REQUEST_LABEL}.`}
       />
 
-      <div className="mx-auto max-w-7xl space-y-14 px-4 py-6 sm:px-6 md:py-10">
+      <div className="w-full space-y-14 px-4 py-6 sm:px-6 md:py-10 lg:px-10 xl:px-12">
         {/* Hero Header */}
         <section
           aria-label="Brands portfolio overview"

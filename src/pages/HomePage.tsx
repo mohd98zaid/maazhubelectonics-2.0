@@ -83,46 +83,46 @@ export function HomePage() {
   });
   const [quoteError, setQuoteError] = useState('');
 
-  const heroProduct = products[0];
-  const promoLens =
-    products.find((item) => item.id === 'mh-lns-001') ?? products[1];
-  const promoConsole =
-    products.find((item) => item.id === 'mh-con-001') ?? products[2];
-
   const heroItems: HeroShowcaseItem[] = useMemo(() => {
-    const list: HeroShowcaseItem[] = [];
-    if (heroProduct) {
-      list.push({
-        id: heroProduct.id,
-        title: heroProduct.name,
-        subtitle: `${heroProduct.brand} • Cameras`,
-        specs: heroProduct.shortSpecs,
-        image: './images/products/hero-gear.jpg',
-        href: `/products/${heroProduct.id}`,
+    const isHeroTagged = (item: Product) =>
+      item.tags.some((tag) => {
+        const normalized = tag.trim().toLowerCase();
+        return normalized === 'hero featured' || normalized === 'hero';
       });
+
+    const selected: Product[] = [];
+    const seenIds = new Set<string>();
+
+    const addUnique = (item?: Product) => {
+      if (!item || seenIds.has(item.id) || selected.length >= 3) return;
+      seenIds.add(item.id);
+      selected.push(item);
+    };
+
+    for (const item of products) {
+      if (item.source === 'seller' && isHeroTagged(item)) addUnique(item);
     }
-    if (promoLens) {
-      list.push({
-        id: promoLens.id,
-        title: promoLens.name,
-        subtitle: `${promoLens.brand} • Optics`,
-        specs: promoLens.shortSpecs,
-        image: promoLens.images[0] ?? './images/products/lens-prime-black.jpg',
-        href: `/products/${promoLens.id}`,
-      });
+    for (const item of products) {
+      if (isHeroTagged(item)) addUnique(item);
     }
-    if (promoConsole) {
-      list.push({
-        id: promoConsole.id,
-        title: promoConsole.name,
-        subtitle: `${promoConsole.brand} • Gaming`,
-        specs: promoConsole.shortSpecs,
-        image: promoConsole.images[0] ?? './images/products/console-ps-tower.jpg',
-        href: `/products/${promoConsole.id}`,
-      });
+    addUnique(products.find((item) => item.id === 'mh-lns-001'));
+    addUnique(products.find((item) => item.id === 'mh-con-001'));
+    for (const item of products) {
+      addUnique(item);
     }
-    return list;
-  }, [heroProduct, promoLens, promoConsole]);
+
+    return selected.map((item) => ({
+      id: item.id,
+      title: item.name,
+      subtitle: `${item.brand} • ${item.category}`,
+      specs: item.shortSpecs,
+      image:
+        item.id === 'mh-cam-001' && item.source !== 'seller'
+          ? './images/products/hero-gear.jpg'
+          : item.images[0] ?? './images/products/angle-detail.svg',
+      href: `/products/${item.id}`,
+    }));
+  }, [products]);
 
   const [heroRotation, setHeroRotation] = useState<{
     index: number;
@@ -214,7 +214,7 @@ export function HomePage() {
         description={siteConfig.description}
       />
 
-      <div className="mx-auto max-w-7xl space-y-14 px-4 py-6 sm:px-6 md:py-10">
+      <div className="w-full space-y-14 px-4 py-6 sm:px-6 md:py-10 lg:px-10 xl:px-12">
         {/* Mobile Hero (< md) — Single Navbar search handles search cleanly */}
         <section className="space-y-4 md:hidden" aria-label="Featured company overview">
           <div className="rounded-card-lg border border-border bg-surface p-5">
@@ -274,7 +274,7 @@ export function HomePage() {
           aria-label="Hero showcase"
         >
           <div className="relative flex flex-col justify-between overflow-hidden rounded-card-lg border border-border bg-surface p-8 md:col-span-8 lg:flex-row lg:items-center lg:gap-8">
-            <div className="z-10 max-w-lg space-y-4">
+            <div className="z-10 max-w-xl space-y-4">
               <Badge>
                 <Globe2 aria-hidden="true" />
                 DUBAI &middot; UAE &amp; GCC
@@ -399,7 +399,10 @@ export function HomePage() {
         >
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="min-w-0 space-y-4 lg:col-span-7">
-              <Badge variant="outline">About Us</Badge>
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="outline">About Us</Badge>
+                <Badge>Established 2013 &middot; Since 2013</Badge>
+              </div>
               <h2
                 id="about-home-heading"
                 className="text-h1 font-bold tracking-tight text-text-primary"
@@ -407,7 +410,7 @@ export function HomePage() {
                 {siteConfig.name}
               </h2>
               <p className="text-body leading-relaxed text-text-secondary">
-                Based in Dubai, UAE, {siteConfig.name} supplies verified mirrorless cameras, cinema rigs, precision lenses, and gaming hardware across the Emirates and wider GCC (Saudi Arabia, Qatar, Kuwait, Oman, and Bahrain).
+                Operating since 2013 from Dubai, UAE, {siteConfig.name} has over a decade of trusted experience supplying verified mirrorless cameras, cinema rigs, precision lenses, and gaming hardware across the Emirates and wider GCC (Saudi Arabia, Qatar, Kuwait, Oman, and Bahrain).
               </p>
               <p className="text-body leading-relaxed text-text-secondary">
                 Whether you need ready stock or a specific model sourced on demand, every item is quoted directly on request with straightforward UAE and GCC delivery.

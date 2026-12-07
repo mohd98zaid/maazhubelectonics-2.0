@@ -63,7 +63,7 @@ export function HeroProductShowcase({
       aria-roledescription="carousel"
       aria-label="Featured equipment spotlight"
     >
-      <div className="relative h-60 w-full overflow-hidden sm:h-68 lg:h-72 lg:w-88">
+      <div className="relative h-60 w-full overflow-hidden sm:h-68 lg:h-72 lg:w-96 xl:w-[440px]">
         {exitingItem && exitingItem.id !== currentItem.id ? (
           <div
             key={`hero-out-${turnTick}-${exitingItem.id}`}

@@ -50,9 +50,12 @@ export function AboutPage() {
         description={`Learn about ${siteConfig.name} — UAE electronics & camera trading LLC supplying verified gear on request.`}
       />
 
-      <div className="mx-auto max-w-5xl space-y-10 px-4 py-8 sm:px-6">
+      <div className="w-full space-y-10 px-4 py-8 sm:px-6 lg:px-10 xl:px-12">
         <section className="space-y-4 rounded-card-lg border border-border bg-surface p-6 sm:p-8">
-          <Badge>{siteConfig.location} &middot; Electronics Trading LLC</Badge>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge>{siteConfig.location} &middot; Electronics Trading LLC</Badge>
+            <Badge variant="outline">Running Since {siteConfig.establishedYear}</Badge>
+          </div>
           <div className="flex items-center gap-3">
             <span className="h-7 w-1 rounded-pill bg-lime" aria-hidden="true" />
             <h1 className="text-h1 font-bold text-text-primary">
@@ -60,9 +63,12 @@ export function AboutPage() {
             </h1>
           </div>
           <p className="text-body leading-relaxed text-text-secondary">
-            {siteConfig.name} ({siteConfig.domain}) is a UAE-registered trading company specializing in cameras, cinema lenses, gaming hardware, and studio accessories for customers across the UAE and GCC. Our team handles quoting, verification, product-on-demand sourcing, and regional delivery directly on request.
+            Established in {siteConfig.establishedYear} in Dubai, {siteConfig.name} ({siteConfig.domain}) is a UAE-registered trading company specializing in cameras, cinema lenses, gaming hardware, and studio accessories across the UAE and GCC. For over a decade, our team has handled quoting, verification, product-on-demand sourcing, and regional delivery directly on request.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
+            <span className="rounded-pill border border-border bg-surface-raised px-3 py-1 text-caption font-medium text-lime">
+              Since {siteConfig.establishedYear}
+            </span>
             <span className="rounded-pill border border-border bg-surface-raised px-3 py-1 text-caption font-medium text-lime">
               {PRICE_ON_REQUEST_LABEL}
             </span>

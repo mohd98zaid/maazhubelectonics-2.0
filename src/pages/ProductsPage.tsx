@@ -204,7 +204,7 @@ export function ProductsPage() {
         description={`Browse verified cameras, lenses, consoles, and accessories at ${siteConfig.name}. ${PRICE_ON_REQUEST_LABEL}.`}
       />
 
-      <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 md:py-8">
+      <div className="w-full space-y-6 px-4 py-6 sm:px-6 md:py-8 lg:px-10 xl:px-12">
         <div className="space-y-3">
           <nav
             aria-label="Breadcrumb"

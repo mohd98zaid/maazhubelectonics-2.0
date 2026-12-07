@@ -15,6 +15,7 @@ import { PageMeta } from '@/components/common';
 import { PageShell } from '@/components/layout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -308,7 +309,7 @@ export function AdminPage() {
         description={`Manage ${siteConfig.name} catalog items and export/import product JSON.`}
       />
 
-      <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 md:py-8">
+      <div className="w-full space-y-6 px-4 py-6 sm:px-6 md:py-8 lg:px-10 xl:px-12">
         {isDefaultAdminPasscode ? (
           <div
             role="alert"
@@ -406,7 +407,7 @@ export function AdminPage() {
             <div className="flex items-start gap-3 rounded-card border border-border bg-surface p-4 text-caption text-text-secondary">
               <Info className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden="true" />
               <p>
-                Storefront displays <strong className="text-lime">{PRICE_ON_REQUEST_LABEL}</strong> for every catalog entry. Changes save in browser <code className="text-text-primary">localStorage</code>; export JSON anytime to commit into <code className="text-text-primary">src/data/products.json</code>.
+                Storefront displays <strong className="text-lime">{PRICE_ON_REQUEST_LABEL}</strong> for every catalog entry. Click <strong className="text-text-primary">Edit</strong> on any product below to replace its photos or details, or check <strong className="text-text-primary">Feature in Hero Spotlight</strong> to place it on the Home banner. Changes save in browser <code className="text-text-primary">localStorage</code>; export JSON anytime to commit into <code className="text-text-primary">src/data/products.json</code>.
               </p>
             </div>
 
@@ -657,6 +658,34 @@ export function AdminPage() {
                   ))}
                 </div>
               ) : null}
+
+              <label
+                htmlFor="prod-hero-featured"
+                className="flex min-h-10 cursor-pointer items-center gap-2.5 text-sm text-text-primary"
+              >
+                <Checkbox
+                  id="prod-hero-featured"
+                  checked={form.tags
+                    .split(',')
+                    .map((t) => t.trim().toLowerCase())
+                    .includes('hero featured')}
+                  onCheckedChange={(checked) => {
+                    const currentTags = form.tags
+                      .split(',')
+                      .map((t) => t.trim())
+                      .filter(
+                        (t) =>
+                          t.length > 0 &&
+                          t.toLowerCase() !== 'hero featured',
+                      );
+                    const nextTags = checked
+                      ? ['Hero Featured', ...currentTags]
+                      : currentTags;
+                    setForm({ ...form, tags: nextTags.join(', ') });
+                  }}
+                />
+                <span>Feature in Hero Spotlight (Home Banner)</span>
+              </label>
 
               {formError ? (
                 <p className="text-caption text-danger">{formError}</p>

@@ -84,7 +84,7 @@ function ProductDetailView({ id }: { id?: string }) {
         description={product.shortSpecs}
       />
 
-      <div className="mx-auto max-w-7xl space-y-10 px-4 py-6 sm:px-6 md:py-8">
+      <div className="w-full space-y-10 px-4 py-6 sm:px-6 md:py-8 lg:px-10 xl:px-12">
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-caption text-text-secondary"
