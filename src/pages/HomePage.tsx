@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
+  BrandMarquee,
   HeroProductShowcase,
   HeroPromoSlot,
   PageMeta,
@@ -777,6 +778,9 @@ export function HomePage() {
             </Button>
           </form>
         </section>
+
+        {/* Continuous Right-to-Left Brand Logo Train */}
+        <BrandMarquee />
       </div>
 
       <QuickViewDialog

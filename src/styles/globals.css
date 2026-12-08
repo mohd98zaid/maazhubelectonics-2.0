@@ -216,9 +216,30 @@
   animation-delay: 180ms;
 }
 
+@keyframes brand-train-rtl {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-brand-train {
+  display: flex;
+  width: max-content;
+  animation: brand-train-rtl 75s linear infinite;
+}
+
+.group\/marquee:hover .animate-brand-train,
+.group\/marquee:focus-within .animate-brand-train {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-dice-in,
-  .animate-dice-out {
+  .animate-dice-out,
+  .animate-brand-train {
     animation: none;
   }
 }
