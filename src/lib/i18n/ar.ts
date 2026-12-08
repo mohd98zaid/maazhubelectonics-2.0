@@ -90,13 +90,6 @@ export const AR_STRINGS = {
       ],
     },
   ],
-  footerBottomLinks: [
-    { label: 'من نحن', href: '/ar/about' },
-    { label: 'الكتالوج', href: '/ar/products' },
-    { label: 'شروط الخدمة', href: '/terms' },
-    { label: 'سياسة الإرجاع', href: '/returns' },
-    { label: 'تواصل معنا', href: '/ar/contact' },
-  ],
   stockMap: {
     'In Stock': 'متوفر في المخزون',
     'Pre Order': 'حجز مسبق',

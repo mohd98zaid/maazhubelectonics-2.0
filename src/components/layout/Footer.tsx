@@ -147,23 +147,7 @@ export function Footer({ className }: FooterProps) {
           )}
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 text-caption sm:flex-row sm:items-center sm:justify-between md:pr-48">
-          <div className="flex flex-wrap gap-5">
-            {(isArabic
-              ? AR_STRINGS.footerBottomLinks
-              : [
-                  { label: 'About Us', href: '/about' },
-                  { label: 'Catalog', href: '/products' },
-                  { label: 'Terms of Service', href: '/terms' },
-                  { label: 'Return Policy', href: '/returns' },
-                  { label: 'Contact', href: '/contact' },
-                ]
-            ).map((item) => (
-              <Link key={item.href} to={item.href} className="hover:text-lime">
-                {item.label}
-              </Link>
-            ))}
-          </div>
+        <div className="mt-10 border-t border-border pt-6 pr-14 text-caption md:pr-48">
           <p className="text-text-muted">
             &copy; {copyrightYear}{' '}
             {isArabic ? AR_STRINGS.brandName : siteConfig.name} (
