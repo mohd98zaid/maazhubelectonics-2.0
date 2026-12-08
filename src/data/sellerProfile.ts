@@ -22,8 +22,8 @@ export const SELLER_PROFILE = {
   positiveRatingPercent: '86%',
   customersLast90Days: '5K+',
   productAsDescribedPercent: '90%',
-  partnerSince: 'October 2019',
-  partnerTenure: '7+ Years Trusted UAE & GCC Supplier',
+  partnerSince: 'Est. 2013',
+  partnerTenure: '13+ Years Trusted UAE & GCC Supplier',
   activeListingsLabel: '400+ Products Across UAE & GCC',
   starBreakdown: [
     { stars: 5, percent: 81 },
