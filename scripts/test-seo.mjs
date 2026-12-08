@@ -55,12 +55,23 @@ function startStaticServer() {
       return;
     }
 
-    // 2. Explicit 301 redirect rules
+    // 2. Explicit 301 redirect rules (including Netlify-style /* splats)
     for (const rule of redirects) {
-      if (rule.from !== '/*' && rule.from === pathname) {
+      if (rule.from === '/*') continue;
+      if (rule.from === pathname) {
         res.writeHead(rule.status, { Location: rule.to });
         res.end();
         return;
+      }
+      if (rule.from.endsWith('/*')) {
+        const prefix = rule.from.slice(0, -1); // keeps trailing '/'
+        if (pathname.startsWith(prefix)) {
+          const splat = pathname.slice(prefix.length);
+          const target = rule.to.replace(':splat', splat);
+          res.writeHead(rule.status, { Location: target });
+          res.end();
+          return;
+        }
       }
     }
 
@@ -100,11 +111,10 @@ async function runTests() {
   }
 
   try {
-    // Indexable English & Arabic pages -> HTTP 200 + real SSR HTML content
+    // Indexable English pages -> HTTP 200 + real SSR HTML content (Arabic hidden while disabled)
     await expectHttp('/', 200, [
       /<h1[^>]*>/i,
       /<link rel="canonical" href="https:\/\/maazhubelectonics\.com\/"/i,
-      /<link rel="alternate" hreflang="ar-AE" href="https:\/\/maazhubelectonics\.com\/ar"/i,
     ]);
     await expectHttp('/products/sony-alpha-7-iv', 200, [
       /<title>Sony Alpha 7 IV.* in Dubai, UAE \| Maaz Hub<\/title>/i,
@@ -116,11 +126,32 @@ async function runTests() {
     await expectHttp('/dubai', 200, [/Deira, Dubai/i]);
     await expectHttp('/uae-gcc', 200, [/UAE &amp; GCC Electronics Supply/i]);
     await expectHttp('/guides/best-mirrorless-cameras-uae', 200, [/"@type":"Article"/i]);
-    await expectHttp('/ar', 200, [/<html lang="ar-AE" dir="rtl"/i]);
-    await expectHttp('/ar/products/sony-alpha-7-iv', 200, [
-      /<html lang="ar-AE" dir="rtl"/i,
-      /<link rel="alternate" hreflang="en-AE" href="https:\/\/maazhubelectonics\.com\/products\/sony-alpha-7-iv"/i,
-    ]);
+
+    // Arabic switcher button & footer link removed from public HTML, and /ar routes redirect 301 -> English
+    const homeResForAr = await expectHttp('/', 200);
+    if (homeResForAr) {
+      if (homeResForAr.text.includes('العربية')) {
+        failures.push('/: expected Arabic button/link to be hidden, found العربية in HTML');
+      }
+      if (homeResForAr.text.includes('hreflang="ar-AE"')) {
+        failures.push('/: expected hreflang="ar-AE" to be hidden while Arabic is disabled');
+      }
+      passed += 2;
+    }
+
+    const arHomeRedirect = await expectHttp('/ar', 301);
+    if (arHomeRedirect && arHomeRedirect.res.headers.get('location') !== '/') {
+      failures.push(`/ar redirect mismatch: ${arHomeRedirect.res.headers.get('location')}`);
+    }
+    const arProdRedirect = await expectHttp('/ar/products/sony-alpha-7-iv', 301);
+    if (
+      arProdRedirect &&
+      arProdRedirect.res.headers.get('location') !== '/products/sony-alpha-7-iv'
+    ) {
+      failures.push(
+        `/ar/products/sony-alpha-7-iv redirect mismatch: ${arProdRedirect.res.headers.get('location')}`,
+      );
+    }
 
     // Legacy 301 redirects
     const legacyProd = await expectHttp('/products/mh-cam-sony-a7iv', 301);
@@ -150,9 +181,13 @@ async function runTests() {
     // Sitemap & robots.txt
     const sitemapRes = await expectHttp('/sitemap.xml', 200, [
       /https:\/\/maazhubelectonics\.com\/products\/sony-alpha-7-iv/,
-      /https:\/\/maazhubelectonics\.com\/ar\/products\/sony-alpha-7-iv/,
     ]);
     if (sitemapRes) {
+      if (/https:\/\/maazhubelectonics\.com\/ar\b/.test(sitemapRes.text)) {
+        failures.push('/sitemap.xml: expected zero /ar URLs while Arabic is hidden');
+      } else {
+        passed += 1;
+      }
       const locs = [...sitemapRes.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
       for (const loc of locs) {
         const p = loc.replace('https://maazhubelectonics.com', '') || '/';

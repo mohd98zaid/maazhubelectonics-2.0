@@ -48,11 +48,15 @@ export function ContactPage() {
           <div className="flex items-center gap-3">
             <span className="h-7 w-1 rounded-pill bg-lime" aria-hidden="true" />
             <h1 className="text-h1 font-bold text-text-primary">
-              Contact {siteConfig.name}
+              {isArabic
+                ? `تواصل مع ${AR_STRINGS.brandName}`
+                : `Contact ${siteConfig.name}`}
             </h1>
           </div>
           <p className="text-body text-text-secondary">
-            Request pricing ({PRICE_ON_REQUEST_LABEL.toLowerCase()}), product on demand sourcing, or trade-in valuations directly from our UAE &amp; GCC trading desk.
+            {isArabic
+              ? `اطلب الأسعار (${AR_STRINGS.labels.priceOnRequest}) أو توفير الموديلات غير المدرجة (${AR_STRINGS.labels.productOnDemand}) أو عروض الكميات مباشرة من مكتبنا في دبي.`
+              : `Request pricing (${PRICE_ON_REQUEST_LABEL.toLowerCase()}), product on demand sourcing, or trade-in valuations directly from our UAE & GCC trading desk.`}
           </p>
         </div>
 
@@ -63,12 +67,16 @@ export function ContactPage() {
                 <MessageCircle className="size-6" aria-hidden="true" />
               </div>
               <h2 className="text-h3 font-semibold text-text-primary">
-                WhatsApp Trading &amp; Quotes
+                {isArabic
+                  ? AR_STRINGS.labels.whatsappDesk
+                  : 'WhatsApp Trading & Quotes'}
               </h2>
               <p className="text-body text-text-secondary">
-                Fastest way to check real-time pricing, inspection photos, trade-in quotes, or UAE &amp; GCC delivery timelines.
+                {isArabic
+                  ? 'أسرع طريقة للتحقق من الأسعار الفورية وصور الفحص وتوقيت التوصيل داخل الإمارات ودول الخليج.'
+                  : 'Fastest way to check real-time pricing, inspection photos, trade-in quotes, or UAE & GCC delivery timelines.'}
               </p>
-              <p className="pt-1 text-base font-semibold text-lime">
+              <p className="pt-1 text-base font-semibold text-lime" dir="ltr">
                 {siteConfig.whatsappDisplay}
               </p>
             </div>
@@ -83,16 +91,21 @@ export function ContactPage() {
                 const result = openGeneralWhatsApp(topic);
                 if (result.demoMode) {
                   showToast({
-                    title: 'Demo Mode Active',
-                    description:
-                      'WhatsApp dispatch is disabled on this preview.',
+                    title: isArabic
+                      ? AR_STRINGS.labels.demoModeTitle
+                      : 'Demo Mode Active',
+                    description: isArabic
+                      ? AR_STRINGS.labels.demoModeDesc
+                      : 'WhatsApp dispatch is disabled on this preview.',
                     variant: 'info',
                   });
                 }
               }}
             >
               <MessageCircle aria-hidden="true" />
-              Message on WhatsApp
+              {isArabic
+                ? AR_STRINGS.labels.requestQuoteWhatsapp
+                : 'Message on WhatsApp'}
             </Button>
           </section>
 
@@ -102,19 +115,23 @@ export function ContactPage() {
                 <Phone className="size-6" aria-hidden="true" />
               </div>
               <h2 className="text-h3 font-semibold text-text-primary">
-                Office Landline
+                {isArabic ? AR_STRINGS.labels.landlineDesk : 'Office Landline'}
               </h2>
               <p className="text-body text-text-secondary">
-                Speak directly with our Dubai trading desk during business hours for stock checks and order coordination.
+                {isArabic
+                  ? 'تحدث مباشرة مع مكتب المبيعات في دبي خلال ساعات العمل للتحقق من المخزون وتنسيق الطلبات.'
+                  : 'Speak directly with our Dubai trading desk during business hours for stock checks and order coordination.'}
               </p>
-              <p className="pt-1 text-base font-semibold text-lime">
+              <p className="pt-1 text-base font-semibold text-lime" dir="ltr">
                 {siteConfig.landlineDisplay}
               </p>
             </div>
             <Button asChild variant="outline" size="lg">
               <a href={`tel:${siteConfig.landlineTel}`}>
                 <Phone aria-hidden="true" />
-                Call {siteConfig.landlineDisplay}
+                {isArabic
+                  ? `اتصل على ${siteConfig.landlineDisplay}`
+                  : `Call ${siteConfig.landlineDisplay}`}
               </a>
             </Button>
           </section>
@@ -125,19 +142,23 @@ export function ContactPage() {
                 <Mail className="size-6" aria-hidden="true" />
               </div>
               <h2 className="text-h3 font-semibold text-text-primary">
-                Email Trading Desk
+                {isArabic
+                  ? AR_STRINGS.labels.emailDesk
+                  : 'Email Trading Desk'}
               </h2>
               <p className="text-body text-text-secondary">
-                For formal UAE &amp; GCC quotations, studio procurement lists, or custom sourcing inquiries, write directly to our team.
+                {isArabic
+                  ? 'لعروض الأسعار الرسمية وطلبات الاستوديوهات والشركات أو استفسارات التوريد المخصصة.'
+                  : 'For formal UAE & GCC quotations, studio procurement lists, or custom sourcing inquiries, write directly to our team.'}
               </p>
-              <p className="pt-1 break-all text-base font-semibold text-lime">
+              <p className="pt-1 break-all text-base font-semibold text-lime" dir="ltr">
                 {siteConfig.supportEmail}
               </p>
             </div>
             <Button asChild variant="outline" size="lg">
               <a href={`mailto:${siteConfig.supportEmail}`}>
                 <Mail aria-hidden="true" />
-                Send Email
+                {isArabic ? 'إرسال بريد إلكتروني' : 'Send Email'}
               </a>
             </Button>
           </section>
@@ -147,17 +168,23 @@ export function ContactPage() {
           <div className="flex items-start gap-3 rounded-card border border-border bg-surface p-5 text-caption text-text-secondary">
             <MapPin className="mt-0.5 size-5 shrink-0 text-lime" aria-hidden="true" />
             <div className="space-y-0.5">
-              <p className="font-semibold text-text-primary">Dubai Office Address</p>
-              <p>{siteConfig.location}</p>
+              <p className="font-semibold text-text-primary">
+                {isArabic ? 'عنوان المكتب في دبي' : 'Dubai Office Address'}
+              </p>
+              <p>{isArabic ? AR_STRINGS.labels.deiraAddress : siteConfig.location}</p>
             </div>
           </div>
 
           <div className="flex items-start gap-3 rounded-card border border-border bg-surface p-5 text-caption text-text-secondary">
             <ShieldCheck className="mt-0.5 size-5 shrink-0 text-lime" aria-hidden="true" />
             <div className="space-y-0.5">
-              <p className="font-semibold text-text-primary">Trading Desk Hours</p>
+              <p className="font-semibold text-text-primary">
+                {isArabic ? 'ساعات عمل مكتب المبيعات' : 'Trading Desk Hours'}
+              </p>
               <p>
-                Monday to Saturday, 10:00 AM - 8:00 PM GST. Include the model name and quantity for the fastest quote response.
+                {isArabic
+                  ? 'من الاثنين إلى السبت، 10:00 صباحاً حتى 8:00 مساءً بتوقيت الإمارات. أرسل اسم الموديل والكمية لأسرع استجابة.'
+                  : 'Monday to Saturday, 10:00 AM - 8:00 PM GST. Include the model name and quantity for the fastest quote response.'}
               </p>
             </div>
           </div>

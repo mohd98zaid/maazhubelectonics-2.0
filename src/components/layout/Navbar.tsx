@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { ArrowRight, Languages, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { BrandLogo } from '@/components/common';
 import { Badge } from '@/components/ui/badge';
@@ -7,11 +7,7 @@ import { Input } from '@/components/ui/input';
 import { trackSeoEvent } from '@/lib/analytics';
 import { AR_STRINGS } from '@/lib/i18n/ar';
 import { filterAndSortProducts } from '@/lib/productFilters';
-import {
-  isArabicPathname,
-  toArabicPathname,
-  toEnglishPathname,
-} from '@/lib/seo/canonical';
+import { isArabicPathname } from '@/lib/seo/canonical';
 import { getProductSlug } from '@/lib/seo/slug';
 import { PRICE_ON_REQUEST_LABEL, siteConfig } from '@/lib/site';
 import { useCatalog } from '@/lib/useCatalog';
@@ -35,9 +31,6 @@ export function Navbar({ className }: NavbarProps) {
 
   const isArabic = isArabicPathname(location.pathname);
   const localePrefix = isArabic ? '/ar' : '';
-  const alternateLangHref = isArabic
-    ? toEnglishPathname(location.pathname)
-    : toArabicPathname(location.pathname);
 
   const navItems = isArabic
     ? [
@@ -168,7 +161,7 @@ export function Navbar({ className }: NavbarProps) {
                   setSearchOpen(false);
                   setSearchValue('');
                 }}
-                aria-label="Close search"
+                aria-label={isArabic ? 'إغلاق البحث' : 'Close search'}
                 className="inline-flex size-10 items-center justify-center rounded-pill text-text-secondary hover:bg-surface-raised hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <X className="size-4" aria-hidden="true" />
@@ -176,7 +169,7 @@ export function Navbar({ className }: NavbarProps) {
 
               {searchValue.trim().length > 0 ? (
                 <div
-                  aria-label="Top search results"
+                  aria-label={isArabic ? 'أبرز نتائج البحث' : 'Top search results'}
                   className="fixed inset-x-3 top-20 z-50 rounded-card border border-border bg-surface p-3 shadow-xl sm:absolute sm:inset-x-auto sm:top-full sm:end-0 sm:mt-2 sm:w-96"
                 >
                   {instantTopResults.length > 0 ? (
@@ -276,18 +269,9 @@ export function Navbar({ className }: NavbarProps) {
           )}
 
           <Link
-            to={alternateLangHref}
-            aria-label={isArabic ? 'Switch to English' : 'التبديل إلى العربية'}
-            className="inline-flex min-h-10 items-center gap-1 rounded-pill border border-border bg-surface-raised px-2.5 text-xs font-semibold text-text-primary transition-colors hover:border-lime hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <Languages className="size-3.5 text-lime" aria-hidden="true" />
-            <span>{isArabic ? 'EN' : 'العربية'}</span>
-          </Link>
-
-          <Link
             to="/admin"
-            aria-label="Seller Admin"
-            title="Seller Admin"
+            aria-label={isArabic ? 'لوحة الإدارة' : 'Seller Admin'}
+            title={isArabic ? 'لوحة الإدارة' : 'Seller Admin'}
             className="hidden size-10 items-center justify-center rounded-pill text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:inline-flex"
           >
             <ShieldCheck className="size-5" aria-hidden="true" />

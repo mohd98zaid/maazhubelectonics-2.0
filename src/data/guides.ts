@@ -20,6 +20,7 @@ export interface BuyingGuideArticle {
   relatedProductSlugs: string[];
   relatedBrandSlugs: string[];
   faqs: FaqEntry[];
+  faqsAr: FaqEntry[];
 }
 
 export const BUYING_GUIDES: readonly BuyingGuideArticle[] = [
@@ -79,6 +80,13 @@ export const BUYING_GUIDES: readonly BuyingGuideArticle[] = [
           'Select any camera listing and click Request Quote on WhatsApp (+971 55 634 7555) to confirm Dubai stock status and pricing.',
       },
     ],
+    faqsAr: [
+      {
+        question: 'كيف أطلب عرض سعر حالي لكاميرات الميرورليس في الإمارات؟',
+        answer:
+          'اختر أي كاميرا واضغط على اطلب السعر عبر واتساب (+971 55 634 7555) لتأكيد التوفر في دبي والسعر الحالي.',
+      },
+    ],
   },
   {
     slug: 'sony-vs-canon-mirrorless-cameras-dubai',
@@ -123,6 +131,13 @@ export const BUYING_GUIDES: readonly BuyingGuideArticle[] = [
         question: 'Which brand has wider third-party F2.8 lens choices in your catalog?',
         answer:
           'Our current lens catalog includes E-Mount zoom options from SIGMA, Tamron, and Sony alongside Canon EF and Nikon telephotos.',
+      },
+    ],
+    faqsAr: [
+      {
+        question: 'أي علامة توفر خيارات أوسع لعدسات F2.8 في الكتالوج؟',
+        answer:
+          'يتضمن الكتالوج عدسات زوم E-Mount من SIGMA وTamron وSony بالإضافة إلى عدسات التقريب من Canon EF وNikon.',
       },
     ],
   },
@@ -171,6 +186,13 @@ export const BUYING_GUIDES: readonly BuyingGuideArticle[] = [
           'Yes, our listed Creator Combo includes 107GB built-in storage, Mic 3 Transmitter, and Osmo Mini Tripod.',
       },
     ],
+    faqsAr: [
+      {
+        question: 'هل تتضمن باقة DJI Osmo Pocket 4 Creator Combo ميكروفوناً لاسلكياً؟',
+        answer:
+          'نعم، تتضمن الباقة ذاكرة داخلية 107 جيجابايت وجهاز إرسال Mic 3 وحامل ثلاثي صغير.',
+      },
+    ],
   },
   {
     slug: 'best-lenses-for-sony-e-mount-uae',
@@ -217,6 +239,13 @@ export const BUYING_GUIDES: readonly BuyingGuideArticle[] = [
           'Yes. Every lens goes through optical clarity and autofocus inspection at our Deira, Dubai trading desk prior to dispatch.',
       },
     ],
+    faqsAr: [
+      {
+        question: 'هل يفحص معاذ هاب العناصر البصرية والتركيز التلقائي قبل الشحن؟',
+        answer:
+          'نعم، تمر كل عدسة بفحص نقاء الزجاج وسرعة التركيز التلقائي في مكتبنا بديرة دبي قبل الشحن.',
+      },
+    ],
   },
   {
     slug: 'how-camera-procurement-works-dubai-uae',
@@ -256,6 +285,13 @@ export const BUYING_GUIDES: readonly BuyingGuideArticle[] = [
         question: 'Is there a minimum order quantity?',
         answer:
           'No. Both single creator units and multi-unit studio orders are quoted transparently on request.',
+      },
+    ],
+    faqsAr: [
+      {
+        question: 'هل يوجد حد أدنى للطلب؟',
+        answer:
+          'لا، يتم تسعير الطلبات الفردية وطلبات الاستوديوهات المتعددة بشفافية عند الطلب.',
       },
     ],
   },
@@ -301,6 +337,13 @@ export const BUYING_GUIDES: readonly BuyingGuideArticle[] = [
         question: 'How long is the inspection window after delivery?',
         answer:
           '7 days from delivery per our Return Policy, provided original packaging, accessories, and matching serial numbers remain intact.',
+      },
+    ],
+    faqsAr: [
+      {
+        question: 'ما مدة فترة الفحص بعد الاستلام؟',
+        answer:
+          '7 أيام من الاستلام وفق سياسة الإرجاع بشرط الحفاظ على التغليف الأصلي والملحقات وتطابق الرقم التسلسلي.',
       },
     ],
   },

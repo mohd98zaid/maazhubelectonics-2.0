@@ -73,7 +73,7 @@ export function buildWebSiteSchema(): Record<string, unknown> {
     '@id': `${SEO_CONFIG.siteUrl}/#website`,
     name: SEO_CONFIG.businessName,
     url: `${SEO_CONFIG.siteUrl}/`,
-    inLanguage: ['en-AE', 'ar-AE'],
+    inLanguage: SEO_CONFIG.enableArabicRoutes ? ['en-AE', 'ar-AE'] : 'en-AE',
     potentialAction: {
       '@type': 'SearchAction',
       target: `${SEO_CONFIG.siteUrl}/products?q={search_term_string}`,

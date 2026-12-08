@@ -28,7 +28,12 @@ import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { SELLER_PROFILE, SELLER_REVIEWS } from '@/data/sellerProfile';
 import { trackSeoEvent } from '@/lib/analytics';
-import { AR_STRINGS } from '@/lib/i18n/ar';
+import {
+  AR_STRINGS,
+  getArabicProductCopy,
+  getArabicTag,
+  getArabicWarranty,
+} from '@/lib/i18n/ar';
 import {
   buildProductJsonLd,
   buildProductMeta,
@@ -124,6 +129,10 @@ function ProductDetailView({ idOrSlug }: { idOrSlug: string }) {
   const brandSlug = getBrandSlug(product.brand);
   const categorySlug = getCategorySlug(product.category);
   const productMeta = buildProductMeta(product, isArabic);
+  const localizedCopy = isArabic ? getArabicProductCopy(product) : product;
+  const localizedWarranty = isArabic
+    ? getArabicWarranty(product.warranty)
+    : product.warranty;
 
   const relatedProducts = products
     .filter((item) => item.category === product.category && item.id !== product.id)
@@ -151,7 +160,7 @@ function ProductDetailView({ idOrSlug }: { idOrSlug: string }) {
         ? 'ما هي سياسة الفحص والضمان؟'
         : 'What warranty and verification checks apply?',
       answer:
-        product.warranty ??
+        localizedWarranty ??
         (isArabic
           ? 'يتم فحص حالة الجهاز والرقم التسلسلي وتأكيد تفاصيل الضمان كتابياً مع عرض السعر.'
           : 'Serial verification and functional checks are performed at our Deira desk, with warranty details confirmed on your written quote.'),
@@ -235,8 +244,8 @@ function ProductDetailView({ idOrSlug }: { idOrSlug: string }) {
                     {product.modelNumber}
                   </Badge>
                 ) : null}
-                {product.warranty ? (
-                  <Badge variant="outline">{product.warranty}</Badge>
+                {localizedWarranty ? (
+                  <Badge variant="outline">{localizedWarranty}</Badge>
                 ) : null}
               </div>
 
@@ -245,7 +254,7 @@ function ProductDetailView({ idOrSlug }: { idOrSlug: string }) {
                   {product.name}
                 </h1>
                 <p className="text-body text-text-secondary">
-                  {product.shortSpecs}
+                  {localizedCopy.shortSpecs}
                 </p>
               </div>
 
@@ -260,14 +269,14 @@ function ProductDetailView({ idOrSlug }: { idOrSlug: string }) {
               <Separator className="bg-border" />
 
               <p className="text-body leading-relaxed text-text-secondary">
-                {product.description}
+                {localizedCopy.description}
               </p>
 
               {product.tags.length > 0 ? (
                 <div className="flex flex-wrap gap-2">
                   {product.tags.map((tag) => (
                     <Badge key={tag} variant="outline">
-                      {tag}
+                      {isArabic ? getArabicTag(tag) : tag}
                     </Badge>
                   ))}
                 </div>
@@ -302,9 +311,12 @@ function ProductDetailView({ idOrSlug }: { idOrSlug: string }) {
                     const result = openProductWhatsApp(product, quantity);
                     if (result.demoMode) {
                       showToast({
-                        title: 'Demo Mode Active',
-                        description:
-                          'WhatsApp dispatch is disabled on this preview.',
+                        title: isArabic
+                          ? AR_STRINGS.labels.demoModeTitle
+                          : 'Demo Mode Active',
+                        description: isArabic
+                          ? AR_STRINGS.labels.demoModeDesc
+                          : 'WhatsApp dispatch is disabled on this preview.',
                         variant: 'info',
                       });
                     }
@@ -352,7 +364,7 @@ function ProductDetailView({ idOrSlug }: { idOrSlug: string }) {
                   ? 'المواصفات والتحقق'
                   : 'Key Specifications & Inspection'}
               </h2>
-              <p>{product.description}</p>
+              <p>{localizedCopy.description}</p>
               <ul className="grid gap-2 pt-1 sm:grid-cols-2">
                 <li className="flex items-center gap-2 text-sm">
                   <CheckCircle2 className="size-4 text-lime" aria-hidden="true" />
@@ -374,14 +386,19 @@ function ProductDetailView({ idOrSlug }: { idOrSlug: string }) {
                       to={`${pfx}/categories/${categorySlug}`}
                       className="font-semibold text-text-primary hover:text-lime hover:underline"
                     >
-                      {product.category}
+                      {isArabic
+                        ? (AR_STRINGS.categoryMap[product.category] ?? product.category)
+                        : product.category}
                     </Link>
                   </span>
                 </li>
                 {product.modelNumber ? (
                   <li className="flex items-center gap-2 text-sm">
                     <CheckCircle2 className="size-4 text-lime" aria-hidden="true" />
-                    <span>Model Number: {product.modelNumber}</span>
+                    <span>
+                      {isArabic ? AR_STRINGS.labels.modelNumber : 'Model Number'}:{' '}
+                      {product.modelNumber}
+                    </span>
                   </li>
                 ) : null}
                 {(product.specifications ?? []).map((spec) => (
@@ -393,7 +410,8 @@ function ProductDetailView({ idOrSlug }: { idOrSlug: string }) {
                 <li className="flex items-center gap-2 text-sm">
                   <ShieldCheck className="size-4 text-lime" aria-hidden="true" />
                   <span>
-                    {product.warranty ?? `${siteConfig.name} Verified`}
+                    {localizedWarranty ??
+                      (isArabic ? AR_STRINGS.brandName : `${siteConfig.name} Verified`)}
                   </span>
                 </li>
               </ul>
@@ -440,8 +458,9 @@ function ProductDetailView({ idOrSlug }: { idOrSlug: string }) {
                       : 'Verified UAE & GCC Reviews & Seller Rating'}
                   </h2>
                   <p className="text-caption text-text-secondary">
-                    Seller score: {SELLER_PROFILE.rating}/5 ({SELLER_PROFILE.ratingsCount} ratings,{' '}
-                    {SELLER_PROFILE.positiveRatingPercent} positive across UAE &amp; GCC)
+                    {isArabic
+                      ? `${AR_STRINGS.labels.sellerScore}: ${SELLER_PROFILE.rating}/5 (${SELLER_PROFILE.ratingsCount} ${AR_STRINGS.labels.ratingsWord}، ${SELLER_PROFILE.positiveRatingPercent} ${AR_STRINGS.labels.positiveRatings})`
+                      : `Seller score: ${SELLER_PROFILE.rating}/5 (${SELLER_PROFILE.ratingsCount} ratings, ${SELLER_PROFILE.positiveRatingPercent} positive across UAE & GCC)`}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
@@ -471,7 +490,7 @@ function ProductDetailView({ idOrSlug }: { idOrSlug: string }) {
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between gap-2">
                           <p className="text-sm font-semibold text-text-primary">
-                            {rev.author}
+                            {isArabic ? rev.authorAr : rev.author}
                           </p>
                           <span className="inline-flex items-center gap-1 text-xs font-semibold text-lime">
                             <Star className="size-3 fill-rating text-rating" aria-hidden="true" />
@@ -479,11 +498,15 @@ function ProductDetailView({ idOrSlug }: { idOrSlug: string }) {
                           </span>
                         </div>
                         <p className="text-caption text-text-secondary">
-                          &ldquo;{rev.comment}&rdquo;
+                          &ldquo;{isArabic ? rev.commentAr : rev.comment}&rdquo;
                         </p>
                       </div>
                       <p className="text-[11px] text-text-muted">
-                        {rev.productLabel ?? 'Verified UAE & GCC Purchase'} &middot; {rev.date}
+                        {(isArabic ? rev.productLabelAr : rev.productLabel) ??
+                          (isArabic
+                            ? AR_STRINGS.labels.verifiedPurchase
+                            : 'Verified UAE & GCC Purchase')}{' '}
+                        &middot; {isArabic ? rev.dateAr : rev.date}
                       </p>
                     </div>
                   ));

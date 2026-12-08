@@ -1,6 +1,11 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import {
+  AR_STRINGS,
+  getArabicProductCopy,
+  getArabicTag,
+} from '@/lib/i18n/ar';
 import { isArabicPathname } from '@/lib/seo/canonical';
 import { getProductSlug } from '@/lib/seo/slug';
 import { buildProductImageAlt } from '@/lib/seo/structuredData';
@@ -27,10 +32,12 @@ export function ProductCard({
   className,
 }: ProductCardProps) {
   const { pathname } = useLocation();
-  const localePrefix = isArabicPathname(pathname) ? '/ar' : '';
+  const isArabic = isArabicPathname(pathname);
+  const localePrefix = isArabic ? '/ar' : '';
   const productHref = `${localePrefix}/products/${getProductSlug(product)}`;
   const isOutOfStock = product.stockStatus === 'Out of Stock';
   const imageSrc = product.images[0] ?? '/images/products/angle-detail.svg';
+  const localizedCopy = isArabic ? getArabicProductCopy(product) : product;
 
   return (
     <article
@@ -58,11 +65,17 @@ export function ProductCard({
 
           <div className="pointer-events-none absolute top-2 left-2 flex flex-wrap gap-1.5">
             {isOutOfStock ? (
-              <Badge variant="destructive">Out of Stock</Badge>
+              <Badge variant="destructive">
+                {isArabic ? AR_STRINGS.stockMap['Out of Stock'] : 'Out of Stock'}
+              </Badge>
             ) : product.stockStatus === 'Pre Order' ? (
-              <Badge variant="secondary">Pre Order</Badge>
+              <Badge variant="secondary">
+                {isArabic ? AR_STRINGS.stockMap['Pre Order'] : 'Pre Order'}
+              </Badge>
             ) : (
-              <Badge>In Stock</Badge>
+              <Badge>
+                {isArabic ? AR_STRINGS.stockMap['In Stock'] : 'In Stock'}
+              </Badge>
             )}
           </div>
         </div>
@@ -89,7 +102,7 @@ export function ProductCard({
           </Link>
 
           <p className="line-clamp-1 text-caption text-text-secondary">
-            {product.shortSpecs}
+            {localizedCopy.shortSpecs}
           </p>
         </div>
       </div>
@@ -105,10 +118,12 @@ export function ProductCard({
             onClick={() => onQuickView(product)}
             className="min-h-11 w-full rounded-pill border-border text-xs font-semibold hover:border-lime hover:text-lime sm:min-h-9"
           >
-            Quick View
+            {isArabic ? AR_STRINGS.labels.quickView : 'Quick View'}
           </Button>
         ) : product.tags[0] ? (
-          <p className="text-caption text-text-muted">{product.tags[0]}</p>
+          <p className="text-caption text-text-muted">
+            {isArabic ? getArabicTag(product.tags[0]) : product.tags[0]}
+          </p>
         ) : null}
       </div>
     </article>

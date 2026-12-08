@@ -10,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { AR_STRINGS, getArabicProductCopy } from '@/lib/i18n/ar';
 import { isArabicPathname } from '@/lib/seo/canonical';
 import { getProductSlug } from '@/lib/seo/slug';
 import { useToast } from '@/lib/toastContext';
@@ -41,9 +42,11 @@ export function QuickViewDialog({
 
   if (!product) return null;
 
-  const localePrefix = isArabicPathname(pathname) ? '/ar' : '';
+  const isArabic = isArabicPathname(pathname);
+  const localePrefix = isArabic ? '/ar' : '';
   const productUrl = `${localePrefix}/products/${getProductSlug(product)}`;
   const isOutOfStock = product.stockStatus === 'Out of Stock';
+  const localizedCopy = isArabic ? getArabicProductCopy(product) : product;
 
   return (
     <Dialog
@@ -69,14 +72,16 @@ export function QuickViewDialog({
                     : 'default'
               }
             >
-              {product.stockStatus}
+              {isArabic
+                ? AR_STRINGS.stockMap[product.stockStatus]
+                : product.stockStatus}
             </Badge>
           </div>
           <DialogTitle className="pt-1 text-h2 font-bold text-text-primary">
             {product.name}
           </DialogTitle>
           <DialogDescription className="text-text-secondary">
-            {product.shortSpecs}
+            {localizedCopy.shortSpecs}
           </DialogDescription>
         </DialogHeader>
 
@@ -96,13 +101,15 @@ export function QuickViewDialog({
                   reviewCount={product.reviewCount}
                 />
               </div>
-              <p className="text-body text-text-secondary">{product.description}</p>
+              <p className="text-body text-text-secondary">
+                {localizedCopy.description}
+              </p>
             </div>
 
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-caption font-medium text-text-secondary">
-                  Inquiry Quantity
+                  {isArabic ? AR_STRINGS.labels.inquiryQuantity : 'Inquiry Quantity'}
                 </span>
                 <QuantityStepper
                   value={quantity}
@@ -118,16 +125,21 @@ export function QuickViewDialog({
                   const result = openProductWhatsApp(product, quantity);
                   if (result.demoMode) {
                     showToast({
-                      title: 'Demo Mode Active',
-                      description:
-                        'WhatsApp inquiry dispatch is disabled on this public preview. Configure VITE_SELLER_WHATSAPP to enable live quotes.',
+                      title: isArabic
+                        ? AR_STRINGS.labels.demoModeTitle
+                        : 'Demo Mode Active',
+                      description: isArabic
+                        ? AR_STRINGS.labels.demoModeDesc
+                        : 'WhatsApp inquiry dispatch is disabled on this public preview. Configure VITE_SELLER_WHATSAPP to enable live quotes.',
                       variant: 'info',
                     });
                   }
                 }}
               >
                 <MessageCircle aria-hidden="true" />
-                Request Quote on WhatsApp
+                {isArabic
+                  ? AR_STRINGS.labels.requestQuoteWhatsapp
+                  : 'Request Quote on WhatsApp'}
               </Button>
 
               <Button asChild variant="secondary" className="w-full">
@@ -135,7 +147,9 @@ export function QuickViewDialog({
                   to={productUrl}
                   onClick={() => onOpenChange(false)}
                 >
-                  View Full Details
+                  {isArabic
+                    ? AR_STRINGS.labels.viewFullDetails
+                    : 'View Full Details'}
                   <ExternalLink aria-hidden="true" />
                 </Link>
               </Button>

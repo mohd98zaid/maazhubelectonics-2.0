@@ -89,7 +89,7 @@ export function Footer({ className }: FooterProps) {
             </p>
             <div className="space-y-1 text-caption">
               <p>
-                WhatsApp:{' '}
+                {isArabic ? AR_STRINGS.labels.whatsappLabel : 'WhatsApp'}:{' '}
                 <a
                   href={`https://wa.me/${siteConfig.whatsappNumber}`}
                   target="_blank"
@@ -100,7 +100,7 @@ export function Footer({ className }: FooterProps) {
                 </a>
               </p>
               <p>
-                Landline:{' '}
+                {isArabic ? AR_STRINGS.labels.landlineLabel : 'Landline'}:{' '}
                 <a
                   href={`tel:${siteConfig.landlineTel}`}
                   className="text-text-primary underline-offset-4 hover:text-lime hover:underline"
@@ -109,7 +109,7 @@ export function Footer({ className }: FooterProps) {
                 </a>
               </p>
               <p>
-                Email:{' '}
+                {isArabic ? AR_STRINGS.labels.emailLabel : 'Email'}:{' '}
                 <a
                   href={`mailto:${siteConfig.supportEmail}`}
                   className="text-text-primary underline-offset-4 hover:text-lime hover:underline"
@@ -123,45 +123,46 @@ export function Footer({ className }: FooterProps) {
             </div>
           </div>
 
-          {siteConfig.footerGroups.map((group) => (
-            <div key={group.title} className="space-y-3">
-              <h2 className="text-sm font-semibold text-text-primary">
-                {group.title}
-              </h2>
-              <ul className="space-y-2 text-caption">
-                {group.links.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      to={item.href}
-                      onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' })}
-                      className="rounded-sm transition-colors hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {(isArabic ? AR_STRINGS.footerGroups : siteConfig.footerGroups).map(
+            (group) => (
+              <div key={group.title} className="space-y-3">
+                <h2 className="text-sm font-semibold text-text-primary">
+                  {group.title}
+                </h2>
+                <ul className="space-y-2 text-caption">
+                  {group.links.map((item) => (
+                    <li key={item.label}>
+                      <Link
+                        to={item.href}
+                        onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' })}
+                        className="rounded-sm transition-colors hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ),
+          )}
         </div>
 
         <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 text-caption sm:flex-row sm:items-center sm:justify-between md:pr-48">
           <div className="flex flex-wrap gap-5">
-            <Link to="/about" className="hover:text-lime">
-              About Us
-            </Link>
-            <Link to="/products" className="hover:text-lime">
-              Catalog
-            </Link>
-            <Link to="/terms" className="hover:text-lime">
-              Terms of Service
-            </Link>
-            <Link to="/returns" className="hover:text-lime">
-              Return Policy
-            </Link>
-            <Link to="/contact" className="hover:text-lime">
-              Contact
-            </Link>
+            {(isArabic
+              ? AR_STRINGS.footerBottomLinks
+              : [
+                  { label: 'About Us', href: '/about' },
+                  { label: 'Catalog', href: '/products' },
+                  { label: 'Terms of Service', href: '/terms' },
+                  { label: 'Return Policy', href: '/returns' },
+                  { label: 'Contact', href: '/contact' },
+                ]
+            ).map((item) => (
+              <Link key={item.href} to={item.href} className="hover:text-lime">
+                {item.label}
+              </Link>
+            ))}
           </div>
           <p className="text-text-muted">
             &copy; {copyrightYear}{' '}

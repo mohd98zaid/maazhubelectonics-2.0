@@ -93,7 +93,7 @@ export function GuideDetailPage() {
               path: `${pfx}/guides/${guide.slug}`,
             },
           ],
-          faqs: guide.faqs,
+          faqs: isArabic ? guide.faqsAr : guide.faqs,
         })}
       />
 
@@ -121,7 +121,10 @@ export function GuideDetailPage() {
               <BookOpen aria-hidden="true" />
               {isArabic ? guide.categoryLabelAr : guide.categoryLabel}
             </Badge>
-            <Badge variant="outline">Updated {guide.dateModified}</Badge>
+            <Badge variant="outline">
+              {isArabic ? AR_STRINGS.labels.updatedPrefix : 'Updated'}{' '}
+              {guide.dateModified}
+            </Badge>
           </div>
           <h1 className="text-h1 font-bold text-text-primary sm:text-display">
             {isArabic ? guide.titleAr : guide.title}

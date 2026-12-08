@@ -62,7 +62,6 @@ export const siteConfig = {
         { label: 'Product Categories', href: '/categories' },
         { label: 'Buying Guides', href: '/guides' },
         { label: 'Product on Demand', href: '/contact?topic=product-on-demand' },
-        { label: 'العربية (UAE & GCC)', href: '/ar' },
       ],
     },
     {

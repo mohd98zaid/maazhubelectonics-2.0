@@ -10,6 +10,7 @@ export const SEO_CONFIG = {
   keywords: siteMeta.keywords,
   defaultLocale: 'en-AE',
   arabicLocale: 'ar-AE',
+  enableArabicRoutes: false,
   ogImage: `${siteMeta.siteUrl}/favicon.jpg`,
   logoUrl: `${siteMeta.siteUrl}/favicon.jpg`,
   foundingDate: '2013',

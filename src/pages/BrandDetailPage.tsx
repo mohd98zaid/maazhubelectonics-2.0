@@ -116,7 +116,7 @@ export function BrandDetailPage() {
               name: brand.name,
               url: meta.canonical,
             },
-            buildFaqSchema(brand.faqs),
+            buildFaqSchema(isArabic ? brand.faqsAr : brand.faqs),
           ],
         })}
       />
@@ -141,7 +141,11 @@ export function BrandDetailPage() {
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge>UAE &amp; GCC Supply</Badge>
+                <Badge>
+                  {isArabic
+                    ? AR_STRINGS.labels.uaeGccCoverage
+                    : 'UAE & GCC Supply'}
+                </Badge>
                 <Badge variant="outline">
                   {isArabic
                     ? AR_STRINGS.labels.priceOnRequest
@@ -247,7 +251,7 @@ export function BrandDetailPage() {
             {isArabic ? AR_STRINGS.labels.faqs : `${brand.name} UAE Sourcing FAQs`}
           </h2>
           <div className="grid gap-4 md:grid-cols-2">
-            {brand.faqs.map((faq) => (
+            {(isArabic ? brand.faqsAr : brand.faqs).map((faq) => (
               <div
                 key={faq.question}
                 className="space-y-1.5 rounded-card border border-border bg-surface-raised p-4"

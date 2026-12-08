@@ -61,7 +61,7 @@ export function RegionPage({ regionKey }: RegionPageProps) {
                 path: `${pfx}${region.path}`,
               },
             ]),
-            buildFaqSchema(region.faqs),
+            buildFaqSchema(isArabic ? region.faqsAr : region.faqs),
           ],
         }}
       />
@@ -130,7 +130,9 @@ export function RegionPage({ regionKey }: RegionPageProps) {
               {isArabic ? AR_STRINGS.labels.deiraAddress : siteConfig.location}
             </p>
             <p className="text-caption text-text-muted">
-              WhatsApp: {siteConfig.whatsappDisplay} &middot; Landline:{' '}
+              {isArabic ? AR_STRINGS.labels.whatsappLabel : 'WhatsApp'}:{' '}
+              {siteConfig.whatsappDisplay} &middot;{' '}
+              {isArabic ? AR_STRINGS.labels.landlineLabel : 'Landline'}:{' '}
               {siteConfig.landlineDisplay}
             </p>
           </div>
@@ -141,7 +143,7 @@ export function RegionPage({ regionKey }: RegionPageProps) {
               <h2>{isArabic ? 'نطاق التغطية' : 'Coverage Areas'}</h2>
             </div>
             <div className="flex flex-wrap gap-2">
-              {region.regionsCovered.map((area) => (
+              {(isArabic ? region.regionsCoveredAr : region.regionsCovered).map((area) => (
                 <span
                   key={area}
                   className="rounded-pill border border-border bg-surface-raised px-3 py-1 text-caption text-text-primary"
@@ -177,7 +179,7 @@ export function RegionPage({ regionKey }: RegionPageProps) {
             {isArabic ? AR_STRINGS.labels.faqs : 'Regional Delivery & Quoting FAQs'}
           </h2>
           <div className="grid gap-4 md:grid-cols-2">
-            {region.faqs.map((faq) => (
+            {(isArabic ? region.faqsAr : region.faqs).map((faq) => (
               <div
                 key={faq.question}
                 className="space-y-1.5 rounded-card border border-border bg-surface-raised p-4"

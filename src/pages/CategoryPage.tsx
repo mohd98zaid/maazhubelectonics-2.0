@@ -101,7 +101,7 @@ export function CategoryPage() {
               path: `${pfx}/categories/${category.slug}`,
             },
           ],
-          extraNodes: [buildFaqSchema(category.faqs)],
+          extraNodes: [buildFaqSchema(isArabic ? category.faqsAr : category.faqs)],
         })}
       />
 
@@ -125,7 +125,10 @@ export function CategoryPage() {
 
         <section className="space-y-4 rounded-card-lg border border-border bg-surface p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge>{categoryProducts.length} Models Available</Badge>
+            <Badge>
+              {categoryProducts.length}{' '}
+              {isArabic ? AR_STRINGS.labels.modelsAvailable : 'Models Available'}
+            </Badge>
             <Badge variant="outline">
               {isArabic
                 ? AR_STRINGS.labels.priceOnRequest
@@ -194,7 +197,7 @@ export function CategoryPage() {
               {isArabic ? AR_STRINGS.labels.faqs : 'Frequently Asked Questions'}
             </h2>
             <div className="grid gap-4 md:grid-cols-2">
-              {category.faqs.map((faq) => (
+              {(isArabic ? category.faqsAr : category.faqs).map((faq) => (
                 <div
                   key={faq.question}
                   className="space-y-1.5 rounded-card border border-border bg-surface-raised p-4"

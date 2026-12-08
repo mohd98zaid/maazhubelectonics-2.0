@@ -157,13 +157,30 @@ async function run() {
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
 
+  const arEnabled = Boolean(seoBuildContext.config?.enableArabicRoutes);
+
   // Generate Netlify _redirects with 301 legacy migrations + genuine 404 fallback
   const redirectLines = [
     '# Permanent 301 legacy product ID redirects',
-    ...Object.entries(seoBuildContext.legacyProductMap).flatMap(([id, slug]) => [
-      `/products/${id} /products/${slug} 301`,
-      `/ar/products/${id} /ar/products/${slug} 301`,
-    ]),
+    ...Object.entries(seoBuildContext.legacyProductMap).flatMap(([id, slug]) =>
+      arEnabled
+        ? [
+            `/products/${id} /products/${slug} 301`,
+            `/ar/products/${id} /ar/products/${slug} 301`,
+          ]
+        : [
+            `/products/${id} /products/${slug} 301`,
+            `/ar/products/${id} /products/${slug} 301`,
+          ],
+    ),
+    ...(!arEnabled
+      ? [
+          '',
+          '# Redirect Arabic routes to English while Arabic version is hidden',
+          '/ar / 301',
+          '/ar/* /:splat 301',
+        ]
+      : []),
     '',
     '# Legacy retired cart/checkout routes',
     '/cart /products 301',

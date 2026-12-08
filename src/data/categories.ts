@@ -14,6 +14,7 @@ export interface CategoryDefinition {
   keywords: string[];
   matcher: (product: Product) => boolean;
   faqs: FaqEntry[];
+  faqsAr: FaqEntry[];
 }
 
 function matchesAny(product: Product, keywords: string[]): boolean {
@@ -50,6 +51,18 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
           'Yes. Every stocked camera undergoes functional and serial verification at our Deira, Dubai trading desk prior to Dubai courier dispatch or insured GCC shipping.',
       },
     ],
+    faqsAr: [
+      {
+        question: 'كيف أتحقق من أسعار الكاميرات وتوفرها في دبي؟',
+        answer:
+          'جميع الكاميرات بنظام السعر عند الطلب. اضغط على طلب السعر عبر واتساب (+971 55 634 7555) أو اتصل بمكتبنا في ديرة على (04) 553 8510.',
+      },
+      {
+        question: 'هل يتوفر فحص وشحن للكاميرات داخل الإمارات والخليج؟',
+        answer:
+          'نعم، تخضع كل كاميرا للفحص الوظيفي والتحقق من الرقم التسلسلي في مكتب ديرة قبل التوصيل داخل دبي أو الشحن لدول الخليج.',
+      },
+    ],
   },
   {
     slug: 'lenses',
@@ -79,6 +92,18 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
           'Yes. Share the exact focal length and mount via Product on demand on WhatsApp for sourcing across UAE and GCC.',
       },
     ],
+    faqsAr: [
+      {
+        question: 'كيف يتم فحص عدسات الكاميرا قبل الشحن؟',
+        answer:
+          'يفحص فريقنا نقاء العناصر البصرية واستجابة فتحة العدسة ومحرك التركيز التلقائي وتوافق التثبيت في مكتبنا بديرة دبي.',
+      },
+      {
+        question: 'هل يمكنكم توفير عدسات غير موجودة في الكتالوج؟',
+        answer:
+          'نعم، أرسل البعد البؤري والماونت المطلوب عبر خدمة توفير حسب الطلب على واتساب.',
+      },
+    ],
   },
   {
     slug: 'gaming',
@@ -106,6 +131,13 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
           'Yes. Use Product on demand on WhatsApp (+971 55 634 7555) to request current PlayStation, Xbox, or handheld availability in Dubai.',
       },
     ],
+    faqsAr: [
+      {
+        question: 'هل يمكن طلب أجهزة ألعاب غير معروضة حالياً حسب الطلب؟',
+        answer:
+          'نعم، استخدم خدمة توفير حسب الطلب عبر واتساب (+971 55 634 7555) للاستفسار عن توفر أجهزة PlayStation وXbox والأجهزة المحمولة.',
+      },
+    ],
   },
   {
     slug: 'accessories',
@@ -128,6 +160,13 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
         question: 'Do accessories ship across Dubai, UAE, and GCC?',
         answer:
           'Yes. Accessories ship across all Emirates and GCC destinations on request via our Deira, Dubai trading desk.',
+      },
+    ],
+    faqsAr: [
+      {
+        question: 'هل يتم شحن الإكسسوارات داخل دبي والإمارات ودول الخليج؟',
+        answer:
+          'نعم، يتوفر الشحن لجميع إمارات الدولة ودول الخليج عند الطلب عبر مكتبنا في ديرة دبي.',
       },
     ],
   },
@@ -154,6 +193,13 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
           'Current listed models include Sony Alpha 7 IV, Canon EOS R50 V, and Nikon Z6 III, with additional models available via Product on demand.',
       },
     ],
+    faqsAr: [
+      {
+        question: 'ما هي كاميرات الميرورليس الجاهزة للتسعير حالياً؟',
+        answer:
+          'تشمل القائمة الحالية Sony Alpha 7 IV وCanon EOS R50 V وNikon Z6 III مع إمكانية توفير موديلات أخرى حسب الطلب.',
+      },
+    ],
   },
   {
     slug: 'action-cameras',
@@ -176,6 +222,13 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
         question: 'Can bundles like Creator Combo and Adventure Combo be requested?',
         answer:
           'Yes. Ask our WhatsApp desk for DJI Osmo Pocket 4 Creator Combo or Osmo Action 6 Adventure Combo stock status.',
+      },
+    ],
+    faqsAr: [
+      {
+        question: 'هل يمكن طلب باقات Creator Combo وAdventure Combo؟',
+        answer:
+          'نعم، تواصل مع فريق واتساب للتأكد من توفر باقات DJI Osmo Pocket 4 Creator Combo وOsmo Action 6 Adventure Combo.',
       },
     ],
   },
@@ -202,6 +255,13 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
           'Bundle contents vary by edition (e.g. Insta360 X6 Essentials Bundle). Request full kit checklist via WhatsApp before dispatch.',
       },
     ],
+    faqsAr: [
+      {
+        question: 'هل تتضمن باقات التصوير 360 بطاريات إضافية وعصا سيلفي؟',
+        answer:
+          'تختلف محتويات الباقة حسب الإصدار مثل Insta360 X6 Essentials Bundle، ويمكنك طلب قائمة المحتويات الكاملة عبر واتساب قبل الشحن.',
+      },
+    ],
   },
   {
     slug: 'zoom-lenses',
@@ -224,6 +284,13 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
         question: 'Which mounts are available in your zoom lens catalog?',
         answer:
           'Stocked listings cover Sony E-Mount, Canon EF, and Nikon F/NIKKOR mounts, with additional RF/Z mounts sourced on demand.',
+      },
+    ],
+    faqsAr: [
+      {
+        question: 'ما هي قواعد العدسات (Mounts) المتوفرة في عدسات الزوم؟',
+        answer:
+          'تغطي المنتجات المتوفرة قواعد Sony E-Mount وCanon EF وNikon F/NIKKOR مع إمكانية توفير قواعد RF وZ حسب الطلب.',
       },
     ],
   },
@@ -250,6 +317,13 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
           'Yes. We stock DJI Mic Mini (2 TX + 1 RX), RODE shotgun microphones & windshields, and ZOOM portable recorders.',
       },
     ],
+    faqsAr: [
+      {
+        question: 'هل توفرون الميكروفونات اللاسلكية والميكروفونات الموجهة؟',
+        answer:
+          'نعم، نوفر DJI Mic Mini (وحدتا إرسال + استقبال) وميكروفونات RODE وعوازل الرياح ومسجلات ZOOM.',
+      },
+    ],
   },
   {
     slug: 'gimbals-stabilizers',
@@ -272,6 +346,13 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
         question: 'Are pro kits with wireless transmitters stocked?',
         answer:
           'Yes, including the Zhiyun-Tech WEEBILL-2 Pro Kit with image transmitter, servo focus/zoom controller, and sling grip.',
+      },
+    ],
+    faqsAr: [
+      {
+        question: 'هل تتوفر أطقم الجيمبال الاحترافية مع أجهزة البث اللاسلكي؟',
+        answer:
+          'نعم، تشمل باقة Zhiyun-Tech WEEBILL-2 Pro الكاملة مع جهاز نقل الصورة ومحرك التركيز ومقبض الحمل.',
       },
     ],
   },
@@ -298,6 +379,13 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
           'Yes, both courier delivery in UAE and insured GCC dispatch can be arranged via WhatsApp quotation.',
       },
     ],
+    faqsAr: [
+      {
+        question: 'هل يتوفر شحن وحدات تحكم Xbox Elite Series 2 لدول الخليج؟',
+        answer:
+          'نعم، يتوفر التوصيل السريع في الإمارات والشحن المؤمن لدول الخليج عند طلب التسعير عبر واتساب.',
+      },
+    ],
   },
   {
     slug: 'storage-devices',
@@ -320,6 +408,13 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
         question: 'Are CFexpress / SD UHS-II cards available on demand?',
         answer:
           'Yes. Share exact speed class and capacity requirements with our Deira team via Product on demand.',
+      },
+    ],
+    faqsAr: [
+      {
+        question: 'هل تتوفر بطاقات الذاكرة السريعة CFexpress وSD UHS-II حسب الطلب؟',
+        answer:
+          'نعم، أرسل فئة السرعة والسعة المطلوبة لفريقنا في ديرة عبر خدمة توفير حسب الطلب.',
       },
     ],
   },

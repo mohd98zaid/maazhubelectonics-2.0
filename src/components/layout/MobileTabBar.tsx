@@ -52,7 +52,7 @@ export function MobileTabBar({ className }: MobileTabBarProps) {
 
   return (
     <nav
-      aria-label="Mobile bottom navigation"
+      aria-label={isArabic ? 'التنقل السفلي للهاتف' : 'Mobile bottom navigation'}
       className={cn(
         'fixed inset-x-0 bottom-0 z-40 border-t border-border bg-bg/95 px-2 py-1.5 backdrop-blur-md md:hidden',
         className,

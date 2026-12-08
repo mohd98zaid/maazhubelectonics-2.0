@@ -13,6 +13,14 @@ export const BRAND_SECTORS: readonly BrandSector[] = [
   'Appliances & Print',
 ] as const;
 
+export const BRAND_SECTOR_LABELS_AR: Record<BrandSector, string> = {
+  All: 'الكل',
+  'Imaging & Optics': 'التصوير والعدسات',
+  'Gaming & Consoles': 'الألعاب وأجهزة التحكم',
+  'Audio & Smart Tech': 'الصوتيات والتقنية الذكية',
+  'Appliances & Print': 'الأجهزة المنزلية والطباعة',
+};
+
 export interface SpotlightBrand {
   name: string;
   monogram: string;
@@ -342,3 +350,83 @@ export const SERVICE_REGIONS: readonly string[] = [
   'Oman',
   'Bahrain',
 ] as const;
+
+export const SERVICE_REGIONS_AR: readonly string[] = [
+  'دبي، الإمارات',
+  'أبوظبي، الإمارات',
+  'الشارقة والإمارات الشمالية',
+  'المملكة العربية السعودية',
+  'قطر',
+  'الكويت',
+  'سلطنة عُمان',
+  'البحرين',
+] as const;
+
+export const SPOTLIGHT_BRANDS_AR: Record<
+  string,
+  { sectorLabel: string; description: string; tags: readonly string[] }
+> = {
+  Sony: {
+    sectorLabel: 'تصوير · عدسات · ألعاب',
+    description:
+      'كاميرات سوني Alpha كاملة الإطار وعدسات G Master ومعدات السينما المطلوبة في الإمارات ودول الخليج.',
+    tags: ['التصوير', 'G Master', 'الأكثر طلباً في الإمارات'],
+  },
+  DJI: {
+    sectorLabel: 'مثبتات · فلوق · أكشن',
+    description:
+      'باقات Osmo Pocket 4 Creator وكاميرات Osmo Action 6 وميكروفونات DJI Mic Mini بضمان معتمد.',
+    tags: ['مثبتات', 'كاميرات حركة', 'صوتيات'],
+  },
+  SIGMA: {
+    sectorLabel: 'عدسات Art وContemporary',
+    description:
+      'عدسات زوم F2.8 عالية الدقة مثل 24-70mm Art II و18-50mm لكاميرات سوني E-Mount.',
+    tags: ['عدسات Art', 'E-Mount'],
+  },
+  FUJIFILM: {
+    sectorLabel: 'كاميرات · تصوير فوري Instax',
+    description:
+      'كاميرات Instax Mini EVO الهجينة وأفلام التصوير الفوري الأصلية في دبي والإمارات والخليج.',
+    tags: ['تصوير فوري', 'ميرورليس'],
+  },
+};
+
+export const BRAND_CATEGORY_LINE_AR: Record<string, string> = {
+  Canon: 'كاميرات · عدسات الفئة L · طابعات',
+  Sony: 'كاميرات Alpha · عدسات G Master · ألعاب',
+  FUJIFILM: 'كاميرات · أفلام Instax',
+  DJI: 'Osmo Pocket · أكشن · ميكروفون لاسلكي',
+  Insta360: 'كاميرات 8K 360 · أطقم تصوير',
+  SIGMA: 'عدسات Art وContemporary',
+  Tamron: 'عدسات زوم لكاميرات الميرورليس',
+  Nikon: 'كاميرات الفئة Z · عدسات NIKKOR',
+  Panasonic: 'معدات تصوير · بطاريات استوديو',
+  GoPro: 'Max2 بدقة 8K 360 · حوامل أكشن',
+  Kodak: 'كاميرات PIXPRO الرقمية',
+  RODE: 'ميكروفونات احترافية · أنظمة عزل رياح',
+  ZOOM: 'مسجلات صوت رقمية ميدانية',
+  'Zhiyun-Tech': 'مثبتات كاميرا WEEBILL',
+  Transcend: 'أقراص تخزين متينة · ذواكر',
+  Microsoft: 'وحدات تحكم Elite · ملحقات',
+  XBOX: 'وحدات تحكم Series · معدات ألعاب',
+  'INSOMNIAC GAMES': 'ألعاب PlayStation أصلية',
+  GAEMS: 'شاشات ألعاب HD محمولة',
+  bebouze: 'شاشات ألعاب Vanguard محمولة',
+  'OM System': 'كاميرات ميرورليس مقاومة للعوامل الجوية',
+  Leica: 'بصريات دقيقة وعدسات فائقة',
+  JBL: 'أنظمة صوت وسماعات',
+  Marshall: 'أنظمة صوت ومكبرات كلاسيكية',
+  Bose: 'صوتيات عالية النقاء',
+  Garmin: 'أجهزة GPS وساعات ذكية',
+  Apple: 'تقنية ذكية وأجهزة رقمية',
+  Samsung: 'شاشات وتقنية ذكية',
+  Clicks: 'لوحات مفاتيح وحافظات للهاتف',
+  PlayStation: 'أجهزة كونسول وألعاب',
+  Nintendo: 'أجهزة محمولة وألعاب',
+  Logitech: 'معدات صناع المحتوى والمحاكاة',
+  Dyson: 'أجهزة منزلية متطورة',
+  Philips: 'أجهزة منزلية وعناية',
+  Braun: 'أجهزة منزلية وعناية شخصية',
+  Epson: 'طابعات وأجهزة عرض بروجيكتور',
+};

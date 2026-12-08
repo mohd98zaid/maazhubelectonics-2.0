@@ -58,7 +58,7 @@ export function getHreflangLinks(
 ): HreflangLink[] {
   const enPath = toEnglishPathname(pathname);
   const enHref = buildCanonicalUrl(enPath);
-  if (!includeArabicAlternates) {
+  if (!includeArabicAlternates || !SEO_CONFIG.enableArabicRoutes) {
     return [{ hreflang: 'x-default', href: enHref }];
   }
   const arHref = buildCanonicalUrl(toArabicPathname(enPath));

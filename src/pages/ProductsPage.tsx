@@ -282,9 +282,17 @@ export function ProductsPage() {
             ))}
           </div>
           <p className="text-body text-text-secondary">
-            Cameras, lenses, consoles, and hardware supplied by {siteConfig.name}.{' '}
-            <span className="font-semibold text-lime">{PRICE_ON_REQUEST_LABEL}</span> &middot;{' '}
-            <span className="font-semibold text-text-primary">{PRODUCT_ON_DEMAND_LABEL}</span>.
+            {isArabic
+              ? `كاميرات، عدسات، أجهزة ألعاب وإكسسوارات عبر ${AR_STRINGS.brandName}. `
+              : `Cameras, lenses, consoles, and hardware supplied by ${siteConfig.name}. `}
+            <span className="font-semibold text-lime">
+              {isArabic ? AR_STRINGS.labels.priceOnRequest : PRICE_ON_REQUEST_LABEL}
+            </span>{' '}
+            &middot;{' '}
+            <span className="font-semibold text-text-primary">
+              {isArabic ? AR_STRINGS.labels.productOnDemand : PRODUCT_ON_DEMAND_LABEL}
+            </span>
+            .
           </p>
         </div>
 
@@ -298,15 +306,21 @@ export function ProductsPage() {
               type="text"
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
-              placeholder="Search by product name or brand..."
-              aria-label="Search products by name"
+              placeholder={
+                isArabic
+                  ? 'ابحث باسم المنتج أو العلامة التجارية...'
+                  : 'Search by product name or brand...'
+              }
+              aria-label={
+                isArabic ? 'ابحث في المنتجات بالاسم' : 'Search products by name'
+              }
               className="pr-10 pl-10"
             />
             {searchQuery ? (
               <button
                 type="button"
                 onClick={() => handleSearchChange('')}
-                aria-label="Clear search query"
+                aria-label={isArabic ? 'مسح البحث' : 'Clear search query'}
                 className="absolute top-1/2 right-2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-pill text-text-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <X className="size-4" aria-hidden="true" />
@@ -331,7 +345,7 @@ export function ProductsPage() {
                 htmlFor="products-sort"
                 className="text-caption text-text-secondary"
               >
-                Sort by:
+                {isArabic ? 'الترتيب حسب:' : 'Sort by:'}
               </label>
               <Select
                 value={sort}
@@ -341,16 +355,24 @@ export function ProductsPage() {
               >
                 <SelectTrigger
                   id="products-sort"
-                  aria-label="Sort products"
+                  aria-label={isArabic ? 'ترتيب المنتجات' : 'Sort products'}
                   className="min-h-11 w-44 rounded-pill border-border bg-surface text-text-primary sm:min-h-10"
                 >
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="border-border bg-surface-raised text-text-primary">
-                  <SelectItem value="relevance">Best Match</SelectItem>
-                  <SelectItem value="newest">Newest First</SelectItem>
-                  <SelectItem value="rating">Top Rated</SelectItem>
-                  <SelectItem value="name-asc">Name (A-Z)</SelectItem>
+                  <SelectItem value="relevance">
+                    {isArabic ? 'الأقرب تطابقاً' : 'Best Match'}
+                  </SelectItem>
+                  <SelectItem value="newest">
+                    {isArabic ? 'الأحدث أولاً' : 'Newest First'}
+                  </SelectItem>
+                  <SelectItem value="rating">
+                    {isArabic ? 'الأعلى تقييماً' : 'Top Rated'}
+                  </SelectItem>
+                  <SelectItem value="name-asc">
+                    {isArabic ? 'الاسم (أ-ي)' : 'Name (A-Z)'}
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -371,11 +393,13 @@ export function ProductsPage() {
           <div className="space-y-6">
             <div className="flex items-center justify-between text-caption text-text-secondary">
               <p>
-                Showing{' '}
+                {isArabic ? 'عرض ' : 'Showing '}
                 <span className="font-semibold text-lime">
                   {startNum} - {endNum}
                 </span>{' '}
-                of {filteredProducts.length} products
+                {isArabic
+                  ? `من ${filteredProducts.length} منتج`
+                  : `of ${filteredProducts.length} products`}
               </p>
               {activeFilterCount > 0 || searchQuery ? (
                 <button
@@ -383,7 +407,7 @@ export function ProductsPage() {
                   onClick={handleClearAll}
                   className="text-caption font-medium text-lime underline-offset-4 hover:underline"
                 >
-                  Reset filters
+                  {isArabic ? 'إعادة ضبط التصفية' : 'Reset filters'}
                 </button>
               ) : null}
             </div>
@@ -393,8 +417,14 @@ export function ProductsPage() {
             ) : paginatedProducts.length === 0 ? (
               <EmptyState
                 icon={<PackageSearch className="size-7" aria-hidden="true" />}
-                title="No matching hardware found"
-                description="Need a specific model not listed here? Request it as a Product on Demand or reset filters."
+                title={
+                  isArabic ? 'لا توجد معدات مطابقة للبحث' : 'No matching hardware found'
+                }
+                description={
+                  isArabic
+                    ? 'هل تبحث عن موديل محدد غير ظاهر هنا؟ اطلبه عبر خدمة توفير حسب الطلب أو أعد ضبط الفلاتر.'
+                    : 'Need a specific model not listed here? Request it as a Product on Demand or reset filters.'
+                }
                 action={
                   <div className="flex flex-wrap justify-center gap-3">
                     <Button
@@ -403,19 +433,22 @@ export function ProductsPage() {
                         const res = openProductOnDemandWhatsApp(searchQuery);
                         if (res.demoMode) {
                           showToast({
-                            title: 'Product on Demand (Demo Mode)',
-                            description:
-                              'WhatsApp dispatch is disabled on this public preview.',
+                            title: isArabic
+                              ? AR_STRINGS.labels.demoModeTitle
+                              : 'Product on Demand (Demo Mode)',
+                            description: isArabic
+                              ? AR_STRINGS.labels.demoModeDesc
+                              : 'WhatsApp dispatch is disabled on this public preview.',
                             variant: 'info',
                           });
                         }
                       }}
                     >
                       <MessageCircle aria-hidden="true" />
-                      Request on Demand
+                      {isArabic ? 'اطلب حسب الطلب' : 'Request on Demand'}
                     </Button>
                     <Button type="button" variant="outline" onClick={handleClearAll}>
-                      Clear All Filters
+                      {isArabic ? AR_STRINGS.labels.clearAll : 'Clear All Filters'}
                     </Button>
                   </div>
                 }
@@ -434,19 +467,27 @@ export function ProductsPage() {
             )}
 
             <section
-              aria-label="Product on demand sourcing"
+              aria-label={
+                isArabic
+                  ? AR_STRINGS.labels.productOnDemand
+                  : 'Product on demand sourcing'
+              }
               className="flex flex-col justify-between gap-4 rounded-card-lg border border-border bg-surface p-5 sm:flex-row sm:items-center"
             >
               <div className="min-w-0 space-y-1">
                 <p className="inline-flex items-center gap-1.5 text-caption font-semibold text-lime">
                   <Sparkles className="size-4" aria-hidden="true" />
-                  {PRODUCT_ON_DEMAND_LABEL}
+                  {isArabic ? AR_STRINGS.labels.productOnDemand : PRODUCT_ON_DEMAND_LABEL}
                 </p>
                 <h2 className="text-h3 font-bold text-text-primary">
-                  Can&apos;t see the exact model you need?
+                  {isArabic
+                    ? 'لم تجد الموديل المطلوب بالتحديد؟'
+                    : "Can't see the exact model you need?"}
                 </h2>
                 <p className="text-caption text-text-secondary">
-                  Share any SKU, camera kit, or lens mount - we source unlisted equipment across the UAE &amp; GCC on demand.
+                  {isArabic
+                    ? 'أرسل اسم الموديل أو العدسة المطلوبة وسنقوم بتوفيرها لك في الإمارات ودول الخليج حسب الطلب.'
+                    : 'Share any SKU, camera kit, or lens mount - we source unlisted equipment across the UAE & GCC on demand.'}
                 </p>
               </div>
               <Button
@@ -456,16 +497,21 @@ export function ProductsPage() {
                   const res = openProductOnDemandWhatsApp(searchQuery);
                   if (res.demoMode) {
                     showToast({
-                      title: 'Product on Demand (Demo Mode)',
-                      description:
-                        'WhatsApp dispatch is disabled on this public preview.',
+                      title: isArabic
+                        ? AR_STRINGS.labels.demoModeTitle
+                        : 'Product on Demand (Demo Mode)',
+                      description: isArabic
+                        ? AR_STRINGS.labels.demoModeDesc
+                        : 'WhatsApp dispatch is disabled on this public preview.',
                       variant: 'info',
                     });
                   }
                 }}
               >
                 <MessageCircle aria-hidden="true" />
-                Request Product on Demand
+                {isArabic
+                  ? AR_STRINGS.labels.requestQuoteWhatsapp
+                  : 'Request Product on Demand'}
               </Button>
             </section>
 

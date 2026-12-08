@@ -1,6 +1,9 @@
+import { useLocation } from 'react-router-dom';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Separator } from '@/components/ui/separator';
+import { AR_STRINGS } from '@/lib/i18n/ar';
 import type { ProductFilterState } from '@/lib/productFilters';
+import { isArabicPathname } from '@/lib/seo/canonical';
 import { cn } from '@/lib/utils';
 import { STOCK_STATUSES, type StockStatus } from '@/types/store';
 
@@ -24,6 +27,9 @@ export function FilterSidebar({
   onClearAll,
   className,
 }: FilterSidebarProps) {
+  const { pathname } = useLocation();
+  const isArabic = isArabicPathname(pathname);
+
   const toggleBrand = (brand: string) => {
     const exists = filters.brands.includes(brand);
     onChange({
@@ -46,20 +52,22 @@ export function FilterSidebar({
 
   return (
     <aside
-      aria-label="Product filters"
+      aria-label={isArabic ? AR_STRINGS.labels.filterCatalog : 'Product filters'}
       className={cn(
         'rounded-card border border-border bg-surface p-5',
         className,
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-base font-semibold text-text-primary">Filters</h2>
+        <h2 className="text-base font-semibold text-text-primary">
+          {isArabic ? AR_STRINGS.labels.filters : 'Filters'}
+        </h2>
         <button
           type="button"
           onClick={onClearAll}
           className="inline-flex min-h-11 items-center rounded-pill px-2 text-caption font-medium text-text-secondary underline-offset-4 hover:text-lime hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-8"
         >
-          Clear All
+          {isArabic ? AR_STRINGS.labels.clearAll : 'Clear All'}
         </button>
       </div>
 
@@ -68,7 +76,7 @@ export function FilterSidebar({
       <div className="space-y-6">
         <fieldset className="space-y-2.5">
           <legend className="text-sm font-semibold text-text-primary">
-            Brand
+            {isArabic ? AR_STRINGS.labels.brand : 'Brand'}
           </legend>
           <div className="space-y-2 pt-1">
             {availableBrands.map((brand) => {
@@ -99,7 +107,7 @@ export function FilterSidebar({
 
         <fieldset className="space-y-2.5">
           <legend className="text-sm font-semibold text-text-primary">
-            Availability
+            {isArabic ? AR_STRINGS.labels.availability : 'Availability'}
           </legend>
           <div className="space-y-2 pt-1">
             {STOCK_STATUSES.map((status) => {
@@ -116,7 +124,7 @@ export function FilterSidebar({
                     checked={checked}
                     onCheckedChange={() => toggleAvailability(status)}
                   />
-                  <span>{status}</span>
+                  <span>{isArabic ? AR_STRINGS.stockMap[status] : status}</span>
                 </label>
               );
             })}

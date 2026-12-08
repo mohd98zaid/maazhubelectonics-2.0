@@ -14,6 +14,7 @@ export interface EligibleBrandPageData {
   warrantyNoteAr: string;
   keywords: string[];
   faqs: FaqEntry[];
+  faqsAr: FaqEntry[];
 }
 
 const BRAND_INTROS: Record<string, { en: string; ar: string }> = {
@@ -113,6 +114,16 @@ export function getEligibleBrands(
         {
           question: `Can Maaz Hub source unlisted ${brandName} models on demand?`,
           answer: `Yes. Through our Product on demand desk in Deira, Dubai, you can request sourcing checks for unlisted ${brandName} models and accessories across the UAE & GCC.`,
+        },
+      ],
+      faqsAr: [
+        {
+          question: `كيف أتحقق من توفر وأسعار منتجات ${brandName} في الإمارات؟`,
+          answer: `تواصل مع مكتب المبيعات عبر واتساب (+971 55 634 7555) أو اتصل على (04) 553 8510 مع اسم موديل ${brandName} والكمية للحصول على تسعير فوري للإمارات والخليج.`,
+        },
+        {
+          question: `هل يمكن توفير موديلات ${brandName} غير المدرجة حسب الطلب؟`,
+          answer: `نعم، من خلال خدمة توفير حسب الطلب في مكتبنا بديرة دبي يمكنك طلب التحقق من أي موديل أو ملحق من ${brandName} للشحن داخل الإمارات والخليج.`,
         },
       ],
     };

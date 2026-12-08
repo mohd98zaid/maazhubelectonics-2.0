@@ -15,7 +15,9 @@ export interface RegionPageData {
   leadAr: string;
   highlights: Array<{ title: string; titleAr: string; detail: string; detailAr: string }>;
   regionsCovered: string[];
+  regionsCoveredAr: string[];
   faqs: Array<{ question: string; answer: string }>;
+  faqsAr: Array<{ question: string; answer: string }>;
 }
 
 export const REGION_PAGES: Record<'dubai' | 'uae-gcc', RegionPageData> = {
@@ -63,6 +65,13 @@ export const REGION_PAGES: Record<'dubai' | 'uae-gcc', RegionPageData> = {
       'Al Quoz Studios & JLT',
       'Sharjah & Abu Dhabi Same/Next-Day',
     ],
+    regionsCoveredAr: [
+      'ديرة، دبي',
+      'مدينة دبي للإعلام والإنترنت',
+      'الخليج التجاري ووسط مدينة دبي',
+      'استوديوهات القوز وأبراج بحيرات جميرا',
+      'الشارقة وأبوظبي في نفس اليوم أو اليوم التالي',
+    ],
     faqs: [
       {
         question: 'Where is Maaz Hub Electronics located in Dubai?',
@@ -71,6 +80,17 @@ export const REGION_PAGES: Record<'dubai' | 'uae-gcc', RegionPageData> = {
       {
         question: 'How do I get current Dubai prices for listed cameras?',
         answer: `Every listing operates on a Price on request basis. Message WhatsApp ${siteConfig.whatsappDisplay} or call landline ${siteConfig.landlineDisplay} with the exact product name.`,
+      },
+    ],
+    faqsAr: [
+      {
+        question: 'أين يقع مكتب معاذ هاب لتجارة الإلكترونيات في دبي؟',
+        answer:
+          'يقع مكتبنا في مبنى العين الأهلية للتأمين، مكتب 403، ديرة، دبي، الإمارات. ساعات العمل من الاثنين إلى السبت من 10:00 صباحاً حتى 8:00 مساءً.',
+      },
+      {
+        question: 'كيف أحصل على أسعار الكاميرات الحالية في دبي؟',
+        answer: `جميع المنتجات بنظام السعر عند الطلب. أرسل اسم الموديل عبر واتساب (${siteConfig.whatsappDisplay}) أو اتصل بالهاتف الأرضي (${siteConfig.landlineDisplay}).`,
       },
     ],
   },
@@ -123,6 +143,14 @@ export const REGION_PAGES: Record<'dubai' | 'uae-gcc', RegionPageData> = {
       'Oman (Muscat)',
       'Bahrain (Manama)',
     ],
+    regionsCoveredAr: [
+      'الإمارات العربية المتحدة (جميع الإمارات السبع)',
+      'المملكة العربية السعودية (الرياض، جدة، الدمام)',
+      'دولة قطر (الدوحة)',
+      'دولة الكويت',
+      'سلطنة عُمان (مسقط)',
+      'مملكة البحرين (المنامة)',
+    ],
     faqs: [
       {
         question: 'Which GCC countries do you supply from Dubai?',
@@ -133,6 +161,18 @@ export const REGION_PAGES: Record<'dubai' | 'uae-gcc', RegionPageData> = {
         question: 'Are prices fixed online for GCC bulk or retail requests?',
         answer:
           'All catalog equipment uses Price on request so quotes accurately reflect live UAE inventory, quantity, and GCC shipping terms.',
+      },
+    ],
+    faqsAr: [
+      {
+        question: 'ما هي دول الخليج التي توفرون لها التوريد والشحن من دبي؟',
+        answer:
+          'بالإضافة إلى جميع إمارات الدولة السبع، نوفر التسعير والشحن إلى السعودية وقطر والكويت وعُمان والبحرين.',
+      },
+      {
+        question: 'هل الأسعار ثابتة عبر الموقع لطلبات الجملة أو الأفراد في الخليج؟',
+        answer:
+          'جميع الأجهزة بنظام السعر عند الطلب لضمان دقة العرض وفق المخزون الفعلي والكمية وشروط الشحن.',
       },
     ],
   },

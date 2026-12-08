@@ -20,10 +20,14 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { getEligibleBrands } from '@/data/brandDetails';
 import {
+  BRAND_CATEGORY_LINE_AR,
   BRAND_SECTORS,
+  BRAND_SECTOR_LABELS_AR,
   PORTFOLIO_BRANDS,
   SERVICE_REGIONS,
+  SERVICE_REGIONS_AR,
   SPOTLIGHT_BRANDS,
+  SPOTLIGHT_BRANDS_AR,
   type BrandSector,
 } from '@/data/brands';
 import { AR_STRINGS } from '@/lib/i18n/ar';
@@ -42,10 +46,30 @@ import { cn } from '@/lib/utils';
 import { openGeneralWhatsApp } from '@/lib/whatsapp';
 
 const HERO_STATS = [
-  { value: `${PORTFOLIO_BRANDS.length}+`, label: 'Carried Brands' },
-  { value: 'Since 2013', label: 'UAE Trading Legacy' },
-  { value: 'UAE & GCC', label: 'Service Region' },
-  { value: 'On Demand', label: 'Custom Sourcing' },
+  {
+    value: `${PORTFOLIO_BRANDS.length}+`,
+    valueAr: `${PORTFOLIO_BRANDS.length}+`,
+    label: 'Carried Brands',
+    labelAr: 'علامة تجارية نوفرها',
+  },
+  {
+    value: 'Since 2013',
+    valueAr: 'منذ 2013',
+    label: 'UAE Trading Legacy',
+    labelAr: 'خبرة في السوق الإماراتي',
+  },
+  {
+    value: 'UAE & GCC',
+    valueAr: 'الإمارات والخليج',
+    label: 'Service Region',
+    labelAr: 'نطاق الخدمة والشحن',
+  },
+  {
+    value: 'On Demand',
+    valueAr: 'حسب الطلب',
+    label: 'Custom Sourcing',
+    labelAr: 'توفير موديلات خاصة',
+  },
 ] as const;
 
 /**
@@ -79,9 +103,10 @@ export function BrandsPage() {
     const result = openGeneralWhatsApp(topic);
     if (result.demoMode) {
       showToast({
-        title: 'Demo Mode Active',
-        description:
-          'WhatsApp dispatch is disabled on this public preview. Configure VITE_SELLER_WHATSAPP to enable live quotes.',
+        title: isArabic ? AR_STRINGS.labels.demoModeTitle : 'Demo Mode Active',
+        description: isArabic
+          ? AR_STRINGS.labels.demoModeDesc
+          : 'WhatsApp dispatch is disabled on this public preview. Configure VITE_SELLER_WHATSAPP to enable live quotes.',
         variant: 'info',
       });
     }
@@ -105,23 +130,38 @@ export function BrandsPage() {
       <div className="w-full space-y-14 px-4 py-6 sm:px-6 md:py-10 lg:px-10 xl:px-12">
         {/* Hero Header */}
         <section
-          aria-label="Brands portfolio overview"
+          aria-label={isArabic ? 'نظرة عامة على العلامات التجارية' : 'Brands portfolio overview'}
           className="rounded-card-lg border border-border bg-surface p-6 sm:p-8 lg:p-10"
         >
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="min-w-0 space-y-4 lg:col-span-7">
               <Badge className="h-auto min-h-6 max-w-full whitespace-normal py-1 text-left leading-snug">
                 <Sparkles className="shrink-0" aria-hidden="true" />
-                <span>{siteConfig.name} &middot; UAE &amp; GCC</span>
+                <span>
+                  {isArabic
+                    ? `${AR_STRINGS.brandName} · الإمارات والخليج`
+                    : `${siteConfig.name} \u00b7 UAE & GCC`}
+                </span>
               </Badge>
 
               <h1 className="text-h1 font-bold tracking-tight text-text-primary sm:text-display">
-                Trusted Tech Brands,{' '}
-                <span className="text-lime">UAE &amp; GCC Delivery.</span>
+                {isArabic ? (
+                  <>
+                    علامات تقنية موثوقة،{' '}
+                    <span className="text-lime">توصيل للإمارات والخليج.</span>
+                  </>
+                ) : (
+                  <>
+                    Trusted Tech Brands,{' '}
+                    <span className="text-lime">UAE &amp; GCC Delivery.</span>
+                  </>
+                )}
               </h1>
 
               <p className="text-body leading-relaxed text-text-secondary">
-                We supply {PORTFOLIO_BRANDS.length}+ leading camera, audio, gaming, smart tech, and appliance brands across the UAE and GCC - {PRICE_ON_REQUEST_LABEL.toLowerCase()} &amp; {PRODUCT_ON_DEMAND_LABEL.toLowerCase()}.
+                {isArabic
+                  ? `نوفر أكثر من ${PORTFOLIO_BRANDS.length} علامة تجارية رائدة في الكاميرات والصوتيات والألعاب والتقنية الذكية في الإمارات والخليج بنظام ${AR_STRINGS.labels.priceOnRequest} و${AR_STRINGS.labels.productOnDemand}.`
+                  : `We supply ${PORTFOLIO_BRANDS.length}+ leading camera, audio, gaming, smart tech, and appliance brands across the UAE and GCC - ${PRICE_ON_REQUEST_LABEL.toLowerCase()} & ${PRODUCT_ON_DEMAND_LABEL.toLowerCase()}.`}
               </p>
 
               <div className="flex flex-wrap gap-3 pt-1">
@@ -134,7 +174,7 @@ export function BrandsPage() {
                       ?.scrollIntoView({ behavior: 'smooth' });
                   }}
                 >
-                  Browse All Brands
+                  {isArabic ? 'استعرض جميع العلامات' : 'Browse All Brands'}
                   <ArrowDown aria-hidden="true" />
                 </Button>
                 <Button
@@ -146,7 +186,9 @@ export function BrandsPage() {
                   }
                 >
                   <MessageCircle aria-hidden="true" />
-                  Request Price Quote
+                  {isArabic
+                    ? AR_STRINGS.labels.requestQuoteWhatsapp
+                    : 'Request Price Quote'}
                 </Button>
               </div>
             </div>
@@ -157,9 +199,11 @@ export function BrandsPage() {
                   key={stat.label}
                   className="rounded-card border border-border bg-surface-raised p-4 sm:p-5"
                 >
-                  <p className="text-h1 font-bold text-lime">{stat.value}</p>
+                  <p className="text-h1 font-bold text-lime">
+                    {isArabic ? stat.valueAr : stat.value}
+                  </p>
                   <p className="mt-1 text-caption font-medium text-text-secondary">
-                    {stat.label}
+                    {isArabic ? stat.labelAr : stat.label}
                   </p>
                 </div>
               ))}
@@ -176,97 +220,106 @@ export function BrandsPage() {
                 id="spotlight-heading"
                 className="text-h2 font-bold uppercase tracking-wide text-text-primary"
               >
-                Our Spotlight Brands
+                {isArabic ? 'أبرز العلامات التجارية' : 'Our Spotlight Brands'}
               </h2>
             </div>
             <p className="text-body text-text-secondary">
-              Core brands we supply across the UAE and GCC - backed by serial inspection and quick quote turnaround.
+              {isArabic
+                ? 'علامات رئيسية نوفرها في الإمارات ودول الخليج مع فحص الأرقام التسلسلية وسرعة التسعير.'
+                : 'Core brands we supply across the UAE and GCC - backed by serial inspection and quick quote turnaround.'}
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {SPOTLIGHT_BRANDS.map((brand) => (
-              <article
-                key={brand.name}
-                className="flex min-w-0 flex-col justify-between gap-5 overflow-hidden rounded-card-lg border border-border border-t-2 border-t-lime bg-surface p-6 transition-colors hover:border-lime/60"
-              >
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="rounded-input border border-border bg-surface-raised px-4 py-2">
-                      <BrandLogoMark brand={brand.name} size="md" />
-                    </div>
-                    <span className="text-caption font-medium text-lime">
-                      {brand.sectorLabel}
-                    </span>
-                  </div>
-
-                  <h3 className="text-h2 font-bold text-text-primary">
-                    {brand.name}
-                  </h3>
-                  <p className="text-body leading-relaxed text-text-secondary">
-                    {brand.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {brand.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-pill border border-border bg-surface-raised px-3 py-1 text-caption text-text-secondary"
-                      >
-                        {tag}
+            {SPOTLIGHT_BRANDS.map((brand) => {
+              const arBrand = SPOTLIGHT_BRANDS_AR[brand.name];
+              return (
+                <article
+                  key={brand.name}
+                  className="flex min-w-0 flex-col justify-between gap-5 overflow-hidden rounded-card-lg border border-border border-t-2 border-t-lime bg-surface p-6 transition-colors hover:border-lime/60"
+                >
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="rounded-input border border-border bg-surface-raised px-4 py-2">
+                        <BrandLogoMark brand={brand.name} size="md" />
+                      </div>
+                      <span className="text-caption font-medium text-lime">
+                        {isArabic ? arBrand?.sectorLabel ?? brand.sectorLabel : brand.sectorLabel}
                       </span>
-                    ))}
-                  </div>
-                </div>
+                    </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-                  <span className="text-caption font-semibold text-lime">
-                    {PRICE_ON_REQUEST_LABEL}
-                  </span>
-                  <div className="flex flex-wrap items-center gap-2">
-                    {brand.catalogBrand ? (
-                      <Button asChild variant="outline" size="sm">
-                        <Link
-                          to={`/products?brand=${encodeURIComponent(brand.catalogBrand)}`}
+                    <h3 className="text-h2 font-bold text-text-primary">
+                      {brand.name}
+                    </h3>
+                    <p className="text-body leading-relaxed text-text-secondary">
+                      {isArabic ? arBrand?.description ?? brand.description : brand.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {(isArabic ? arBrand?.tags ?? brand.tags : brand.tags).map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-pill border border-border bg-surface-raised px-3 py-1 text-caption text-text-secondary"
                         >
-                          View Stock
-                          <ArrowUpRight aria-hidden="true" />
-                        </Link>
-                      </Button>
-                    ) : null}
-                    <Button
-                      type="button"
-                      size="sm"
-                      className="min-h-11 rounded-pill"
-                      onClick={() =>
-                        handleWhatsAppEnquiry(`${brand.name} pricing and availability`)
-                      }
-                    >
-                      <MessageCircle aria-hidden="true" />
-                      Enquire on WhatsApp
-                    </Button>
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+                    <span className="text-caption font-semibold text-lime">
+                      {isArabic ? AR_STRINGS.labels.priceOnRequest : PRICE_ON_REQUEST_LABEL}
+                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {brand.catalogBrand ? (
+                        <Button asChild variant="outline" size="sm">
+                          <Link
+                            to={`${pfx}/products?brand=${encodeURIComponent(brand.catalogBrand)}`}
+                          >
+                            {isArabic ? 'عرض المخزون' : 'View Stock'}
+                            <ArrowUpRight aria-hidden="true" />
+                          </Link>
+                        </Button>
+                      ) : null}
+                      <Button
+                        type="button"
+                        size="sm"
+                        className="min-h-11 rounded-pill"
+                        onClick={() =>
+                          handleWhatsAppEnquiry(`${brand.name} pricing and availability`)
+                        }
+                      >
+                        <MessageCircle aria-hidden="true" />
+                        {isArabic ? 'استفسر عبر واتساب' : 'Enquire on WhatsApp'}
+                      </Button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
 
         {/* Mid-Page Pricing Callout */}
         <section
-          aria-label="Direct price quote inquiry"
+          aria-label={isArabic ? 'طلب تسعير مباشر' : 'Direct price quote inquiry'}
           className="flex flex-col justify-between gap-5 rounded-card-lg border border-border bg-surface p-6 sm:flex-row sm:items-center sm:p-8"
         >
           <div className="min-w-0 space-y-1.5">
             <p className="inline-flex items-center gap-2 text-caption font-semibold uppercase tracking-wide text-lime">
               <Clock className="size-4" aria-hidden="true" />
-              UAE &amp; GCC Trading Desk &middot; 24h Turnaround
+              {isArabic
+                ? 'مكتب مبيعات الإمارات والخليج · استجابة خلال 24 ساعة'
+                : 'UAE & GCC Trading Desk \u00b7 24h Turnaround'}
             </p>
             <h2 className="text-h2 font-bold text-text-primary">
-              Looking for Pricing or Availability?
+              {isArabic ? 'هل تبحث عن سعر أو توفر موديل؟' : 'Looking for Pricing or Availability?'}
             </h2>
             <p className="text-body text-text-secondary">
-              Send us your brand, model, and Emirates / GCC delivery location - our team replies within 24 hours.
+              {isArabic
+                ? 'أرسل العلامة التجارية والموديل ومدينة التسليم في الإمارات أو الخليج وسنرد عليك خلال 24 ساعة.'
+                : 'Send us your brand, model, and Emirates / GCC delivery location - our team replies within 24 hours.'}
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
@@ -277,12 +330,12 @@ export function BrandsPage() {
               }
             >
               <MessageCircle aria-hidden="true" />
-              WhatsApp for Quote
+              {isArabic ? AR_STRINGS.labels.requestQuoteWhatsapp : 'WhatsApp for Quote'}
             </Button>
             <Button asChild variant="outline">
               <a href={`mailto:${siteConfig.supportEmail}`}>
                 <Mail aria-hidden="true" />
-                Email Us
+                {isArabic ? 'راسلنا بالبريد' : 'Email Us'}
               </a>
             </Button>
           </div>
@@ -298,11 +351,15 @@ export function BrandsPage() {
                   id="all-brands-heading"
                   className="text-h2 font-bold uppercase tracking-wide text-text-primary"
                 >
-                  All Brands We Carry ({PORTFOLIO_BRANDS.length})
+                  {isArabic
+                    ? `جميع العلامات التي نوفرها (${PORTFOLIO_BRANDS.length})`
+                    : `All Brands We Carry (${PORTFOLIO_BRANDS.length})`}
                 </h2>
               </div>
               <p className="text-body text-text-secondary">
-                Genuine hardware across {PORTFOLIO_BRANDS.length} brands - tap any brand to request availability, price on request, or product on demand.
+                {isArabic
+                  ? `أجهزة أصلية عبر ${PORTFOLIO_BRANDS.length} علامة تجارية - اضغط على أي علامة لطلب التوفر أو السعر عند الطلب.`
+                  : `Genuine hardware across ${PORTFOLIO_BRANDS.length} brands - tap any brand to request availability, price on request, or product on demand.`}
               </p>
             </div>
 
@@ -315,15 +372,15 @@ export function BrandsPage() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search brands..."
-                aria-label="Search brands"
+                placeholder={isArabic ? 'ابحث في العلامات...' : 'Search brands...'}
+                aria-label={isArabic ? 'ابحث في العلامات التجارية' : 'Search brands'}
                 className="pr-10 pl-10"
               />
               {searchQuery ? (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  aria-label="Clear brand search"
+                  aria-label={isArabic ? 'مسح البحث' : 'Clear brand search'}
                   className="absolute top-1/2 right-2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-pill text-text-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <X className="size-4" aria-hidden="true" />
@@ -334,7 +391,7 @@ export function BrandsPage() {
 
           <div
             role="group"
-            aria-label="Filter brands by line"
+            aria-label={isArabic ? 'تصفية العلامات حسب الفئة' : 'Filter brands by line'}
             className="flex flex-wrap gap-2"
           >
             {BRAND_SECTORS.map((sector) => {
@@ -352,7 +409,7 @@ export function BrandsPage() {
                       : 'border border-border bg-surface text-text-secondary hover:border-lime/50 hover:text-text-primary',
                   )}
                 >
-                  {sector}
+                  {isArabic ? BRAND_SECTOR_LABELS_AR[sector] : sector}
                 </button>
               );
             })}
@@ -361,7 +418,9 @@ export function BrandsPage() {
           {filteredBrands.length === 0 ? (
             <div className="rounded-card border border-border bg-surface p-8 text-center">
               <p className="text-body text-text-secondary">
-                No brands matched &ldquo;{searchQuery}&rdquo;. Try another keyword or ask our sourcing desk directly.
+                {isArabic
+                  ? `لم يتم العثور على علامات مطابقة لـ "${searchQuery}". جرب كلمة أخرى أو تواصل معنا مباشرة.`
+                  : `No brands matched "${searchQuery}". Try another keyword or ask our sourcing desk directly.`}
               </p>
               <Button
                 type="button"
@@ -372,7 +431,7 @@ export function BrandsPage() {
                   setSelectedSector('All');
                 }}
               >
-                Reset Brand Filters
+                {isArabic ? 'إعادة ضبط البحث' : 'Reset Brand Filters'}
               </Button>
             </div>
           ) : (
@@ -394,15 +453,19 @@ export function BrandsPage() {
                         </h3>
                         {brand.featuredPartner ? (
                           <span className="shrink-0 rounded-pill border border-border bg-surface-raised px-2 py-0.5 text-[10px] font-semibold text-lime">
-                            UAE Stock
+                            {isArabic ? 'مخزون الإمارات' : 'UAE Stock'}
                           </span>
                         ) : null}
                       </div>
                       <p className="line-clamp-1 text-caption text-text-secondary">
-                        {brand.categoryLine}
+                        {isArabic
+                          ? BRAND_CATEGORY_LINE_AR[brand.name] ?? brand.categoryLine
+                          : brand.categoryLine}
                       </p>
                       <p className="text-[11px] font-medium text-lime">
-                        {PRICE_ON_REQUEST_LABEL}
+                        {isArabic
+                          ? AR_STRINGS.labels.priceOnRequest
+                          : PRICE_ON_REQUEST_LABEL}
                       </p>
                     </div>
                   </div>
@@ -419,7 +482,7 @@ export function BrandsPage() {
                       }
                     >
                       <MessageCircle aria-hidden="true" />
-                      Enquire
+                      {isArabic ? 'استفسر' : 'Enquire'}
                     </Button>
                     {brand.catalogBrand &&
                     eligibleBrandSlugs.has(getBrandSlug(brand.catalogBrand)) ? (
@@ -431,9 +494,13 @@ export function BrandsPage() {
                       >
                         <Link
                           to={`${pfx}/brands/${getBrandSlug(brand.catalogBrand)}`}
-                          aria-label={`Browse ${brand.name} products`}
+                          aria-label={
+                            isArabic
+                              ? `استعراض منتجات ${brand.name}`
+                              : `Browse ${brand.name} products`
+                          }
                         >
-                          Stock
+                          {isArabic ? 'المنتجات' : 'Stock'}
                           <ArrowUpRight aria-hidden="true" />
                         </Link>
                       </Button>
@@ -454,21 +521,25 @@ export function BrandsPage() {
           <div className="space-y-2">
             <Badge variant="outline">
               <Globe2 aria-hidden="true" />
-              Service Region
+              {isArabic ? 'مناطق الخدمة' : 'Service Region'}
             </Badge>
             <h2
               id="markets-heading"
               className="text-h2 font-bold text-text-primary"
             >
-              Serving the UAE &amp; GCC Exclusively
+              {isArabic
+                ? 'نخدم الإمارات ودول الخليج بشكل حصري'
+                : 'Serving the UAE & GCC Exclusively'}
             </h2>
             <p className="max-w-2xl text-body text-text-secondary">
-              From our Dubai trading base, we handle courier dispatch across all Emirates and insured regional shipping across the GCC.
+              {isArabic
+                ? 'من مكتبنا التجاري في دبي ننسق الشحن السريع داخل جميع الإمارات والشحن المؤمن لدول مجلس التعاون الخليجي.'
+                : 'From our Dubai trading base, we handle courier dispatch across all Emirates and insured regional shipping across the GCC.'}
             </p>
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {SERVICE_REGIONS.map((region) => (
+            {(isArabic ? SERVICE_REGIONS_AR : SERVICE_REGIONS).map((region) => (
               <span
                 key={region}
                 className="rounded-pill border border-border bg-surface-raised px-3.5 py-1.5 text-caption font-medium text-text-primary"
@@ -481,19 +552,25 @@ export function BrandsPage() {
 
         {/* Bottom Sourcing CTA */}
         <section
-          aria-label="Custom brand sourcing"
+          aria-label={isArabic ? 'توفير علامة مخصصة' : 'Custom brand sourcing'}
           className="flex flex-col justify-between gap-5 rounded-card-lg border border-border bg-surface p-6 sm:flex-row sm:items-center sm:p-8"
         >
           <div className="min-w-0 space-y-1.5">
             <p className="inline-flex items-center gap-2 text-caption font-semibold text-lime">
               <Building2 className="size-4" aria-hidden="true" />
-              {PRODUCT_ON_DEMAND_LABEL} &amp; Custom Sourcing
+              {isArabic
+                ? `${AR_STRINGS.labels.productOnDemand} وتوفير مخصص`
+                : `${PRODUCT_ON_DEMAND_LABEL} & Custom Sourcing`}
             </p>
             <h2 className="text-h2 font-bold text-text-primary">
-              Can&apos;t Find a Specific Brand or Model?
+              {isArabic
+                ? 'هل تبحث عن علامة أو موديل غير مدرج؟'
+                : "Can't Find a Specific Brand or Model?"}
             </h2>
             <p className="text-body text-text-secondary">
-              Share any brand, SKU, or model and our team will check availability on demand across the UAE and GCC.
+              {isArabic
+                ? 'شاركنا اسم العلامة أو الموديل وسيتحقق فريقنا من توفره في الإمارات ودول الخليج حسب الطلب.'
+                : 'Share any brand, SKU, or model and our team will check availability on demand across the UAE and GCC.'}
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
@@ -504,12 +581,12 @@ export function BrandsPage() {
               }
             >
               <MessageCircle aria-hidden="true" />
-              Ask About a Brand
+              {isArabic ? 'استفسر عن علامة' : 'Ask About a Brand'}
             </Button>
             <Button asChild variant="outline">
-              <Link to="/contact?topic=brand-sourcing">
-                Contact Us
-                <ArrowRight aria-hidden="true" />
+              <Link to={`${pfx}/contact?topic=brand-sourcing`}>
+                {isArabic ? AR_STRINGS.nav.contact : 'Contact Us'}
+                <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
               </Link>
             </Button>
           </div>

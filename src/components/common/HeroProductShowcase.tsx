@@ -1,5 +1,7 @@
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { AR_STRINGS } from '@/lib/i18n/ar';
+import { isArabicPathname } from '@/lib/seo/canonical';
 import { PRICE_ON_REQUEST_LABEL } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
@@ -34,6 +36,9 @@ export function HeroProductShowcase({
   onPauseChange,
   className,
 }: HeroProductShowcaseProps) {
+  const { pathname } = useLocation();
+  const isArabic = isArabicPathname(pathname);
+
   if (items.length === 0) return null;
 
   const total = items.length;
@@ -61,7 +66,7 @@ export function HeroProductShowcase({
       onBlurCapture={() => onPauseChange?.(false)}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Featured equipment spotlight"
+      aria-label={isArabic ? 'عرض أبرز المعدات' : 'Featured equipment spotlight'}
     >
       <div className="relative h-60 w-full overflow-hidden bg-text-primary sm:h-68 lg:h-72 lg:w-96 xl:w-[440px]">
         {exitingItem && exitingItem.id !== currentItem.id ? (
@@ -138,7 +143,9 @@ export function HeroProductShowcase({
               {currentItem.title}
             </p>
             <p className="text-[11px] text-text-secondary">
-              {PRICE_ON_REQUEST_LABEL}
+              {isArabic
+                ? AR_STRINGS.labels.priceOnRequest
+                : PRICE_ON_REQUEST_LABEL}
             </p>
           </Link>
 

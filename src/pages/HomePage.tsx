@@ -27,7 +27,10 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { SELLER_PROFILE, SELLER_REVIEWS } from '@/data/sellerProfile';
-import { AR_STRINGS } from '@/lib/i18n/ar';
+import {
+  AR_STRINGS,
+  getArabicProductCopy,
+} from '@/lib/i18n/ar';
 import { buildHomeJsonLd, buildHomeMeta, isArabicPathname } from '@/lib/seo';
 import { getProductSlug } from '@/lib/seo/slug';
 import {
@@ -37,28 +40,39 @@ import {
 } from '@/lib/site';
 import { useToast } from '@/lib/toastContext';
 import { useCatalog } from '@/lib/useCatalog';
-import { cn } from '@/lib/utils';
 import { openGeneralWhatsApp, openQuoteRequestWhatsApp } from '@/lib/whatsapp';
 import type { Product } from '@/types/store';
 
 const QUALITY_STEPS = [
   {
     step: 'STEP 01',
+    stepAr: 'الخطوة 01',
     title: 'Direct Sourcing',
+    titleAr: 'التوريد المباشر',
     description:
       'Verified trading partners and authorized channels for cameras, optics, and gaming hardware.',
+    descriptionAr:
+      'شركاء تجاريون معتمدون وقنوات موثوقة للكاميرات والعدسات ومعدات الألعاب.',
   },
   {
     step: 'STEP 02',
+    stepAr: 'الخطوة 02',
     title: 'Serial & Optics Verification',
+    titleAr: 'فحص البصريات والرقم التسلسلي',
     description:
       'Every camera body, lens element, and console is sensor-checked and serial-logged prior to dispatch.',
+    descriptionAr:
+      'يتم فحص المستشعر والعدسات وتوثيق الرقم التسلسلي لكل جهاز قبل الشحن.',
   },
   {
     step: 'STEP 03',
+    stepAr: 'الخطوة 03',
     title: 'UAE & GCC Logistics',
+    titleAr: 'التوصيل داخل الإمارات والخليج',
     description:
       'Carefully packed same-day UAE courier and insured GCC shipping across neighboring Gulf states.',
+    descriptionAr:
+      'تغليف محكم وشحن سريع داخل الإمارات مع توصيل مؤمن إلى دول الخليج.',
   },
 ] as const;
 
@@ -67,6 +81,13 @@ const PARTNER_GROUPS = [
   'Production Studios',
   'Gaming Enthusiasts',
   'UAE & GCC Corporate Buyers',
+] as const;
+
+const PARTNER_GROUPS_AR = [
+  'المصورون وصناع الأفلام',
+  'استوديوهات الإنتاج',
+  'عشاق الألعاب والكونسول',
+  'الشركات في الإمارات والخليج',
 ] as const;
 
 /**
@@ -83,7 +104,6 @@ export function HomePage() {
 
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [quoteForm, setQuoteForm] = useState({
-    requestType: 'Quote Inquiry' as 'Quote Inquiry' | 'Product on Demand',
     name: '',
     company: '',
     country: 'UAE',
@@ -122,15 +142,20 @@ export function HomePage() {
       addUnique(item);
     }
 
-    return selected.map((item) => ({
-      id: item.id,
-      title: item.name,
-      subtitle: `${item.brand} • ${item.category}`,
-      specs: item.shortSpecs,
-      image: item.images[0] ?? '/images/products/angle-detail.svg',
-      href: `${pfx}/products/${getProductSlug(item)}`,
-    }));
-  }, [products, pfx]);
+    return selected.map((item) => {
+      const catLabel = isArabic
+        ? (AR_STRINGS.categoryMap[item.category] ?? item.category)
+        : item.category;
+      return {
+        id: item.id,
+        title: item.name,
+        subtitle: `${item.brand} \u2022 ${catLabel}`,
+        specs: isArabic ? getArabicProductCopy(item).shortSpecs : item.shortSpecs,
+        image: item.images[0] ?? '/images/products/angle-detail.svg',
+        href: `${pfx}/products/${getProductSlug(item)}`,
+      };
+    });
+  }, [products, pfx, isArabic]);
 
   const [heroRotation, setHeroRotation] = useState<{
     index: number;
@@ -184,13 +209,17 @@ export function HomePage() {
       quoteForm.name.trim().length < 2 ||
       quoteForm.model.trim().length < 2
     ) {
-      setQuoteError('Please enter your name and the product or model you need.');
+      setQuoteError(
+        isArabic
+          ? 'يرجى إدخال الاسم واسم المنتج أو الموديل المطلوب.'
+          : 'Please enter your name and the product or model you need.',
+      );
       return;
     }
 
     setQuoteError('');
     const result = openQuoteRequestWhatsApp({
-      requestType: quoteForm.requestType,
+      requestType: 'Quote Inquiry',
       name: quoteForm.name.trim(),
       company: quoteForm.company.trim() || 'Individual / Direct Buyer',
       country: quoteForm.country.trim() || 'UAE',
@@ -202,15 +231,20 @@ export function HomePage() {
 
     if (result.demoMode) {
       showToast({
-        title: 'Quote Inquiry Prepared (Demo Mode)',
-        description:
-          'Configure VITE_SELLER_WHATSAPP to launch WhatsApp directly with your structured RFQ message.',
+        title: isArabic
+          ? AR_STRINGS.labels.demoModeTitle
+          : 'Quote Inquiry Prepared (Demo Mode)',
+        description: isArabic
+          ? AR_STRINGS.labels.demoModeDesc
+          : 'Configure VITE_SELLER_WHATSAPP to launch WhatsApp directly with your structured RFQ message.',
         variant: 'info',
       });
     } else {
       showToast({
-        title: 'Opening WhatsApp Quote',
-        description: 'Your quote details are ready to send to our trading desk.',
+        title: isArabic ? 'جاري فتح واتساب' : 'Opening WhatsApp Quote',
+        description: isArabic
+          ? 'تفاصيل طلبك جاهزة للإرسال مباشرة إلى مكتب المبيعات.'
+          : 'Your quote details are ready to send to our trading desk.',
       });
     }
   };
@@ -225,12 +259,15 @@ export function HomePage() {
 
       <div className="w-full space-y-14 px-4 py-6 sm:px-6 md:py-10 lg:px-10 xl:px-12">
         {/* Mobile Hero (< md) - Single Navbar search handles search cleanly */}
-        <section className="space-y-4 md:hidden" aria-label="Featured company overview">
+        <section
+          className="space-y-4 md:hidden"
+          aria-label={isArabic ? 'نظرة عامة على الشركة' : 'Featured company overview'}
+        >
           <div className="rounded-card-lg border border-border bg-surface p-5">
             <div className="space-y-3">
               <Badge>
                 <Sparkles aria-hidden="true" />
-                UAE &amp; GCC Trading
+                {isArabic ? 'تجارة الإمارات والخليج' : 'UAE & GCC Trading'}
               </Badge>
               <h1 className="text-h2 font-bold leading-tight text-text-primary">
                 {isArabic
@@ -250,8 +287,12 @@ export function HomePage() {
                 </strong>
                 .
               </p>
-              <div className="flex flex-wrap gap-2.5 pt-1">
-                <Button asChild size="sm" className="min-h-11 px-5">
+              <div className="grid grid-cols-2 gap-2.5 pt-1">
+                <Button
+                  asChild
+                  size="sm"
+                  className="h-11 w-full px-3 text-xs sm:text-sm"
+                >
                   <Link to={`${pfx}/products`}>
                     {isArabic ? AR_STRINGS.labels.exploreCatalog : 'Explore Catalog'}
                     <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
@@ -261,13 +302,13 @@ export function HomePage() {
                   type="button"
                   variant="outline"
                   size="sm"
-                  className="min-h-11 px-4"
+                  className="h-11 w-full px-3 text-xs sm:text-sm"
                   onClick={() => {
                     const el = document.getElementById('quote-request');
                     el?.scrollIntoView({ behavior: 'smooth' });
                   }}
                 >
-                  Request Quote
+                  {isArabic ? 'اطلب عرض سعر' : 'Request Quote'}
                 </Button>
               </div>
             </div>
@@ -290,48 +331,61 @@ export function HomePage() {
         {/* Desktop Split Hero (>= md) */}
         <section
           className="hidden gap-5 md:grid md:grid-cols-12"
-          aria-label="Hero showcase"
+          aria-label={isArabic ? 'العرض الرئيسي' : 'Hero showcase'}
         >
           <div className="relative flex flex-col justify-between overflow-hidden rounded-card-lg border border-border bg-surface p-8 md:col-span-8 lg:flex-row lg:items-center lg:gap-8">
             <div className="z-10 max-w-xl space-y-4">
               <Badge>
                 <Globe2 aria-hidden="true" />
-                DUBAI &middot; UAE &amp; GCC
+                {isArabic ? 'دبي · الإمارات ودول الخليج' : 'DUBAI \u00b7 UAE & GCC'}
               </Badge>
 
               <h1 className="text-display font-bold tracking-tight text-text-primary">
-                Electronics &amp; Camera Trading,{' '}
-                <span className="text-lime">Simplified.</span>
+                {isArabic ? (
+                  <>
+                    تجارة الكاميرات والإلكترونيات،{' '}
+                    <span className="text-lime">بكل سهولة وموثوقية.</span>
+                  </>
+                ) : (
+                  <>
+                    Electronics &amp; Camera Trading,{' '}
+                    <span className="text-lime">Simplified.</span>
+                  </>
+                )}
               </h1>
 
               <p className="text-body leading-relaxed text-text-secondary">
-                {siteConfig.name} supplies verified mirrorless cameras, cinema rigs, lenses, consoles, and accessories across the UAE and GCC. {PRICE_ON_REQUEST_LABEL} &amp; {PRODUCT_ON_DEMAND_LABEL.toLowerCase()}.
+                {isArabic
+                  ? `توفر ${AR_STRINGS.brandName} كاميرات ميرورليس مفحوصة ومعدات سينما وعدسات وأجهزة ألعاب وإكسسوارات في الإمارات والخليج بنظام ${AR_STRINGS.labels.priceOnRequest} و${AR_STRINGS.labels.productOnDemand}.`
+                  : `${siteConfig.name} supplies verified mirrorless cameras, cinema rigs, lenses, consoles, and accessories across the UAE and GCC. ${PRICE_ON_REQUEST_LABEL} & ${PRODUCT_ON_DEMAND_LABEL.toLowerCase()}.`}
               </p>
 
               <div className="flex flex-wrap gap-3 pt-1">
                 <Button asChild size="lg">
-                  <Link to="/products">
-                    Explore Catalog
-                    <ArrowRight aria-hidden="true" />
+                  <Link to={`${pfx}/products`}>
+                    {isArabic ? AR_STRINGS.labels.exploreCatalog : 'Explore Catalog'}
+                    <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
                   </Link>
                 </Button>
                 <Button asChild variant="outline" size="lg">
-                  <Link to="/about">About Us</Link>
+                  <Link to={`${pfx}/about`}>
+                    {isArabic ? AR_STRINGS.nav.about : 'About Us'}
+                  </Link>
                 </Button>
               </div>
 
               <div className="flex flex-wrap gap-4 pt-3 text-caption text-text-secondary">
                 <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck className="size-4 text-lime" aria-hidden="true" />
-                  Verified Hardware
+                  {isArabic ? 'أجهزة مفحوصة ومضمونة' : 'Verified Hardware'}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Clock className="size-4 text-lime" aria-hidden="true" />
-                  24h Quote Turnaround
+                  {isArabic ? 'رد خلال 24 ساعة' : '24h Quote Turnaround'}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Building2 className="size-4 text-lime" aria-hidden="true" />
-                  {PRODUCT_ON_DEMAND_LABEL}
+                  {isArabic ? AR_STRINGS.labels.productOnDemand : PRODUCT_ON_DEMAND_LABEL}
                 </span>
               </div>
             </div>
@@ -419,23 +473,31 @@ export function HomePage() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="min-w-0 space-y-4 lg:col-span-7">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="outline">About Us</Badge>
-                <Badge>Established 2013 &middot; Since 2013</Badge>
+                <Badge variant="outline">
+                  {isArabic ? AR_STRINGS.nav.about : 'About Us'}
+                </Badge>
+                <Badge>
+                  {isArabic ? 'تأسست 2013 · منذ 2013' : 'Established 2013 \u00b7 Since 2013'}
+                </Badge>
               </div>
               <h2
                 id="about-home-heading"
                 className="text-h1 font-bold tracking-tight text-text-primary"
               >
-                {siteConfig.name}
+                {isArabic ? AR_STRINGS.brandName : siteConfig.name}
               </h2>
               <p className="text-body leading-relaxed text-text-secondary">
-                Operating since 2013 from Dubai, UAE, {siteConfig.name} has over a decade of trusted experience supplying verified mirrorless cameras, cinema rigs, precision lenses, and gaming hardware across the Emirates and wider GCC (Saudi Arabia, Qatar, Kuwait, Oman, and Bahrain).
+                {isArabic
+                  ? `نعمل منذ عام 2013 من دبي في دولة الإمارات العربية المتحدة، ولدينا خبرة تزيد على 13 عاماً في توريد الكاميرات الاحترافية ومعدات السينما والعدسات الدقيقة وأجهزة الألعاب في الإمارات ودول الخليج (السعودية وقطر والكويت وعُمان والبحرين).`
+                  : `Operating since 2013 from Dubai, UAE, ${siteConfig.name} has over a decade of trusted experience supplying verified mirrorless cameras, cinema rigs, precision lenses, and gaming hardware across the Emirates and wider GCC (Saudi Arabia, Qatar, Kuwait, Oman, and Bahrain).`}
               </p>
               <p className="text-body leading-relaxed text-text-secondary">
-                Whether you need ready stock or a specific model sourced on demand, every item is quoted directly on request with straightforward UAE and GCC delivery.
+                {isArabic
+                  ? 'سواء كنت تبحث عن مخزون جاهز أو موديل خاص يتم توفيره حسب الطلب، نقدم لك السعر المباشر عند الطلب مع توصيل موثوق داخل الإمارات ودول الخليج.'
+                  : 'Whether you need ready stock or a specific model sourced on demand, every item is quoted directly on request with straightforward UAE and GCC delivery.'}
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
-                {PARTNER_GROUPS.map((partner) => (
+                {(isArabic ? PARTNER_GROUPS_AR : PARTNER_GROUPS).map((partner) => (
                   <span
                     key={partner}
                     className="rounded-pill border border-border bg-surface-raised px-3 py-1 text-caption font-medium text-text-primary"
@@ -473,13 +535,13 @@ export function HomePage() {
                   className="rounded-card border border-border bg-surface-raised p-4"
                 >
                   <span className="inline-block rounded-pill bg-lime px-2.5 py-0.5 text-[11px] font-bold text-on-lime">
-                    {item.step}
+                    {isArabic ? item.stepAr : item.step}
                   </span>
                   <h3 className="mt-2 text-sm font-semibold text-text-primary">
-                    {item.title}
+                    {isArabic ? item.titleAr : item.title}
                   </h3>
                   <p className="mt-1 text-caption text-text-secondary">
-                    {item.description}
+                    {isArabic ? item.descriptionAr : item.description}
                   </p>
                 </div>
               ))}
@@ -491,17 +553,21 @@ export function HomePage() {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1">
                 <p className="text-caption font-semibold uppercase tracking-wider text-lime">
-                  Verified UAE &amp; GCC Customer Rating &middot; Since 2013
+                  {isArabic
+                    ? 'تقييم عملاء الإمارات والخليج الموثق · منذ 2013'
+                    : 'Verified UAE & GCC Customer Rating \u00b7 Since 2013'}
                 </p>
                 <h3 className="text-h3 font-bold text-text-primary">
-                  Rated {SELLER_PROFILE.rating}/5 across {SELLER_PROFILE.ratingsCount} Customer Ratings ({SELLER_PROFILE.reviewsCount} Reviews)
+                  {isArabic
+                    ? `تقييم ${SELLER_PROFILE.rating}/5 عبر ${SELLER_PROFILE.ratingsCount} تقييم عميل (${SELLER_PROFILE.reviewsCount} مراجعة)`
+                    : `Rated ${SELLER_PROFILE.rating}/5 across ${SELLER_PROFILE.ratingsCount} Customer Ratings (${SELLER_PROFILE.reviewsCount} Reviews)`}
                 </h3>
               </div>
               <Link
-                to="/about"
+                to={`${pfx}/about`}
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-pill border border-border bg-surface-raised px-4 text-xs font-semibold text-lime transition-colors hover:border-lime"
               >
-                <span>View Track Record</span>
+                <span>{isArabic ? 'عرض سجل التقييمات' : 'View Track Record'}</span>
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </Link>
             </div>
@@ -513,7 +579,8 @@ export function HomePage() {
                   {SELLER_PROFILE.rating}
                 </p>
                 <p className="text-caption text-text-secondary">
-                  {SELLER_PROFILE.positiveRatingPercent} Positive Ratings
+                  {SELLER_PROFILE.positiveRatingPercent}{' '}
+                  {isArabic ? AR_STRINGS.labels.positiveRatings : 'Positive Ratings'}
                 </p>
               </div>
               <div className="rounded-input border border-border bg-surface-raised p-3.5">
@@ -521,7 +588,7 @@ export function HomePage() {
                   {SELLER_PROFILE.customersLast90Days}
                 </p>
                 <p className="text-caption text-text-secondary">
-                  Customers (Last 90 Days)
+                  {isArabic ? AR_STRINGS.labels.customers90Days : 'Customers (Last 90 Days)'}
                 </p>
               </div>
               <div className="rounded-input border border-border bg-surface-raised p-3.5">
@@ -529,15 +596,15 @@ export function HomePage() {
                   {SELLER_PROFILE.productAsDescribedPercent}
                 </p>
                 <p className="text-caption text-text-secondary">
-                  Product as Described
+                  {isArabic ? AR_STRINGS.labels.productAsDescribed : 'Product as Described'}
                 </p>
               </div>
               <div className="rounded-input border border-border bg-surface-raised p-3.5">
                 <p className="text-lg font-bold text-text-primary">
-                  {SELLER_PROFILE.partnerSince}
+                  {isArabic ? SELLER_PROFILE.partnerSinceAr : SELLER_PROFILE.partnerSince}
                 </p>
                 <p className="text-caption text-text-secondary">
-                  {SELLER_PROFILE.partnerTenure}
+                  {isArabic ? SELLER_PROFILE.partnerTenureAr : SELLER_PROFILE.partnerTenure}
                 </p>
               </div>
             </div>
@@ -551,7 +618,7 @@ export function HomePage() {
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-text-primary">
-                        {review.author}
+                        {isArabic ? review.authorAr : review.author}
                       </span>
                       <span className="inline-flex items-center gap-1 text-xs font-semibold text-lime">
                         <Star className="size-3 fill-rating text-rating" aria-hidden="true" />
@@ -559,11 +626,12 @@ export function HomePage() {
                       </span>
                     </div>
                     <p className="text-caption text-text-secondary">
-                      &ldquo;{review.comment}&rdquo;
+                      &ldquo;{isArabic ? review.commentAr : review.comment}&rdquo;
                     </p>
                   </div>
                   <p className="text-[11px] text-text-muted">
-                    Verified Purchase &middot; {review.date}
+                    {isArabic ? AR_STRINGS.labels.verifiedPurchase : 'Verified Purchase'} &middot;{' '}
+                    {isArabic ? review.dateAr : review.date}
                   </p>
                 </article>
               ))}
@@ -580,33 +648,49 @@ export function HomePage() {
           <div className="min-w-0 space-y-4 lg:col-span-5">
             <Badge>
               <MessageCircle aria-hidden="true" />
-              Direct Trading Desk
+              {isArabic ? 'مكتب المبيعات المباشر' : 'Direct Trading Desk'}
             </Badge>
             <h2
               id="quote-heading"
               className="text-h1 font-bold text-text-primary"
             >
-              Get a Quote in 24 Hours
+              {isArabic ? 'احصل على عرض سعر خلال 24 ساعة' : 'Get a Quote in 24 Hours'}
             </h2>
             <p className="text-body text-text-secondary">
-              Need live pricing, product on demand sourcing, or UAE &amp; GCC delivery timelines? Share your requested models and our trading desk replies directly on WhatsApp.
+              {isArabic
+                ? 'هل تحتاج أسعاراً محدثة أو توفير موديل حسب الطلب أو توقيت الشحن في الإمارات والخليج؟ شارك الموديلات المطلوبة وسيرد فريقنا عبر واتساب.'
+                : 'Need live pricing, product on demand sourcing, or UAE & GCC delivery timelines? Share your requested models and our trading desk replies directly on WhatsApp.'}
             </p>
             <ul className="space-y-2.5 text-sm text-text-secondary">
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="size-4 shrink-0 text-lime" aria-hidden="true" />
-                <span>All cameras, lenses &amp; consoles quoted on request</span>
+                <span>
+                  {isArabic
+                    ? 'تسعير الكاميرات والعدسات وأجهزة الألعاب عند الطلب'
+                    : 'All cameras, lenses & consoles quoted on request'}
+                </span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="size-4 shrink-0 text-lime" aria-hidden="true" />
-                <span>{PRODUCT_ON_DEMAND_LABEL} - custom model sourcing</span>
+                <span>
+                  {isArabic
+                    ? `${AR_STRINGS.labels.productOnDemand} - توفير موديلات خاصة`
+                    : `${PRODUCT_ON_DEMAND_LABEL} - custom model sourcing`}
+                </span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="size-4 shrink-0 text-lime" aria-hidden="true" />
-                <span>Serial verification &amp; inspection confirmation</span>
+                <span>
+                  {isArabic
+                    ? 'التحقق من الرقم التسلسلي والفحص الفني'
+                    : 'Serial verification & inspection confirmation'}
+                </span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="size-4 shrink-0 text-lime" aria-hidden="true" />
-                <span>UAE &amp; GCC courier delivery</span>
+                <span>
+                  {isArabic ? 'شحن وتوصيل للإمارات ودول الخليج' : 'UAE & GCC courier delivery'}
+                </span>
               </li>
             </ul>
             <Button
@@ -616,16 +700,17 @@ export function HomePage() {
                 const res = openGeneralWhatsApp('UAE & GCC quote inquiry');
                 if (res.demoMode) {
                   showToast({
-                    title: 'Demo Mode Active',
-                    description:
-                      'WhatsApp dispatch is disabled on this public preview.',
+                    title: isArabic ? AR_STRINGS.labels.demoModeTitle : 'Demo Mode Active',
+                    description: isArabic
+                      ? AR_STRINGS.labels.demoModeDesc
+                      : 'WhatsApp dispatch is disabled on this public preview.',
                     variant: 'info',
                   });
                 }
               }}
             >
               <MessageCircle aria-hidden="true" />
-              Chat Directly on WhatsApp
+              {isArabic ? 'تحدث مباشرة على واتساب' : 'Chat Directly on WhatsApp'}
             </Button>
           </div>
 
@@ -633,41 +718,13 @@ export function HomePage() {
             onSubmit={handleQuoteSubmit}
             className="min-w-0 space-y-4 rounded-card border border-border bg-surface-raised p-4 sm:p-6 lg:col-span-7"
           >
-            <div
-              role="group"
-              aria-label="Request type"
-              className="flex flex-wrap gap-2"
-            >
-              {(['Quote Inquiry', 'Product on Demand'] as const).map((mode) => {
-                const active = quoteForm.requestType === mode;
-                return (
-                  <button
-                    key={mode}
-                    type="button"
-                    onClick={() =>
-                      setQuoteForm({ ...quoteForm, requestType: mode })
-                    }
-                    aria-pressed={active}
-                    className={cn(
-                      'min-h-10 rounded-pill px-4 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                      active
-                        ? 'bg-lime text-on-lime'
-                        : 'border border-border bg-surface text-text-secondary hover:text-text-primary',
-                    )}
-                  >
-                    {mode}
-                  </button>
-                );
-              })}
-            </div>
-
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <label
                   htmlFor="rfq-name"
                   className="text-caption font-medium text-text-secondary"
                 >
-                  Full Name *
+                  {isArabic ? 'الاسم الكامل *' : 'Full Name *'}
                 </label>
                 <Input
                   id="rfq-name"
@@ -675,7 +732,7 @@ export function HomePage() {
                   onChange={(e) =>
                     setQuoteForm({ ...quoteForm, name: e.target.value })
                   }
-                  placeholder="Your name"
+                  placeholder={isArabic ? 'اسمك الكامل' : 'Your name'}
                 />
               </div>
 
@@ -684,7 +741,7 @@ export function HomePage() {
                   htmlFor="rfq-company"
                   className="text-caption font-medium text-text-secondary"
                 >
-                  Company / Studio
+                  {isArabic ? 'الشركة / الاستوديو' : 'Company / Studio'}
                 </label>
                 <Input
                   id="rfq-company"
@@ -692,7 +749,7 @@ export function HomePage() {
                   onChange={(e) =>
                     setQuoteForm({ ...quoteForm, company: e.target.value })
                   }
-                  placeholder="Company name"
+                  placeholder={isArabic ? 'اسم الشركة أو الاستوديو' : 'Company name'}
                 />
               </div>
 
@@ -701,7 +758,7 @@ export function HomePage() {
                   htmlFor="rfq-brand"
                   className="text-caption font-medium text-text-secondary"
                 >
-                  Brand
+                  {isArabic ? AR_STRINGS.labels.brand : 'Brand'}
                 </label>
                 <Input
                   id="rfq-brand"
@@ -709,7 +766,9 @@ export function HomePage() {
                   onChange={(e) =>
                     setQuoteForm({ ...quoteForm, brand: e.target.value })
                   }
-                  placeholder="e.g. Sony, Canon, Fujifilm"
+                  placeholder={
+                    isArabic ? 'مثال: Sony, Canon, Fujifilm' : 'e.g. Sony, Canon, Fujifilm'
+                  }
                 />
               </div>
 
@@ -718,7 +777,7 @@ export function HomePage() {
                   htmlFor="rfq-model"
                   className="text-caption font-medium text-text-secondary"
                 >
-                  Product / Model *
+                  {isArabic ? 'المنتج / الموديل *' : 'Product / Model *'}
                 </label>
                 <Input
                   id="rfq-model"
@@ -726,7 +785,11 @@ export function HomePage() {
                   onChange={(e) =>
                     setQuoteForm({ ...quoteForm, model: e.target.value })
                   }
-                  placeholder="e.g. Alpha A7 IV, X-T5, PS5 Slim"
+                  placeholder={
+                    isArabic
+                      ? 'مثال: Alpha A7 IV, Osmo Pocket 4'
+                      : 'e.g. Alpha A7 IV, X-T5, PS5 Slim'
+                  }
                 />
               </div>
 
@@ -735,7 +798,7 @@ export function HomePage() {
                   htmlFor="rfq-qty"
                   className="text-caption font-medium text-text-secondary"
                 >
-                  Quantity
+                  {isArabic ? 'الكمية' : 'Quantity'}
                 </label>
                 <Input
                   id="rfq-qty"
@@ -743,7 +806,7 @@ export function HomePage() {
                   onChange={(e) =>
                     setQuoteForm({ ...quoteForm, quantity: e.target.value })
                   }
-                  placeholder="e.g. 5 units"
+                  placeholder={isArabic ? 'مثال: 5 وحدات' : 'e.g. 5 units'}
                 />
               </div>
 
@@ -752,7 +815,7 @@ export function HomePage() {
                   htmlFor="rfq-country"
                   className="text-caption font-medium text-text-secondary"
                 >
-                  Location / Country
+                  {isArabic ? 'المدينة / الدولة' : 'Location / Country'}
                 </label>
                 <Input
                   id="rfq-country"
@@ -760,7 +823,7 @@ export function HomePage() {
                   onChange={(e) =>
                     setQuoteForm({ ...quoteForm, country: e.target.value })
                   }
-                  placeholder="Dubai, UAE"
+                  placeholder={isArabic ? 'دبي، الإمارات' : 'Dubai, UAE'}
                 />
               </div>
             </div>
@@ -770,7 +833,7 @@ export function HomePage() {
                 htmlFor="rfq-notes"
                 className="text-caption font-medium text-text-secondary"
               >
-                Additional Notes
+                {isArabic ? 'ملاحظات إضافية' : 'Additional Notes'}
               </label>
               <Input
                 id="rfq-notes"
@@ -778,7 +841,11 @@ export function HomePage() {
                 onChange={(e) =>
                   setQuoteForm({ ...quoteForm, notes: e.target.value })
                 }
-                placeholder="Preferred condition, trade-in inquiry, or delivery requirements"
+                placeholder={
+                  isArabic
+                    ? 'تفاصيل الحالة المفضلة أو الاستفسار أو متطلبات الشحن'
+                    : 'Preferred condition, trade-in inquiry, or delivery requirements'
+                }
               />
             </div>
 
@@ -792,7 +859,9 @@ export function HomePage() {
               className="h-auto min-h-11 w-full whitespace-normal py-2.5 text-center sm:w-auto sm:whitespace-nowrap"
             >
               <MessageCircle aria-hidden="true" />
-              Request Quote on WhatsApp
+              {isArabic
+                ? AR_STRINGS.labels.requestQuoteWhatsapp
+                : 'Request Quote on WhatsApp'}
             </Button>
           </form>
         </section>

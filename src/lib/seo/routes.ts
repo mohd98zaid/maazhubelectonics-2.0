@@ -1,3 +1,4 @@
+import { SEO_CONFIG } from './config';
 import { getEligibleBrands } from '@/data/brandDetails';
 import { CATEGORY_DEFINITIONS, getCategoryProducts } from '@/data/categories';
 import { BUYING_GUIDES } from '@/data/guides';
@@ -170,6 +171,10 @@ export function getIndexableRoutes(
       includeArabicAlternate: true,
       kind: 'guide',
     });
+  }
+
+  if (!SEO_CONFIG.enableArabicRoutes) {
+    return routes;
   }
 
   // Arabic mirror routes for every translated bilingual page
