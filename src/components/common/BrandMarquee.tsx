@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { PORTFOLIO_BRANDS, type PortfolioBrand } from '@/data/brands';
+import { getBrandSlug } from '@/lib/seo/slug';
 import { cn } from '@/lib/utils';
 import { BrandLogoMark } from './BrandLogoMark';
 
@@ -9,7 +10,7 @@ export interface BrandMarqueeProps {
 
 function getBrandHref(brand: PortfolioBrand): string {
   return brand.catalogBrand
-    ? `/products?brand=${encodeURIComponent(brand.catalogBrand)}`
+    ? `/brands/${getBrandSlug(brand.catalogBrand)}`
     : '/brands';
 }
 

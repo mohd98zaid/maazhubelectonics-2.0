@@ -1,10 +1,17 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './styles/globals.css';
 
-createRoot(document.getElementById('root')!).render(
+const rootEl = document.getElementById('root')!;
+const appNode = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 );
+
+if (rootEl.hasChildNodes() && rootEl.innerHTML.trim().length > 0) {
+  hydrateRoot(rootEl, appNode);
+} else {
+  createRoot(rootEl).render(appNode);
+}

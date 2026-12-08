@@ -9,12 +9,14 @@ import {
   ShieldCheck,
   Star,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { PageMeta } from '@/components/common';
 import { PageShell } from '@/components/layout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { SELLER_PROFILE, SELLER_REVIEWS } from '@/data/sellerProfile';
+import { AR_STRINGS } from '@/lib/i18n/ar';
+import { buildStaticPageMeta, isArabicPathname } from '@/lib/seo';
 import {
   PRICE_ON_REQUEST_LABEL,
   PRODUCT_ON_DEMAND_LABEL,
@@ -47,12 +49,23 @@ const PROCESS_CARDS = [
  * including verified UAE & GCC customer metrics & reviews.
  */
 export function AboutPage() {
+  const { pathname } = useLocation();
+  const isArabic = isArabicPathname(pathname);
+  const pfx = isArabic ? '/ar' : '';
+  const aboutMeta = buildStaticPageMeta({
+    path: `${pfx}/about`,
+    title: isArabic
+      ? `من نحن - ${AR_STRINGS.brandName}`
+      : `About Us - ${siteConfig.name}`,
+    description: isArabic
+      ? `تعرف على ${AR_STRINGS.brandName} (منذ 2013) في ديرة دبي لتوريد الكاميرات والعدسات ومعدات الألعاب في الإمارات والخليج.`
+      : `Learn about ${siteConfig.name} (Est. ${siteConfig.establishedYear}) in Deira, Dubai - UAE & GCC electronics trading with 13+ years of experience.`,
+    isArabic,
+  });
+
   return (
     <PageShell>
-      <PageMeta
-        title={`About Us — ${siteConfig.name}`}
-        description={`Learn about ${siteConfig.name} (Est. ${siteConfig.establishedYear}) — UAE & GCC electronics trading with 4.8★ verified customer track record.`}
-      />
+      <PageMeta meta={aboutMeta} title={aboutMeta.title} />
 
       <div className="w-full space-y-10 px-4 py-8 sm:px-6 lg:px-10 xl:px-12">
         <section className="space-y-4 rounded-card-lg border border-border bg-surface p-6 sm:p-8">

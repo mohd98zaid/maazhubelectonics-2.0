@@ -1,8 +1,15 @@
 import { Mail, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { PageMeta } from '@/components/common';
 import { PageShell } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { trackSeoEvent } from '@/lib/analytics';
+import { AR_STRINGS } from '@/lib/i18n/ar';
+import {
+  buildContactJsonLd,
+  buildStaticPageMeta,
+  isArabicPathname,
+} from '@/lib/seo';
 import { PRICE_ON_REQUEST_LABEL, siteConfig } from '@/lib/site';
 import { useToast } from '@/lib/toastContext';
 import { openGeneralWhatsApp } from '@/lib/whatsapp';
@@ -12,14 +19,28 @@ import { openGeneralWhatsApp } from '@/lib/whatsapp';
  */
 export function ContactPage() {
   const [searchParams] = useSearchParams();
+  const { pathname } = useLocation();
+  const isArabic = isArabicPathname(pathname);
   const topic = searchParams.get('topic') ?? undefined;
   const { showToast } = useToast();
+  const contactPath = isArabic ? '/ar/contact' : '/contact';
+  const contactMeta = buildStaticPageMeta({
+    path: contactPath,
+    title: isArabic
+      ? `تواصل معنا - ${AR_STRINGS.brandName}`
+      : `Contact Us - ${siteConfig.name}`,
+    description: isArabic
+      ? `تواصل مع ${AR_STRINGS.brandName} في ديرة دبي عبر واتساب (${siteConfig.whatsappDisplay}) أو الهاتف (${siteConfig.landlineDisplay}).`
+      : `Contact ${siteConfig.name} at ${siteConfig.location} on WhatsApp (${siteConfig.whatsappDisplay}), landline ${siteConfig.landlineDisplay}, or ${siteConfig.supportEmail}.`,
+    isArabic,
+  });
 
   return (
     <PageShell>
       <PageMeta
-        title={`Contact Us — ${siteConfig.name}`}
-        description={`Contact ${siteConfig.name} at ${siteConfig.location} on WhatsApp (${siteConfig.whatsappDisplay}), landline ${siteConfig.landlineDisplay}, or ${siteConfig.supportEmail}.`}
+        meta={contactMeta}
+        title={contactMeta.title}
+        jsonLd={buildContactJsonLd(contactPath)}
       />
 
       <div className="w-full space-y-8 px-4 py-8 sm:px-6 lg:px-10 xl:px-12">
@@ -55,6 +76,10 @@ export function ContactPage() {
               type="button"
               size="lg"
               onClick={() => {
+                trackSeoEvent('contact_form_submit', {
+                  channel: 'whatsapp',
+                  topic: topic ?? 'general',
+                });
                 const result = openGeneralWhatsApp(topic);
                 if (result.demoMode) {
                   showToast({
@@ -132,7 +157,7 @@ export function ContactPage() {
             <div className="space-y-0.5">
               <p className="font-semibold text-text-primary">Trading Desk Hours</p>
               <p>
-                Monday to Saturday, 10:00 AM – 8:00 PM GST. Include the model name and quantity for the fastest quote response.
+                Monday to Saturday, 10:00 AM - 8:00 PM GST. Include the model name and quantity for the fastest quote response.
               </p>
             </div>
           </div>

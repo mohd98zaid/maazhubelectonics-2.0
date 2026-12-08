@@ -18,8 +18,14 @@ export type StockStatus = (typeof STOCK_STATUSES)[number];
 
 export type ProductSortOption = 'relevance' | 'newest' | 'rating' | 'name-asc';
 
+export interface ProductSpecification {
+  label: string;
+  value: string;
+}
+
 export interface Product {
   id: string;
+  slug?: string;
   name: string;
   brand: string;
   category: ProductCategory;
@@ -29,34 +35,20 @@ export interface Product {
   reviewCount?: number;
   shortSpecs: string;
   description: string;
+  specifications?: ProductSpecification[];
+  modelNumber?: string;
+  sku?: string;
+  gtin?: string;
   warranty?: string;
   images: string[];
+  imageWidth?: number;
+  imageHeight?: number;
   stockStatus: StockStatus;
   tags: string[];
+  seoTitle?: string;
+  seoDescription?: string;
+  published?: boolean;
   createdAt: string;
+  updatedAt?: string;
   source?: 'base' | 'seller';
-}
-
-export const ORDER_STATUSES = ['New', 'Contacted', 'Completed'] as const;
-
-export type OrderStatus = (typeof ORDER_STATUSES)[number];
-
-export interface OrderLineItem {
-  productId: string;
-  name: string;
-  price: number;
-  quantity: number;
-}
-
-export interface Order {
-  orderId: string;
-  customerName: string;
-  phone: string;
-  city: string;
-  fullAddress: string;
-  note?: string;
-  items: OrderLineItem[];
-  total: number;
-  createdAt: string;
-  status: OrderStatus;
 }

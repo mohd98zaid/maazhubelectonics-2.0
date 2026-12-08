@@ -1,6 +1,9 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { isArabicPathname } from '@/lib/seo/canonical';
+import { getProductSlug } from '@/lib/seo/slug';
+import { buildProductImageAlt } from '@/lib/seo/structuredData';
 import { cn } from '@/lib/utils';
 import type { Product } from '@/types/store';
 import { PriceTag } from './PriceTag';
@@ -23,8 +26,11 @@ export function ProductCard({
   showQuickView = false,
   className,
 }: ProductCardProps) {
+  const { pathname } = useLocation();
+  const localePrefix = isArabicPathname(pathname) ? '/ar' : '';
+  const productHref = `${localePrefix}/products/${getProductSlug(product)}`;
   const isOutOfStock = product.stockStatus === 'Out of Stock';
-  const imageSrc = product.images[0] ?? './images/products/angle-detail.svg';
+  const imageSrc = product.images[0] ?? '/images/products/angle-detail.svg';
 
   return (
     <article
@@ -36,14 +42,16 @@ export function ProductCard({
       <div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-input bg-text-primary">
           <Link
-            to={`/products/${product.id}`}
+            to={productHref}
             className="block size-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <img
               src={imageSrc}
-              alt={`${product.brand} ${product.name}`}
+              alt={buildProductImageAlt(product)}
+              width={product.imageWidth ?? 587}
+              height={product.imageHeight ?? 800}
               loading="lazy"
-              referrerPolicy="no-referrer"
+              decoding="async"
               className="size-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.04]"
             />
           </Link>
@@ -72,7 +80,7 @@ export function ProductCard({
           </div>
 
           <Link
-            to={`/products/${product.id}`}
+            to={productHref}
             className="block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <h3 className="line-clamp-1 text-sm font-semibold text-text-primary transition-colors group-hover:text-lime sm:text-base">

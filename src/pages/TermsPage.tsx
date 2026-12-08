@@ -1,17 +1,21 @@
 import { PageMeta } from '@/components/common';
 import { PageShell } from '@/components/layout';
+import { buildStaticPageMeta } from '@/lib/seo';
 import { PRICE_ON_REQUEST_LABEL, siteConfig } from '@/lib/site';
 
 /**
  * Terms of Service page for Maaz Hub Electronics Trading LLC.
  */
 export function TermsPage() {
+  const meta = buildStaticPageMeta({
+    path: '/terms',
+    title: `Terms of Service - ${siteConfig.name}`,
+    description: `Terms of Service for trade inquiries and equipment supply with ${siteConfig.name}.`,
+    includeArabicAlternates: false,
+  });
   return (
     <PageShell>
-      <PageMeta
-        title={`Terms of Service — ${siteConfig.name}`}
-        description={`Terms of Service for trade inquiries and equipment supply with ${siteConfig.name}.`}
-      />
+      <PageMeta meta={meta} title={meta.title} />
 
       <div className="w-full space-y-6 px-4 py-8 sm:px-6 lg:px-10 xl:px-12">
         <div className="flex items-center gap-3">

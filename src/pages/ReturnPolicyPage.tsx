@@ -2,18 +2,22 @@ import { Link } from 'react-router-dom';
 import { PageMeta } from '@/components/common';
 import { PageShell } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { buildStaticPageMeta } from '@/lib/seo';
 import { siteConfig } from '@/lib/site';
 
 /**
  * Return and inspection policy page for Maaz Hub Electronics Trading LLC.
  */
 export function ReturnPolicyPage() {
+  const meta = buildStaticPageMeta({
+    path: '/returns',
+    title: `Return Policy - ${siteConfig.name}`,
+    description: `Return and inspection policy for ${siteConfig.name} (${siteConfig.domain}).`,
+    includeArabicAlternates: false,
+  });
   return (
     <PageShell>
-      <PageMeta
-        title={`Return Policy — ${siteConfig.name}`}
-        description={`Return and inspection policy for ${siteConfig.name} (${siteConfig.domain}).`}
-      />
+      <PageMeta meta={meta} title={meta.title} />
 
       <div className="w-full space-y-6 px-4 py-8 sm:px-6 lg:px-10 xl:px-12">
         <div className="flex items-center gap-3">

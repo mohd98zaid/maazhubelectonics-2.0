@@ -1,3 +1,5 @@
+import { trackSeoEvent } from '@/lib/analytics';
+import { getProductSlug } from '@/lib/seo/slug';
 import {
   isDemoMode,
   PRICE_ON_REQUEST_LABEL,
@@ -28,8 +30,15 @@ export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${SELLER_WHATSAPP}?text=${encodeURIComponent(message)}`;
 }
 
-export function openWhatsAppMessage(message: string): WhatsAppOpenResult {
+export function openWhatsAppMessage(
+  message: string,
+  analyticsMeta?: { context: string; item?: string },
+): WhatsAppOpenResult {
   const url = buildWhatsAppUrl(message);
+  trackSeoEvent('whatsapp_click', {
+    context: analyticsMeta?.context ?? 'general',
+    item: analyticsMeta?.item,
+  });
   if (isDemoMode || typeof window === 'undefined') {
     return { url, opened: false, demoMode: isDemoMode };
   }
@@ -43,24 +52,32 @@ export function buildProductWhatsAppMessage(
 ): string {
   const safeQty = Math.max(1, quantity);
   return [
-    `Quote Inquiry — ${siteConfig.name}`,
+    `Quote Inquiry - ${siteConfig.name}`,
     `Product: ${product.name} (${product.brand})`,
     `Inquiry Qty: ${safeQty}`,
     `Pricing: ${PRICE_ON_REQUEST_LABEL}`,
     `Availability: ${product.stockStatus}`,
-    `Website: ${siteConfig.domain}`,
+    `URL: ${siteConfig.siteUrl}/products/${getProductSlug(product)}`,
   ].join('\n');
 }
 
 export function openProductWhatsApp(product: Product, quantity = 1) {
   const message = buildProductWhatsAppMessage(product, quantity);
-  return openWhatsAppMessage(message);
+  return openWhatsAppMessage(message, {
+    context: 'product_quote',
+    item: getProductSlug(product),
+  });
 }
 
 export function openQuoteRequestWhatsApp(quote: WholesaleQuoteInput) {
   const requestType = quote.requestType ?? 'Quote Inquiry';
+  trackSeoEvent('request_quote', {
+    request_type: requestType,
+    brand: quote.brand,
+    country: quote.country,
+  });
   const message = [
-    `${requestType} — ${siteConfig.name}`,
+    `${requestType} - ${siteConfig.name}`,
     `Name: ${quote.name}`,
     `Company: ${quote.company}`,
     `Country: ${quote.country}`,
@@ -70,19 +87,28 @@ export function openQuoteRequestWhatsApp(quote: WholesaleQuoteInput) {
     `Pricing: ${PRICE_ON_REQUEST_LABEL}`,
     `Notes: ${quote.notes?.trim() ? quote.notes.trim() : 'None'}`,
   ].join('\n');
-  return openWhatsAppMessage(message);
+  return openWhatsAppMessage(message, {
+    context: 'rfq_form',
+    item: quote.model,
+  });
 }
 
 export function openProductOnDemandWhatsApp(requestedModel?: string) {
   const message = requestedModel?.trim()
     ? `Hi ${siteConfig.name} team, I would like to source "${requestedModel.trim()}" (${PRODUCT_ON_DEMAND_LABEL} / ${PRICE_ON_REQUEST_LABEL}).`
     : `Hi ${siteConfig.name} team, I am looking to source a custom model (${PRODUCT_ON_DEMAND_LABEL} / ${PRICE_ON_REQUEST_LABEL}).`;
-  return openWhatsAppMessage(message);
+  return openWhatsAppMessage(message, {
+    context: 'product_on_demand',
+    item: requestedModel?.trim() || 'custom',
+  });
 }
 
 export function openGeneralWhatsApp(topic?: string) {
   const message = topic
     ? `Hi ${siteConfig.name} team, I would like a quote / information regarding ${topic}.`
     : `Hi ${siteConfig.name} team, I would like to request pricing and stock availability.`;
-  return openWhatsAppMessage(message);
+  return openWhatsAppMessage(message, {
+    context: 'general_inquiry',
+    item: topic,
+  });
 }

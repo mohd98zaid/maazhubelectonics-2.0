@@ -1,10 +1,18 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { ArrowRight, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Languages, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { BrandLogo } from '@/components/common';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
+import { trackSeoEvent } from '@/lib/analytics';
+import { AR_STRINGS } from '@/lib/i18n/ar';
 import { filterAndSortProducts } from '@/lib/productFilters';
+import {
+  isArabicPathname,
+  toArabicPathname,
+  toEnglishPathname,
+} from '@/lib/seo/canonical';
+import { getProductSlug } from '@/lib/seo/slug';
 import { PRICE_ON_REQUEST_LABEL, siteConfig } from '@/lib/site';
 import { useCatalog } from '@/lib/useCatalog';
 import { cn } from '@/lib/utils';
@@ -15,7 +23,7 @@ export interface NavbarProps {
 
 /**
  * Sticky top navigation bar displaying the Est. 2013 brand lockup,
- * UAE & GCC links, and smart instant top-result product search.
+ * UAE & GCC bilingual navigation, language toggle, and instant top-result product search.
  */
 export function Navbar({ className }: NavbarProps) {
   const [searchOpen, setSearchOpen] = useState(false);
@@ -24,6 +32,24 @@ export function Navbar({ className }: NavbarProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const searchContainerRef = useRef<HTMLDivElement>(null);
+
+  const isArabic = isArabicPathname(location.pathname);
+  const localePrefix = isArabic ? '/ar' : '';
+  const alternateLangHref = isArabic
+    ? toEnglishPathname(location.pathname)
+    : toArabicPathname(location.pathname);
+
+  const navItems = isArabic
+    ? [
+        { label: AR_STRINGS.nav.home, href: '/ar' },
+        { label: AR_STRINGS.nav.about, href: '/ar/about' },
+        { label: AR_STRINGS.nav.brands, href: '/ar/brands' },
+        { label: AR_STRINGS.nav.categories, href: '/ar/categories' },
+        { label: AR_STRINGS.nav.products, href: '/ar/products' },
+        { label: AR_STRINGS.nav.guides, href: '/ar/guides' },
+        { label: AR_STRINGS.nav.contact, href: '/ar/contact' },
+      ]
+    : siteConfig.navLinks;
 
   useEffect(() => {
     if (!searchOpen) return;
@@ -62,10 +88,13 @@ export function Navbar({ className }: NavbarProps) {
     event.preventDefault();
     const trimmed = searchValue.trim();
     setSearchOpen(false);
+    if (trimmed) {
+      trackSeoEvent('search_product', { search_term: trimmed });
+    }
     navigate(
       trimmed
-        ? `/products?q=${encodeURIComponent(trimmed)}&sort=relevance`
-        : '/products',
+        ? `${localePrefix}/products?q=${encodeURIComponent(trimmed)}&sort=relevance`
+        : `${localePrefix}/products`,
     );
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   };
@@ -77,27 +106,28 @@ export function Navbar({ className }: NavbarProps) {
         className,
       )}
     >
-      <div className="flex h-20 w-full items-center justify-between gap-3 px-3 sm:px-6 lg:px-10 xl:px-12">
-        <BrandLogo to="/" />
+      <div className="flex h-20 w-full items-center justify-between gap-2 px-3 sm:px-6 lg:px-8 xl:px-12">
+        <BrandLogo to={localePrefix || '/'} />
 
         <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-2 lg:flex xl:gap-3"
+          aria-label={isArabic ? 'التنقل الرئيسي' : 'Primary navigation'}
+          className="hidden items-center gap-1 lg:flex xl:gap-2"
         >
-          {siteConfig.navLinks.map((item) => {
+          {navItems.map((item) => {
             const currentFull = `${location.pathname}${location.search}`;
             const isActive =
-              item.href === '/'
-                ? location.pathname === '/'
+              item.href === '/' || item.href === '/ar'
+                ? location.pathname === item.href
                 : currentFull === item.href ||
-                  (!item.href.includes('?') && location.pathname === item.href);
+                  (!item.href.includes('?') &&
+                    location.pathname.startsWith(item.href));
             return (
               <Link
-                key={item.label}
+                key={item.href}
                 to={item.href}
                 onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' })}
                 className={cn(
-                  'rounded-pill px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  'rounded-pill px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   isActive
                     ? 'bg-surface-raised text-lime'
                     : 'text-text-secondary hover:bg-surface hover:text-text-primary',
@@ -111,7 +141,7 @@ export function Navbar({ className }: NavbarProps) {
 
         <div
           ref={searchContainerRef}
-          className="relative flex shrink-0 items-center gap-2"
+          className="relative flex shrink-0 items-center gap-1.5"
         >
           {searchOpen ? (
             <form
@@ -123,9 +153,13 @@ export function Navbar({ className }: NavbarProps) {
                 type="text"
                 value={searchValue}
                 onChange={(e) => setSearchValue(e.target.value)}
-                placeholder="Search any camera, lens, brand..."
-                aria-label="Search products"
-                className="h-10 w-36 sm:w-56 md:w-64"
+                placeholder={
+                  isArabic
+                    ? 'ابحث عن كاميرا، عدسة، علامة...'
+                    : 'Search any camera, lens, brand...'
+                }
+                aria-label={isArabic ? 'بحث المنتجات' : 'Search products'}
+                className="h-10 w-36 sm:w-52 md:w-60"
                 autoFocus
               />
               <button
@@ -143,18 +177,20 @@ export function Navbar({ className }: NavbarProps) {
               {searchValue.trim().length > 0 ? (
                 <div
                   aria-label="Top search results"
-                  className="fixed inset-x-3 top-20 z-50 rounded-card border border-border bg-surface p-3 shadow-xl sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:w-96"
+                  className="fixed inset-x-3 top-20 z-50 rounded-card border border-border bg-surface p-3 shadow-xl sm:absolute sm:inset-x-auto sm:top-full sm:end-0 sm:mt-2 sm:w-96"
                 >
                   {instantTopResults.length > 0 ? (
                     <div className="space-y-2">
                       <div className="flex items-center justify-between px-1 text-[11px] font-semibold uppercase tracking-wider text-text-muted">
-                        <span>Top Results</span>
-                        <span>Best Match First</span>
+                        <span>{isArabic ? 'أفضل النتائج' : 'Top Results'}</span>
+                        <span>
+                          {isArabic ? 'الأقرب تطابقاً' : 'Best Match First'}
+                        </span>
                       </div>
                       {instantTopResults.map((item, idx) => (
                         <Link
                           key={item.id}
-                          to={`/products/${item.id}`}
+                          to={`${localePrefix}/products/${getProductSlug(item)}`}
                           onClick={() => setSearchOpen(false)}
                           className={cn(
                             'flex items-center gap-3 rounded-input border p-2 transition-colors hover:border-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
@@ -166,14 +202,15 @@ export function Navbar({ className }: NavbarProps) {
                           <img
                             src={item.images[0]}
                             alt={item.name}
-                            referrerPolicy="no-referrer"
+                            width={48}
+                            height={48}
                             className="size-12 shrink-0 rounded-sm border border-border bg-text-primary object-contain p-1"
                           />
                           <div className="min-w-0 flex-1 space-y-0.5">
                             <div className="flex items-center gap-1.5">
                               {idx === 0 ? (
                                 <Badge className="h-4 px-1.5 text-[10px]">
-                                  Top Result
+                                  {isArabic ? 'النتيجة الأولى' : 'Top Result'}
                                 </Badge>
                               ) : null}
                               <span className="truncate text-[11px] font-medium text-text-muted">
@@ -184,7 +221,9 @@ export function Navbar({ className }: NavbarProps) {
                               {item.name}
                             </p>
                             <p className="text-[11px] font-medium text-lime">
-                              {PRICE_ON_REQUEST_LABEL}
+                              {isArabic
+                                ? AR_STRINGS.labels.priceOnRequest
+                                : PRICE_ON_REQUEST_LABEL}
                             </p>
                           </div>
                         </Link>
@@ -194,7 +233,9 @@ export function Navbar({ className }: NavbarProps) {
                         className="flex min-h-10 w-full items-center justify-between rounded-pill bg-surface-raised px-3.5 text-xs font-semibold text-lime transition-colors hover:bg-lime hover:text-on-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <span>
-                          See all results for &ldquo;{searchValue.trim()}&rdquo;
+                          {isArabic
+                            ? `عرض جميع النتائج لـ "${searchValue.trim()}"`
+                            : `See all results for "${searchValue.trim()}"`}
                         </span>
                         <ArrowRight className="size-3.5" aria-hidden="true" />
                       </button>
@@ -202,17 +243,21 @@ export function Navbar({ className }: NavbarProps) {
                   ) : (
                     <div className="space-y-2 p-1 text-caption text-text-secondary">
                       <p>
-                        No stocked match for &ldquo;{searchValue.trim()}&rdquo;.
+                        {isArabic
+                          ? `لا توجد مطابقة مباشرة لـ "${searchValue.trim()}"`
+                          : `No stocked match for "${searchValue.trim()}".`}
                       </p>
                       <Link
-                        to={`/contact?topic=${encodeURIComponent(
+                        to={`${localePrefix}/contact?topic=${encodeURIComponent(
                           `Product on Demand: ${searchValue.trim()}`,
                         )}`}
                         onClick={() => setSearchOpen(false)}
                         className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-pill bg-lime px-3 text-xs font-semibold text-on-lime"
                       >
                         <Sparkles className="size-3.5" aria-hidden="true" />
-                        Request &ldquo;{searchValue.trim()}&rdquo; on Demand
+                        {isArabic
+                          ? `اطلب "${searchValue.trim()}" حسب الطلب`
+                          : `Request "${searchValue.trim()}" on Demand`}
                       </Link>
                     </div>
                   )}
@@ -223,12 +268,21 @@ export function Navbar({ className }: NavbarProps) {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              aria-label="Open product search"
+              aria-label={isArabic ? 'فتح البحث' : 'Open product search'}
               className="inline-flex size-11 items-center justify-center rounded-pill text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:size-10"
             >
               <Search className="size-5" aria-hidden="true" />
             </button>
           )}
+
+          <Link
+            to={alternateLangHref}
+            aria-label={isArabic ? 'Switch to English' : 'التبديل إلى العربية'}
+            className="inline-flex min-h-10 items-center gap-1 rounded-pill border border-border bg-surface-raised px-2.5 text-xs font-semibold text-text-primary transition-colors hover:border-lime hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Languages className="size-3.5 text-lime" aria-hidden="true" />
+            <span>{isArabic ? 'EN' : 'العربية'}</span>
+          </Link>
 
           <Link
             to="/admin"

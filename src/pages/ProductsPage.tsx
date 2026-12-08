@@ -7,7 +7,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import {
   EmptyState,
   FilterSidebar,
@@ -35,10 +35,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { CATEGORY_DEFINITIONS } from '@/data/categories';
+import { AR_STRINGS } from '@/lib/i18n/ar';
 import {
   filterAndSortProducts,
   type ProductFilterState,
 } from '@/lib/productFilters';
+import {
+  buildCollectionJsonLd,
+  buildStaticPageMeta,
+  isArabicPathname,
+} from '@/lib/seo';
 import {
   PRICE_ON_REQUEST_LABEL,
   PRODUCT_ON_DEMAND_LABEL,
@@ -78,10 +85,14 @@ function parseCsvList<T extends string>(
 export function ProductsPage() {
   const { products, isLoading } = useCatalog();
   const { showToast } = useToast();
+  const { pathname } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(
     null,
   );
+  const isArabic = isArabicPathname(pathname);
+  const pfx = isArabic ? '/ar' : '';
+  const hasFilterParams = searchParams.toString().length > 0;
 
   const filters: ProductFilterState = useMemo(() => {
     const brands = parseCsvList<string>(searchParams.get('brand'));
@@ -202,11 +213,40 @@ export function ProductsPage() {
     filteredProducts.length === 0 ? 0 : (safePage - 1) * ITEMS_PER_PAGE + 1;
   const endNum = Math.min(safePage * ITEMS_PER_PAGE, filteredProducts.length);
 
+  const productsMeta = buildStaticPageMeta({
+    path: `${pfx}/products`,
+    title: isArabic
+      ? `المنتجات - ${AR_STRINGS.brandName}`
+      : `Products - ${siteConfig.name}`,
+    description: isArabic
+      ? `تصفح الكاميرات والعدسات وأجهزة الألعاب والإكسسوارات المتوفرة في دبي والإمارات بالتسعير عند الطلب.`
+      : `Browse verified cameras, lenses, consoles, and accessories at ${siteConfig.name} across Dubai, UAE & GCC. ${PRICE_ON_REQUEST_LABEL}.`,
+    noIndex: hasFilterParams,
+    isArabic,
+  });
+
   return (
     <PageShell>
       <PageMeta
-        title={`Products — ${siteConfig.name}`}
-        description={`Browse verified cameras, lenses, consoles, and accessories at ${siteConfig.name}. ${PRICE_ON_REQUEST_LABEL}.`}
+        meta={productsMeta}
+        title={productsMeta.title}
+        jsonLd={buildCollectionJsonLd({
+          name: isArabic ? AR_STRINGS.nav.products : 'Product Catalog',
+          description: productsMeta.description,
+          path: `${pfx}/products`,
+          products: filteredProducts,
+          localePrefix: pfx,
+          breadcrumbs: [
+            {
+              name: isArabic ? AR_STRINGS.nav.home : 'Home',
+              path: pfx || '/',
+            },
+            {
+              name: isArabic ? AR_STRINGS.nav.products : 'Products',
+              path: `${pfx}/products`,
+            },
+          ],
+        })}
       />
 
       <div className="w-full space-y-6 px-4 py-6 sm:px-6 md:py-8 lg:px-10 xl:px-12">
@@ -215,18 +255,31 @@ export function ProductsPage() {
             aria-label="Breadcrumb"
             className="flex items-center gap-1.5 text-caption text-text-secondary"
           >
-            <Link to="/" className="hover:text-lime">
-              Home
+            <Link to={pfx || '/'} className="hover:text-lime">
+              {isArabic ? AR_STRINGS.nav.home : 'Home'}
             </Link>
-            <ChevronRight className="size-3.5" aria-hidden="true" />
-            <span className="text-text-primary">Product Catalog</span>
+            <ChevronRight className="size-3.5 rtl:rotate-180" aria-hidden="true" />
+            <span className="text-text-primary">
+              {isArabic ? 'كتالوج المنتجات' : 'Product Catalog'}
+            </span>
           </nav>
 
           <div className="flex items-center gap-3">
             <span className="h-7 w-1 rounded-pill bg-lime" aria-hidden="true" />
             <h1 className="text-h1 font-bold text-text-primary">
-              Product Catalog
+              {isArabic ? 'كتالوج المنتجات' : 'Product Catalog'}
             </h1>
+          </div>
+          <div className="flex flex-wrap gap-2 pt-1">
+            {CATEGORY_DEFINITIONS.slice(0, 4).map((cat) => (
+              <Link
+                key={cat.slug}
+                to={`${pfx}/categories/${cat.slug}`}
+                className="rounded-pill border border-border bg-surface px-3 py-1 text-caption font-medium text-text-secondary transition-colors hover:border-lime hover:text-lime"
+              >
+                {isArabic ? cat.nameAr : cat.name}
+              </Link>
+            ))}
           </div>
           <p className="text-body text-text-secondary">
             Cameras, lenses, consoles, and hardware supplied by {siteConfig.name}.{' '}
@@ -297,7 +350,7 @@ export function ProductsPage() {
                   <SelectItem value="relevance">Best Match</SelectItem>
                   <SelectItem value="newest">Newest First</SelectItem>
                   <SelectItem value="rating">Top Rated</SelectItem>
-                  <SelectItem value="name-asc">Name (A–Z)</SelectItem>
+                  <SelectItem value="name-asc">Name (A-Z)</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -320,7 +373,7 @@ export function ProductsPage() {
               <p>
                 Showing{' '}
                 <span className="font-semibold text-lime">
-                  {startNum} – {endNum}
+                  {startNum} - {endNum}
                 </span>{' '}
                 of {filteredProducts.length} products
               </p>
@@ -393,7 +446,7 @@ export function ProductsPage() {
                   Can&apos;t see the exact model you need?
                 </h2>
                 <p className="text-caption text-text-secondary">
-                  Share any SKU, camera kit, or lens mount — we source unlisted equipment across the UAE &amp; GCC on demand.
+                  Share any SKU, camera kit, or lens mount - we source unlisted equipment across the UAE &amp; GCC on demand.
                 </p>
               </div>
               <Button

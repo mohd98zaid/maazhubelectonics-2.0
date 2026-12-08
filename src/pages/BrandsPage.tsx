@@ -12,12 +12,13 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { BrandLogoMark, PageMeta } from '@/components/common';
 import { PageShell } from '@/components/layout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { getEligibleBrands } from '@/data/brandDetails';
 import {
   BRAND_SECTORS,
   PORTFOLIO_BRANDS,
@@ -25,6 +26,12 @@ import {
   SPOTLIGHT_BRANDS,
   type BrandSector,
 } from '@/data/brands';
+import { AR_STRINGS } from '@/lib/i18n/ar';
+import {
+  buildStaticPageMeta,
+  getBrandSlug,
+  isArabicPathname,
+} from '@/lib/seo';
 import {
   PRICE_ON_REQUEST_LABEL,
   PRODUCT_ON_DEMAND_LABEL,
@@ -47,6 +54,10 @@ const HERO_STATS = [
  */
 export function BrandsPage() {
   const { showToast } = useToast();
+  const { pathname } = useLocation();
+  const isArabic = isArabicPathname(pathname);
+  const pfx = isArabic ? '/ar' : '';
+  const eligibleBrandSlugs = new Set(getEligibleBrands().map((b) => b.slug));
   const [selectedSector, setSelectedSector] = useState<BrandSector>('All');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -76,12 +87,20 @@ export function BrandsPage() {
     }
   };
 
+  const brandsMeta = buildStaticPageMeta({
+    path: `${pfx}/brands`,
+    title: isArabic
+      ? `العلامات التجارية - ${AR_STRINGS.brandName}`
+      : `Our Brands - ${siteConfig.name}`,
+    description: isArabic
+      ? `استعرض ${PORTFOLIO_BRANDS.length}+ علامة تجارية للكاميرات والعدسات وأجهزة الألعاب في الإمارات ودول الخليج.`
+      : `Explore ${PORTFOLIO_BRANDS.length}+ leading camera, audio, gaming, and tech brands supplied across the UAE & GCC by ${siteConfig.name}. ${PRICE_ON_REQUEST_LABEL}.`,
+    isArabic,
+  });
+
   return (
     <PageShell>
-      <PageMeta
-        title={`Our Brands — ${siteConfig.name}`}
-        description={`Explore ${PORTFOLIO_BRANDS.length}+ leading camera, audio, gaming, and tech brands supplied across the UAE & GCC by ${siteConfig.name}. ${PRICE_ON_REQUEST_LABEL}.`}
-      />
+      <PageMeta meta={brandsMeta} title={brandsMeta.title} />
 
       <div className="w-full space-y-14 px-4 py-6 sm:px-6 md:py-10 lg:px-10 xl:px-12">
         {/* Hero Header */}
@@ -102,7 +121,7 @@ export function BrandsPage() {
               </h1>
 
               <p className="text-body leading-relaxed text-text-secondary">
-                We supply {PORTFOLIO_BRANDS.length}+ leading camera, audio, gaming, smart tech, and appliance brands across the UAE and GCC — {PRICE_ON_REQUEST_LABEL.toLowerCase()} &amp; {PRODUCT_ON_DEMAND_LABEL.toLowerCase()}.
+                We supply {PORTFOLIO_BRANDS.length}+ leading camera, audio, gaming, smart tech, and appliance brands across the UAE and GCC - {PRICE_ON_REQUEST_LABEL.toLowerCase()} &amp; {PRODUCT_ON_DEMAND_LABEL.toLowerCase()}.
               </p>
 
               <div className="flex flex-wrap gap-3 pt-1">
@@ -161,7 +180,7 @@ export function BrandsPage() {
               </h2>
             </div>
             <p className="text-body text-text-secondary">
-              Core brands we supply across the UAE and GCC — backed by serial inspection and quick quote turnaround.
+              Core brands we supply across the UAE and GCC - backed by serial inspection and quick quote turnaround.
             </p>
           </div>
 
@@ -247,7 +266,7 @@ export function BrandsPage() {
               Looking for Pricing or Availability?
             </h2>
             <p className="text-body text-text-secondary">
-              Send us your brand, model, and Emirates / GCC delivery location — our team replies within 24 hours.
+              Send us your brand, model, and Emirates / GCC delivery location - our team replies within 24 hours.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
@@ -283,7 +302,7 @@ export function BrandsPage() {
                 </h2>
               </div>
               <p className="text-body text-text-secondary">
-                Genuine hardware across {PORTFOLIO_BRANDS.length} brands — tap any brand to request availability, price on request, or product on demand.
+                Genuine hardware across {PORTFOLIO_BRANDS.length} brands - tap any brand to request availability, price on request, or product on demand.
               </p>
             </div>
 
@@ -402,7 +421,8 @@ export function BrandsPage() {
                       <MessageCircle aria-hidden="true" />
                       Enquire
                     </Button>
-                    {brand.catalogBrand ? (
+                    {brand.catalogBrand &&
+                    eligibleBrandSlugs.has(getBrandSlug(brand.catalogBrand)) ? (
                       <Button
                         asChild
                         variant="outline"
@@ -410,7 +430,7 @@ export function BrandsPage() {
                         className="min-h-11 rounded-pill text-xs sm:min-h-9"
                       >
                         <Link
-                          to={`/products?brand=${encodeURIComponent(brand.catalogBrand)}`}
+                          to={`${pfx}/brands/${getBrandSlug(brand.catalogBrand)}`}
                           aria-label={`Browse ${brand.name} products`}
                         >
                           Stock

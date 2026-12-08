@@ -1,17 +1,28 @@
 import { ArrowLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { PageMeta } from '@/components/common';
 import { PageShell } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { buildStaticPageMeta, isArabicPathname } from '@/lib/seo';
 import { siteConfig } from '@/lib/site';
 
 /**
- * 404 Not Found fallback page.
+ * 404 Not Found fallback page (noindex, nofollow).
  */
 export function NotFoundPage() {
+  const { pathname } = useLocation();
+  const isArabic = isArabicPathname(pathname);
+  const meta = buildStaticPageMeta({
+    path: pathname,
+    title: `Page Not Found - ${siteConfig.name}`,
+    description: `The requested page could not be found on ${siteConfig.name}.`,
+    noIndex: true,
+    isArabic,
+  });
+
   return (
     <PageShell>
-      <PageMeta title={`Page Not Found — ${siteConfig.name}`} />
+      <PageMeta meta={meta} title={meta.title} />
       <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 py-12 text-center">
         <div className="flex max-w-md flex-col items-center gap-4 rounded-card-lg border border-border bg-surface p-8">
           <p className="text-display font-bold text-lime">404</p>

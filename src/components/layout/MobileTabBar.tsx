@@ -1,5 +1,7 @@
 import { Award, Building2, Home, LayoutGrid, Phone } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import { AR_STRINGS } from '@/lib/i18n/ar';
+import { isArabicPathname } from '@/lib/seo/canonical';
 import { cn } from '@/lib/utils';
 
 export interface MobileTabBarProps {
@@ -11,32 +13,40 @@ export interface MobileTabBarProps {
  */
 export function MobileTabBar({ className }: MobileTabBarProps) {
   const { pathname } = useLocation();
+  const isArabic = isArabicPathname(pathname);
+  const pfx = isArabic ? '/ar' : '';
 
   const items = [
-    { label: 'Home', to: '/', icon: Home, match: (p: string) => p === '/' },
     {
-      label: 'About',
-      to: '/about',
+      label: isArabic ? AR_STRINGS.nav.home : 'Home',
+      to: pfx || '/',
+      icon: Home,
+      match: (p: string) => p === '/' || p === '/ar',
+    },
+    {
+      label: isArabic ? AR_STRINGS.nav.about : 'About',
+      to: `${pfx}/about`,
       icon: Building2,
-      match: (p: string) => p.startsWith('/about'),
+      match: (p: string) => p === '/about' || p === '/ar/about',
     },
     {
-      label: 'Brands',
-      to: '/brands',
+      label: isArabic ? AR_STRINGS.nav.brands : 'Brands',
+      to: `${pfx}/brands`,
       icon: Award,
-      match: (p: string) => p.startsWith('/brands'),
+      match: (p: string) => p.startsWith('/brands') || p.startsWith('/ar/brands'),
     },
     {
-      label: 'Catalog',
-      to: '/products',
+      label: isArabic ? AR_STRINGS.nav.products : 'Catalog',
+      to: `${pfx}/products`,
       icon: LayoutGrid,
-      match: (p: string) => p.startsWith('/products'),
+      match: (p: string) =>
+        p.startsWith('/products') || p.startsWith('/ar/products'),
     },
     {
-      label: 'Contact',
-      to: '/contact',
+      label: isArabic ? AR_STRINGS.nav.contact : 'Contact',
+      to: `${pfx}/contact`,
       icon: Phone,
-      match: (p: string) => p.startsWith('/contact'),
+      match: (p: string) => p.startsWith('/contact') || p.startsWith('/ar/contact'),
     },
   ];
 

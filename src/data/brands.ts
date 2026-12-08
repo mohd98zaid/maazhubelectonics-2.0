@@ -37,7 +37,7 @@ export const SPOTLIGHT_BRANDS: readonly SpotlightBrand[] = [
     monogram: 'SONY',
     sectorLabel: 'Imaging · Optics · Gaming',
     description:
-      'Alpha full-frame mirrorless cameras, G Master lenses, and cinema gear — popular across our UAE & GCC storefront and direct inquiries.',
+      'Alpha full-frame mirrorless cameras, G Master lenses, and cinema gear - popular across our UAE & GCC storefront and direct inquiries.',
     tags: ['Imaging', 'G Master', 'UAE Top Brand'],
     catalogBrand: 'Sony',
   },

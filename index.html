@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-AE" class="dark">
+<html lang="en-AE" dir="ltr" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
@@ -17,7 +17,6 @@
     <meta name="geo.placename" content="Deira, Dubai, United Arab Emirates" />
     <meta name="geo.position" content="25.2712;55.3188" />
     <meta name="ICBM" content="25.2712, 55.3188" />
-    <meta http-equiv="content-language" content="en-AE" />
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
@@ -34,12 +33,12 @@
     <meta name="twitter:description" content="%SITE_DESCRIPTION%" />
     <meta name="twitter:image" content="%SITE_URL%/favicon.jpg" />
 
-    <script type="application/ld+json">
+    <script id="route-seo-jsonld" type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": ["ElectronicsStore", "LocalBusiness", "Organization"],
+            "@type": "ElectronicsStore",
             "name": "Maaz Hub Electronics Trading LLC",
             "url": "%SITE_URL%/",
             "logo": "%SITE_URL%/favicon.jpg",
@@ -61,23 +60,16 @@
               { "@type": "Country", "name": "Kuwait" },
               { "@type": "Country", "name": "Oman" },
               { "@type": "Country", "name": "Bahrain" }
-            ],
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "4.8",
-              "bestRating": "5",
-              "ratingCount": "376",
-              "reviewCount": "272"
-            }
+            ]
           },
           {
             "@type": "WebSite",
             "name": "Maaz Hub Electronics Trading LLC",
             "url": "%SITE_URL%/",
-            "inLanguage": "en-AE",
+            "inLanguage": ["en-AE", "ar-AE"],
             "potentialAction": {
               "@type": "SearchAction",
-              "target": "%SITE_URL%/#/products?q={search_term_string}",
+              "target": "%SITE_URL%/products?q={search_term_string}",
               "query-input": "required name=search_term_string"
             }
           }

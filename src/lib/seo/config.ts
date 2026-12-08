@@ -1,0 +1,47 @@
+import { siteMeta } from '@/lib/siteMeta';
+
+export const SEO_CONFIG = {
+  siteUrl: siteMeta.siteUrl,
+  domain: siteMeta.domain,
+  businessName: siteMeta.name,
+  shortName: siteMeta.shortName,
+  tagline: siteMeta.tagline,
+  description: siteMeta.description,
+  keywords: siteMeta.keywords,
+  defaultLocale: 'en-AE',
+  arabicLocale: 'ar-AE',
+  ogImage: `${siteMeta.siteUrl}/favicon.jpg`,
+  logoUrl: `${siteMeta.siteUrl}/favicon.jpg`,
+  foundingDate: '2013',
+  email: siteMeta.supportEmail,
+  telephone: siteMeta.landlineTel,
+  telephoneDisplay: siteMeta.landlineDisplay,
+  whatsappNumber: siteMeta.whatsappNumber,
+  whatsappDisplay: siteMeta.whatsappDisplay,
+  address: {
+    streetAddress: siteMeta.streetAddress,
+    addressLocality: 'Dubai',
+    addressRegion: 'Dubai',
+    addressCountry: 'AE',
+    fullDisplay: siteMeta.location,
+  },
+  geo: {
+    latitude: '25.2712',
+    longitude: '55.3188',
+  },
+  openingHours: 'Mo-Sa 10:00-20:00',
+  areaServed: [
+    'United Arab Emirates',
+    'Saudi Arabia',
+    'Qatar',
+    'Kuwait',
+    'Oman',
+    'Bahrain',
+  ] as const,
+  nonIndexablePrefixes: ['/admin', '/ar/admin', '/404'] as const,
+  analytics: {
+    gaMeasurementId: import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() ?? '',
+    gscVerification: import.meta.env.VITE_GSC_VERIFICATION?.trim() ?? '',
+    bingVerification: import.meta.env.VITE_BING_VERIFICATION?.trim() ?? '',
+  },
+} as const;

@@ -8,7 +8,7 @@ export interface ProductImageSliderProps {
   className?: string;
 }
 
-const FALLBACK_IMAGE = './images/products/angle-detail.svg';
+const FALLBACK_IMAGE = '/images/products/angle-detail.svg';
 
 /**
  * Interactive multi-image slider supporting swipe/drag, prev/next buttons,
@@ -114,9 +114,12 @@ export function ProductImageSlider({
             >
               <img
                 src={src}
-                alt={hasMultiple ? `${alt} — view ${index + 1}` : alt}
+                alt={hasMultiple ? `${alt} - view ${index + 1}` : alt}
+                width={800}
+                height={800}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
                 draggable={false}
-                referrerPolicy="no-referrer"
                 className="size-full select-none object-contain p-3"
               />
             </div>

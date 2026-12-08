@@ -11,11 +11,42 @@
     "description": "Pocket Gimbal Vlog Camera featuring 1-inch CMOS sensor, 4K/240fps capture, 2x lossless zoom, 107GB built-in storage, Mic 3 Transmitter, and Osmo Mini Tripod. Backed by 1 year manufacturer warranty via Maaz Hub Electronics Trading LLC.",
     "warranty": "1 Year Official Manufacturer Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/ZA2047132A66372E2E7E6Z/45/_/1780572441/815c24c3-19c1-4606-b946-7db02e2ed98d.jpg?width=800"
+      "/images/products/dji-osmo-pocket-4-creator-combo.webp",
+      "/images/products/dji-osmo-pocket-4-creator-combo-2.webp",
+      "/images/products/dji-osmo-pocket-4-creator-combo-3.webp",
+      "/images/products/dji-osmo-pocket-4-creator-combo-4.webp",
+      "/images/products/dji-osmo-pocket-4-creator-combo-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Hero Featured", "Best Seller"],
-    "createdAt": "2026-12-07T10:30:00.000Z"
+    "tags": [
+      "Hero Featured",
+      "Best Seller"
+    ],
+    "createdAt": "2026-12-07T10:30:00.000Z",
+    "slug": "dji-osmo-pocket-4-creator-combo",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "modelNumber": "OP-4-CC",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "1\" CMOS"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "4K/240fps"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "3-Axis Gimbal"
+      },
+      {
+        "label": "Key Spec 4",
+        "value": "107GB + Mic 3"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-cam-sony-a7iv",
@@ -29,11 +60,38 @@
     "description": "Sony Alpha 7 IV Full-Frame Mirrorless Interchangeable Lens Camera (ILCE-7M4) with 33 MP back-illuminated Exmor R CMOS sensor. Inspected and supplied by Maaz Hub Electronics Trading LLC across the UAE & GCC.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z8ED40E8DEBC12F87600BZ/45/_/1780467187/74c08ce0-b1c8-4996-9b9b-e9675f55b691.jpg?width=800"
+      "/images/products/sony-alpha-7-iv.webp",
+      "/images/products/sony-alpha-7-iv-2.webp",
+      "/images/products/sony-alpha-7-iv-3.webp",
+      "/images/products/sony-alpha-7-iv-4.webp",
+      "/images/products/sony-alpha-7-iv-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Hero Featured", "Popular"],
-    "createdAt": "2026-12-07T10:25:00.000Z"
+    "tags": [
+      "Hero Featured",
+      "Popular"
+    ],
+    "createdAt": "2026-12-07T10:25:00.000Z",
+    "slug": "sony-alpha-7-iv",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "modelNumber": "ILCE-7M4",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "33 MP Full-Frame Exmor R"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "4K Video"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "ILCE-7M4"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-lns-sigma-2470",
@@ -47,11 +105,37 @@
     "description": "SIGMA 24-70mm F2.8 DG DN II | Art lens engineered for Sony E-Mount mirrorless cameras with tactile aperture ring and razor-sharp corner-to-corner optics. Model 57A965 with 1 year seller warranty.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z74787E185A3EB7C104E7Z/45/_/1778591975/e3d75557-f64e-4c3c-927f-aa20cf51e7d3.jpg?width=800"
+      "/images/products/sigma-24-70mm-f2-8-dg-dn-ii-art.webp",
+      "/images/products/sigma-24-70mm-f2-8-dg-dn-ii-art-2.webp",
+      "/images/products/sigma-24-70mm-f2-8-dg-dn-ii-art-3.webp",
+      "/images/products/sigma-24-70mm-f2-8-dg-dn-ii-art-4.webp",
+      "/images/products/sigma-24-70mm-f2-8-dg-dn-ii-art-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Hero Featured", "Art Series"],
-    "createdAt": "2026-12-07T10:20:00.000Z"
+    "tags": [
+      "Hero Featured",
+      "Art Series"
+    ],
+    "createdAt": "2026-12-07T10:20:00.000Z",
+    "slug": "sigma-24-70mm-f2-8-dg-dn-ii-art",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "F2.8 Art Zoom"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "Sony E-Mount"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "Fast Autofocus"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-cam-insta360-x6",
@@ -65,11 +149,36 @@
     "description": "Complete Insta360 X6 8K 360 Essentials Bundle including 2 Extreme Batteries, 114cm Invisible Selfie Stick, Lens Cap, Fast Charge Case, Pouch, and USB-C Cable.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/ZEA25C2AAFA7E7A9F9E0BZ/45/_/1795428371/550abe3d-88db-4001-820c-dfe2fd6c75aa.jpg?width=800"
+      "/images/products/insta360-x6-360-camera-essentials-bundle.webp",
+      "/images/products/insta360-x6-360-camera-essentials-bundle-2.webp",
+      "/images/products/insta360-x6-360-camera-essentials-bundle-3.webp",
+      "/images/products/insta360-x6-360-camera-essentials-bundle-4.webp",
+      "/images/products/insta360-x6-360-camera-essentials-bundle-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Best Seller"],
-    "createdAt": "2026-12-07T10:15:00.000Z"
+    "tags": [
+      "Best Seller"
+    ],
+    "createdAt": "2026-12-07T10:15:00.000Z",
+    "slug": "insta360-x6-360-camera-essentials-bundle",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "8K 360 Video"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "120MP"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "2x Batteries + 114cm Selfie Stick"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-cam-insta360-luna",
@@ -83,11 +192,36 @@
     "description": "Pocket-size 8K gimbal camera featuring Dual Leica Lens System, protective cover, wind guard, thread handle, and wrist strap built for travel and vlogging.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/ZCFB06A845DF561C1BAECZ/45/_/1781097575/fccbfb68-3174-4121-9fa7-9be49c4a52f8.jpg?width=800"
+      "/images/products/insta360-luna-ultra-standard-bundle.webp",
+      "/images/products/insta360-luna-ultra-standard-bundle-2.webp",
+      "/images/products/insta360-luna-ultra-standard-bundle-3.webp",
+      "/images/products/insta360-luna-ultra-standard-bundle-4.webp",
+      "/images/products/insta360-luna-ultra-standard-bundle-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Best Seller"],
-    "createdAt": "2026-12-07T10:10:00.000Z"
+    "tags": [
+      "Best Seller"
+    ],
+    "createdAt": "2026-12-07T10:10:00.000Z",
+    "slug": "insta360-luna-ultra-standard-bundle",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "8K Pocket Gimbal"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "50MP"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "Dual Leica Lens System"
+      }
+    ],
+    "imageWidth": 586,
+    "imageHeight": 800
   },
   {
     "id": "mh-cam-dji-action6",
@@ -97,15 +231,44 @@
     "price": 0,
     "rating": 4.5,
     "reviewCount": 232,
-    "shortSpecs": "1/1.1\" Square Sensor | f/2.0–f/4.0 | 38MP | 3 Batteries",
-    "description": "Action camera with 1/1.1-inch square sensor, variable aperture f/2.0–f/4.0, 4K extended outdoor filming, and 3-battery Adventure Combo kit.",
+    "shortSpecs": "1/1.1\" Square Sensor | f/2.0-f/4.0 | 38MP | 3 Batteries",
+    "description": "Action camera with 1/1.1-inch square sensor, variable aperture f/2.0-f/4.0, 4K extended outdoor filming, and 3-battery Adventure Combo kit.",
     "warranty": "1 Year Official Manufacturer Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z2B738879E50B7AED2CD2Z/45/_/1780572152/42e0a095-50ad-43aa-baae-16edd34fd700.jpg?width=800"
+      "/images/products/dji-osmo-action-6-adventure-combo.webp",
+      "/images/products/dji-osmo-action-6-adventure-combo-2.webp",
+      "/images/products/dji-osmo-action-6-adventure-combo-3.webp",
+      "/images/products/dji-osmo-action-6-adventure-combo-4.webp",
+      "/images/products/dji-osmo-action-6-adventure-combo-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Best Seller"],
-    "createdAt": "2026-12-07T10:05:00.000Z"
+    "tags": [
+      "Best Seller"
+    ],
+    "createdAt": "2026-12-07T10:05:00.000Z",
+    "slug": "dji-osmo-action-6-adventure-combo",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "1/1.1\" Square Sensor"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "f/2.0-f/4.0"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "38MP"
+      },
+      {
+        "label": "Key Spec 4",
+        "value": "3 Batteries"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-cam-gopro-max2",
@@ -119,11 +282,36 @@
     "description": "GoPro Max2 360 action camera capturing True 8K 360 video and 29MP spherical photos with voice control and Official GoPro UAE Warranty.",
     "warranty": "Official GoPro UAE Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/ZFBB0D95B9D7B969945DAZ/45/_/1778747961/a7348650-3714-471e-80ea-b693ce0babea.jpg?width=800"
+      "/images/products/gopro-max2-true-8k-360-camera.webp",
+      "/images/products/gopro-max2-true-8k-360-camera-2.webp",
+      "/images/products/gopro-max2-true-8k-360-camera-3.webp",
+      "/images/products/gopro-max2-true-8k-360-camera-4.webp",
+      "/images/products/gopro-max2-true-8k-360-camera-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["UAE Warranty"],
-    "createdAt": "2026-12-07T10:00:00.000Z"
+    "tags": [
+      "UAE Warranty"
+    ],
+    "createdAt": "2026-12-07T10:00:00.000Z",
+    "slug": "gopro-max2-true-8k-360-camera",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "True 8K 360 Video"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "29MP Photos"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "Voice Control"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-cam-fuji-instax-evo",
@@ -137,11 +325,40 @@
     "description": "FUJIFILM Instax Mini EVO Hybrid Instant Camera in Gentle Rose finish with USB-C charging, digital LCD preview, 100 lens/film effect combinations, and built-in selfie mirror.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z3166EF882FE094F4A25CZ/45/_/1779715914/0aefb76b-535f-4c32-af82-117212200cdc.jpg?width=800"
+      "/images/products/fujifilm-instax-mini-evo-hybrid-instant-camera.webp",
+      "/images/products/fujifilm-instax-mini-evo-hybrid-instant-camera-2.webp",
+      "/images/products/fujifilm-instax-mini-evo-hybrid-instant-camera-3.webp",
+      "/images/products/fujifilm-instax-mini-evo-hybrid-instant-camera-4.webp",
+      "/images/products/fujifilm-instax-mini-evo-hybrid-instant-camera-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Best Seller"],
-    "createdAt": "2026-12-07T09:55:00.000Z"
+    "tags": [
+      "Best Seller"
+    ],
+    "createdAt": "2026-12-07T09:55:00.000Z",
+    "slug": "fujifilm-instax-mini-evo-hybrid-instant-camera",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "Gentle Rose"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "USB-C"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "Digital Preview"
+      },
+      {
+        "label": "Key Spec 4",
+        "value": "Creative Modes"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-cam-kodak-fz55",
@@ -155,11 +372,41 @@
     "description": "Compact point-and-shoot digital camera featuring a 16MP CMOS sensor, 5x optical zoom, 28mm wide-angle lens, and crisp 2.7-inch LCD viewfinder.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z3D795D8C43E6483364D6Z/45/_/1779094933/68f5566c-0386-442d-93da-78369a4109c1.jpg?width=800"
+      "/images/products/kodak-pixpro-friendly-zoom-fz55-bk-digital-camera.webp",
+      "/images/products/kodak-pixpro-friendly-zoom-fz55-bk-digital-camera-2.webp",
+      "/images/products/kodak-pixpro-friendly-zoom-fz55-bk-digital-camera-3.webp",
+      "/images/products/kodak-pixpro-friendly-zoom-fz55-bk-digital-camera-4.webp",
+      "/images/products/kodak-pixpro-friendly-zoom-fz55-bk-digital-camera-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Best Seller"],
-    "createdAt": "2026-12-07T09:50:00.000Z"
+    "tags": [
+      "Best Seller"
+    ],
+    "createdAt": "2026-12-07T09:50:00.000Z",
+    "slug": "kodak-pixpro-friendly-zoom-fz55-bk-digital-camera",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "modelNumber": "FZ55-BK",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "16 MP"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "5x Optical Zoom"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "28mm Wide Angle"
+      },
+      {
+        "label": "Key Spec 4",
+        "value": "2.7\" LCD"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-cam-canon-g7xiii",
@@ -173,11 +420,40 @@
     "description": "Creator-favorite Canon PowerShot G7 X Mark III point-and-shoot camera with 20.1MP 1.0-type stacked CMOS sensor, 4.2x f/1.8-2.8 zoom lens, and flip touchscreen.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z62AAE2724D787F44348CZ/45/_/1779791573/d790714e-32a6-4019-83d6-0e92bc6905cd.jpg?width=800"
+      "/images/products/canon-powershot-g7-x-mark-iii.webp",
+      "/images/products/canon-powershot-g7-x-mark-iii-2.webp",
+      "/images/products/canon-powershot-g7-x-mark-iii-3.webp",
+      "/images/products/canon-powershot-g7-x-mark-iii-4.webp",
+      "/images/products/canon-powershot-g7-x-mark-iii-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Best Seller"],
-    "createdAt": "2026-12-07T09:45:00.000Z"
+    "tags": [
+      "Best Seller"
+    ],
+    "createdAt": "2026-12-07T09:45:00.000Z",
+    "slug": "canon-powershot-g7-x-mark-iii",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "20.1 MP"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "4.2x Optical Zoom"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "Tilt Touchscreen"
+      },
+      {
+        "label": "Key Spec 4",
+        "value": "Wi-Fi"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-cam-canon-r50v",
@@ -191,11 +467,32 @@
     "description": "Canon EOS R50 V creator mirrorless kit bundled with the compact RF-S 14-30mm F4-6.3 IS STM Power Zoom lens for smooth vlogging and 4K production.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/ZB02C8A2C8B6463594310Z/45/_/1779791794/68e96200-bb42-4dc5-ba93-c0d4157466cc.jpg?width=800"
+      "/images/products/canon-eos-r50-v.webp",
+      "/images/products/canon-eos-r50-v-2.webp",
+      "/images/products/canon-eos-r50-v-3.webp",
+      "/images/products/canon-eos-r50-v-4.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["New Arrival"],
-    "createdAt": "2026-12-07T09:40:00.000Z"
+    "tags": [
+      "New Arrival"
+    ],
+    "createdAt": "2026-12-07T09:40:00.000Z",
+    "slug": "canon-eos-r50-v",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "modelNumber": "EOS R50 V",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "APS-C Video Hybrid"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "RF-S 14-30mm Power Zoom Kit"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-cam-nikon-z6iii",
@@ -209,11 +506,36 @@
     "description": "Nikon Z6 III mirrorless body delivering rapid readout performance, bright EVF clarity, and high-bitrate internal video recording.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z4FE43C7A4D83E71013DCZ/45/_/1779704318/fbda5956-4b16-4be2-961a-ce4523a30f8b.jpg?width=800"
+      "/images/products/nikon-z6-iii-mirrorless-camera-body.webp",
+      "/images/products/nikon-z6-iii-mirrorless-camera-body-2.webp",
+      "/images/products/nikon-z6-iii-mirrorless-camera-body-3.webp",
+      "/images/products/nikon-z6-iii-mirrorless-camera-body-4.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Pro Gear"],
-    "createdAt": "2026-12-07T09:35:00.000Z"
+    "tags": [
+      "Pro Gear"
+    ],
+    "createdAt": "2026-12-07T09:35:00.000Z",
+    "slug": "nikon-z6-iii-mirrorless-camera-body",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "modelNumber": "Z6 III",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "Full-Frame Partially Stacked"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "High-Res EVF"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "6K RAW"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-lns-sigma-1850",
@@ -227,11 +549,33 @@
     "description": "Ultra-compact standard zoom lens for Sony APS-C mirrorless bodies offering constant F2.8 brightness and quiet stepping motor autofocus.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z389483436F3147B032EEZ/45/_/1778592257/76db0c23-81c9-4727-9d1c-973f82493303.jpg?width=800"
+      "/images/products/sigma-18-50mm-f2-8-dc-dn-contemporary-sony-e.webp",
+      "/images/products/sigma-18-50mm-f2-8-dc-dn-contemporary-sony-e-2.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Best Seller"],
-    "createdAt": "2026-12-07T09:30:00.000Z"
+    "tags": [
+      "Best Seller"
+    ],
+    "createdAt": "2026-12-07T09:30:00.000Z",
+    "slug": "sigma-18-50mm-f2-8-dc-dn-contemporary-sony-e",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "F2.8 Constant Aperture"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "APS-C Sony E-Mount"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "Compact"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-lns-tamron-2875",
@@ -245,11 +589,37 @@
     "description": "Second-generation Tamron 28-75mm F/2.8 Di III VXD G2 standard zoom delivering fast VXD linear focus tracking and high optical resolution across full-frame Sony E-Mount.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/ZFFE19C5CF4473271AA05Z/45/_/1780306528/c0bb78be-5226-4637-8504-e47c9c7ab1c0.jpg?width=800"
+      "/images/products/tamron-28-75mm-f2-8-di-iii-vxd-g2-sony-e.webp",
+      "/images/products/tamron-28-75mm-f2-8-di-iii-vxd-g2-sony-e-2.webp",
+      "/images/products/tamron-28-75mm-f2-8-di-iii-vxd-g2-sony-e-3.webp",
+      "/images/products/tamron-28-75mm-f2-8-di-iii-vxd-g2-sony-e-4.webp",
+      "/images/products/tamron-28-75mm-f2-8-di-iii-vxd-g2-sony-e-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Best Seller"],
-    "createdAt": "2026-12-07T09:25:00.000Z"
+    "tags": [
+      "Best Seller"
+    ],
+    "createdAt": "2026-12-07T09:25:00.000Z",
+    "slug": "tamron-28-75mm-f2-8-di-iii-vxd-g2-sony-e",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "modelNumber": "A063S",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "F/2.8 VXD G2"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "Sony E-Mount"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "Linear AF Motor"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-lns-sony-70200gm",
@@ -263,11 +633,37 @@
     "description": "Sony flagship 70-200mm F2.8 G Master telephoto zoom lens featuring XA elements, nano AR coating, and dual focus actuators.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z08D83E86894738A6CD7CZ/45/_/1780466329/93fe70da-66a0-477d-9de9-21c29684fe9d.jpg?width=800"
+      "/images/products/sony-fe-70-200mm-f2-8-gm-g-master-sel70200gm.webp",
+      "/images/products/sony-fe-70-200mm-f2-8-gm-g-master-sel70200gm-2.webp",
+      "/images/products/sony-fe-70-200mm-f2-8-gm-g-master-sel70200gm-3.webp",
+      "/images/products/sony-fe-70-200mm-f2-8-gm-g-master-sel70200gm-4.webp",
+      "/images/products/sony-fe-70-200mm-f2-8-gm-g-master-sel70200gm-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Pro Gear"],
-    "createdAt": "2026-12-07T09:20:00.000Z"
+    "tags": [
+      "Pro Gear"
+    ],
+    "createdAt": "2026-12-07T09:20:00.000Z",
+    "slug": "sony-fe-70-200mm-f2-8-gm-g-master-sel70200gm",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "modelNumber": "SEL70200GM",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "Telephoto F2.8 G Master"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "Optical SteadyShot"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "Weather Sealed"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-lns-canon-100400",
@@ -281,11 +677,34 @@
     "description": "Canon L-Series EF 100-400mm f/4.5-5.6L IS II USM telephoto zoom engineered for wildlife, aviation, and sports photography.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z24B38F96C1A783125876Z/45/_/1779790856/8191ba4f-2cad-4e03-b907-9424500f3021.jpg?width=800"
+      "/images/products/canon-ef-100-400mm-f4-5-5-6l-is-ii-usm.webp",
+      "/images/products/canon-ef-100-400mm-f4-5-5-6l-is-ii-usm-2.webp",
+      "/images/products/canon-ef-100-400mm-f4-5-5-6l-is-ii-usm-3.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Pro Gear"],
-    "createdAt": "2026-12-07T09:15:00.000Z"
+    "tags": [
+      "Pro Gear"
+    ],
+    "createdAt": "2026-12-07T09:15:00.000Z",
+    "slug": "canon-ef-100-400mm-f4-5-5-6l-is-ii-usm",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "L-Series Super Telephoto"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "4-Stop IS"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "Air Sphere Coating"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-lns-nikon-80400",
@@ -299,15 +718,40 @@
     "description": "Versatile FX-format NIKKOR telephoto zoom covering 80mm portrait to 400mm wildlife reach with Silent Wave Motor autofocus and Vibration Reduction.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/ZE796B10387EBE546F55BZ/45/_/1779716617/2a6ce702-7215-46e5-9b87-6b400bf527b9.jpg?width=800"
+      "/images/products/nikon-af-s-nikkor-80-400mm-f4-5-5-6g-ed-vr.webp",
+      "/images/products/nikon-af-s-nikkor-80-400mm-f4-5-5-6g-ed-vr-2.webp",
+      "/images/products/nikon-af-s-nikkor-80-400mm-f4-5-5-6g-ed-vr-3.webp",
+      "/images/products/nikon-af-s-nikkor-80-400mm-f4-5-5-6g-ed-vr-4.webp",
+      "/images/products/nikon-af-s-nikkor-80-400mm-f4-5-5-6g-ed-vr-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Pro Gear"],
-    "createdAt": "2026-12-07T09:10:00.000Z"
+    "tags": [
+      "Pro Gear"
+    ],
+    "createdAt": "2026-12-07T09:10:00.000Z",
+    "slug": "nikon-af-s-nikkor-80-400mm-f4-5-5-6g-ed-vr",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "5x FX Telephoto Zoom"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "4-Stop VR"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "Nano Crystal Coat"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-gam-insomniac-spiderman",
-    "name": "INSOMNIAC GAMES Spider-Man (Intl Version) — PS4",
+    "name": "INSOMNIAC GAMES Spider-Man (Intl Version) - PS4",
     "brand": "INSOMNIAC GAMES",
     "category": "Games",
     "price": 0,
@@ -317,11 +761,32 @@
     "description": "Marvel's Spider-Man PS4 physical edition by Insomniac Games, stocked sealed by Maaz Hub Electronics Trading LLC for UAE & GCC gamers.",
     "warranty": "Sealed Retail Disc",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z04EB771D2C72CDA94F3EZ/45/_/1776946910/23a5bfa2-39c4-4d11-8a39-a24d731d3cca.jpg?width=800"
+      "/images/products/insomniac-games-spider-man-ps4.webp",
+      "/images/products/insomniac-games-spider-man-ps4-2.webp",
+      "/images/products/insomniac-games-spider-man-ps4-3.webp",
+      "/images/products/insomniac-games-spider-man-ps4-4.webp",
+      "/images/products/insomniac-games-spider-man-ps4-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Best Seller"],
-    "createdAt": "2026-12-07T09:05:00.000Z"
+    "tags": [
+      "Best Seller"
+    ],
+    "createdAt": "2026-12-07T09:05:00.000Z",
+    "slug": "insomniac-games-spider-man-ps4",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "PlayStation 4 Physical Edition"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "Action Adventure"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-acc-dji-mic-mini",
@@ -335,11 +800,37 @@
     "description": "Ultralight wireless lavalier microphone kit (DMMT01) with two transmitters, receiver, and compact charging case for cameras and smartphones.",
     "warranty": "1 Year Manufacturer Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z3D3FBEDB71C4EEDDDA7DZ/45/_/1791809805/12260ae0-cdb7-4720-af17-f5c834d51d59.jpg?width=800"
+      "/images/products/dji-mic-mini-dmmt01.webp",
+      "/images/products/dji-mic-mini-dmmt01-2.webp",
+      "/images/products/dji-mic-mini-dmmt01-3.webp",
+      "/images/products/dji-mic-mini-dmmt01-4.webp",
+      "/images/products/dji-mic-mini-dmmt01-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Best Seller"],
-    "createdAt": "2026-12-07T09:00:00.000Z"
+    "tags": [
+      "Best Seller"
+    ],
+    "createdAt": "2026-12-07T09:00:00.000Z",
+    "slug": "dji-mic-mini-dmmt01",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "modelNumber": "DMMT01",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "2 Transmitters + 1 Receiver"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "Charging Case"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "Black"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-acc-zhiyun-weebill2",
@@ -353,11 +844,31 @@
     "description": "Full Zhiyun-Tech WEEBILL-2 Pro Kit including image transmitter, focus/zoom servo, sling grip, and padded carrying case for DSLR and mirrorless setups.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/v1641900315/N52394712A_1.jpg?width=800"
+      "/images/products/zhiyun-tech-weebill-2-pro-kit.webp",
+      "/images/products/zhiyun-tech-weebill-2-pro-kit-2.webp",
+      "/images/products/zhiyun-tech-weebill-2-pro-kit-3.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Pro Gear"],
-    "createdAt": "2026-12-07T08:55:00.000Z"
+    "tags": [
+      "Pro Gear"
+    ],
+    "createdAt": "2026-12-07T08:55:00.000Z",
+    "slug": "zhiyun-tech-weebill-2-pro-kit",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "modelNumber": "WEEBILL-2",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "3-Axis Gimbal Pro Kit"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "TransMount Transmitter + Focus Servo"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-acc-rode-mic",
@@ -371,11 +882,36 @@
     "description": "Compact RODE directional on-camera microphone built for vloggers, mirrorless filmmakers, and field audio capture.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/ZF43A9D4862C65508F70FZ/45/_/1779199150/9b320902-16ea-4148-b336-a83e2b0bc332.jpg?width=800"
+      "/images/products/rode-compact-on-camera-shotgun-microphone.webp",
+      "/images/products/rode-compact-on-camera-shotgun-microphone-2.webp",
+      "/images/products/rode-compact-on-camera-shotgun-microphone-3.webp",
+      "/images/products/rode-compact-on-camera-shotgun-microphone-4.webp",
+      "/images/products/rode-compact-on-camera-shotgun-microphone-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Creator Audio"],
-    "createdAt": "2026-12-07T08:50:00.000Z"
+    "tags": [
+      "Creator Audio"
+    ],
+    "createdAt": "2026-12-07T08:50:00.000Z",
+    "slug": "rode-compact-on-camera-shotgun-microphone",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "Compact Shotgun Mic"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "Rycote Lyre Shock Mount"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "3.5mm"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-acc-rode-blimp",
@@ -389,11 +925,36 @@
     "description": "Professional RODE Blimp windshield and Rycote Lyre suspension shock mount system for boom-mounted shotgun microphones in outdoor shoots.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z766B9AFCDDB64B2FF233Z/45/_/1778591769/e019e3f0-1ee0-4dd4-925a-2b5acff149c9.jpg?width=800"
+      "/images/products/rode-blimp-windshield-shock-mount-system.webp",
+      "/images/products/rode-blimp-windshield-shock-mount-system-2.webp",
+      "/images/products/rode-blimp-windshield-shock-mount-system-3.webp",
+      "/images/products/rode-blimp-windshield-shock-mount-system-4.webp",
+      "/images/products/rode-blimp-windshield-shock-mount-system-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Pro Audio"],
-    "createdAt": "2026-12-07T08:45:00.000Z"
+    "tags": [
+      "Pro Audio"
+    ],
+    "createdAt": "2026-12-07T08:45:00.000Z",
+    "slug": "rode-blimp-windshield-shock-mount-system",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "Full Wind Protection"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "Rycote Lyre Suspension"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "Dead Wombat"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-acc-zoom-recorder",
@@ -407,11 +968,33 @@
     "description": "Compact ZOOM digital stereo audio recorder designed for interviews, music rehearsal, video production sync, and field recording.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/v1597748530/N12844231A_1.jpg?width=800"
+      "/images/products/zoom-ultra-portable-digital-audio-recorder.webp",
+      "/images/products/zoom-ultra-portable-digital-audio-recorder-2.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Field Audio"],
-    "createdAt": "2026-12-07T08:40:00.000Z"
+    "tags": [
+      "Field Audio"
+    ],
+    "createdAt": "2026-12-07T08:40:00.000Z",
+    "slug": "zoom-ultra-portable-digital-audio-recorder",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "Portable Stereo Recorder"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "Black/Silver"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "Field & Podcast"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-acc-fuji-film20",
@@ -425,11 +1008,36 @@
     "description": "Authentic FUJIFILM Instax Mini 20-sheet film pack compatible with all Instax Mini cameras and printers.",
     "warranty": "Factory Sealed Pack",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z3E03814B28F1305D442EZ/45/_/1779705586/87cf4756-4108-4e17-8656-8d17050620e8.jpg?width=800"
+      "/images/products/fujifilm-instax-mini-film-20-sheets.webp",
+      "/images/products/fujifilm-instax-mini-film-20-sheets-2.webp",
+      "/images/products/fujifilm-instax-mini-film-20-sheets-3.webp",
+      "/images/products/fujifilm-instax-mini-film-20-sheets-4.webp",
+      "/images/products/fujifilm-instax-mini-film-20-sheets-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Best Seller"],
-    "createdAt": "2026-12-07T08:35:00.000Z"
+    "tags": [
+      "Best Seller"
+    ],
+    "createdAt": "2026-12-07T08:35:00.000Z",
+    "slug": "fujifilm-instax-mini-film-20-sheets",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "20 Instant Sheets"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "White Border"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "ISO 800"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-acc-gopro-headstrap",
@@ -443,11 +1051,32 @@
     "description": "Official GoPro Head Strap and QuickClip mount for hands-free POV action camera capture.",
     "warranty": "Original GoPro Accessory",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z0C05A507AB41EF20DB5AZ/45/_/1778747704/f7875147-1af3-4c39-98ad-fc7f4d39d35a.jpg?width=800"
+      "/images/products/gopro-advanced-head-strap-quickclip.webp",
+      "/images/products/gopro-advanced-head-strap-quickclip-2.webp",
+      "/images/products/gopro-advanced-head-strap-quickclip-3.webp",
+      "/images/products/gopro-advanced-head-strap-quickclip-4.webp",
+      "/images/products/gopro-advanced-head-strap-quickclip-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Action Mount"],
-    "createdAt": "2026-12-07T08:30:00.000Z"
+    "tags": [
+      "Action Mount"
+    ],
+    "createdAt": "2026-12-07T08:30:00.000Z",
+    "slug": "gopro-advanced-head-strap-quickclip",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "Adjustable Head Strap + QuickClip Hat Mount"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "Black"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-acc-transcend-1tb",
@@ -461,11 +1090,37 @@
     "description": "Transcend StoreJet 25M3S (TS1TSJ25M3S) 1TB rugged portable external hard drive built with 3-stage shock protection for camera backups on location.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z20CC8A9D4FD1CA71F616Z/45/_/1780305675/e7cf167f-e47d-42e3-aef4-12aa0e8f4506.jpg?width=800"
+      "/images/products/transcend-1tb-storejet-25m3s-rugged-drive.webp",
+      "/images/products/transcend-1tb-storejet-25m3s-rugged-drive-2.webp",
+      "/images/products/transcend-1tb-storejet-25m3s-rugged-drive-3.webp",
+      "/images/products/transcend-1tb-storejet-25m3s-rugged-drive-4.webp",
+      "/images/products/transcend-1tb-storejet-25m3s-rugged-drive-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Storage"],
-    "createdAt": "2026-12-07T08:25:00.000Z"
+    "tags": [
+      "Storage"
+    ],
+    "createdAt": "2026-12-07T08:25:00.000Z",
+    "slug": "transcend-1tb-storejet-25m3s-rugged-drive",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "modelNumber": "25M3S",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "1 TB"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "USB 3.1 Gen 1"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "2.5\" Shock-Resistant Chassis"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-acc-panasonic-cr2032",
@@ -479,11 +1134,29 @@
     "description": "Genuine Panasonic CR2032 3V lithium coin cell batteries trusted for camera remotes, wireless triggers, and electronics.",
     "warranty": "Sealed Fresh Stock",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z4D42C4D1568693C5778FZ/45/_/1780306537/23ff030c-851b-46e0-a468-614baf3be18f.jpg?width=800"
+      "/images/products/panasonic-cr2032-lithium-coin-battery.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Power"],
-    "createdAt": "2026-12-07T08:20:00.000Z"
+    "tags": [
+      "Power"
+    ],
+    "createdAt": "2026-12-07T08:20:00.000Z",
+    "slug": "panasonic-cr2032-lithium-coin-battery",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "modelNumber": "CR2032",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "3V Lithium Cell"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "Triggers, Remotes & Studio Sensors"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-acc-ms-elite2",
@@ -497,15 +1170,40 @@
     "description": "Microsoft Xbox Elite Wireless Controller Series 2 with interchangeable thumbsticks, paddles, rubberized wrap-around grip, and rechargeable battery.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z0022695BFE565FFC5AE9Z/45/_/1779705826/a4ec3266-cf24-4cad-aa5a-5a7e5b78b203.jpg?width=800"
+      "/images/products/microsoft-xbox-elite-wireless-controller-series-2.webp",
+      "/images/products/microsoft-xbox-elite-wireless-controller-series-2-2.webp",
+      "/images/products/microsoft-xbox-elite-wireless-controller-series-2-3.webp",
+      "/images/products/microsoft-xbox-elite-wireless-controller-series-2-4.webp",
+      "/images/products/microsoft-xbox-elite-wireless-controller-series-2-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Gaming Gear"],
-    "createdAt": "2026-12-07T08:15:00.000Z"
+    "tags": [
+      "Gaming Gear"
+    ],
+    "createdAt": "2026-12-07T08:15:00.000Z",
+    "slug": "microsoft-xbox-elite-wireless-controller-series-2",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "Adjustable-Tension Thumbsticks"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "40h Battery"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "Carry Case"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-acc-xbox-elite2-blk",
-    "name": "XBOX Elite Wireless Controller Series 2 — Black",
+    "name": "XBOX Elite Wireless Controller Series 2 - Black",
     "brand": "XBOX",
     "category": "Accessories",
     "price": 0,
@@ -515,11 +1213,36 @@
     "description": "XBOX Elite Wireless Controller 2 in matte black with customizable profiles via Xbox Accessories app and USB-C charging.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z45D319CA24FE2FF46525Z/45/_/1773139558/a3789e57-0e83-42fa-8621-20b23cfcb006.jpg?width=800"
+      "/images/products/xbox-elite-wireless-controller-series-2-black.webp",
+      "/images/products/xbox-elite-wireless-controller-series-2-black-2.webp",
+      "/images/products/xbox-elite-wireless-controller-series-2-black-3.webp",
+      "/images/products/xbox-elite-wireless-controller-series-2-black-4.webp",
+      "/images/products/xbox-elite-wireless-controller-series-2-black-5.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Gaming Gear"],
-    "createdAt": "2026-12-07T08:10:00.000Z"
+    "tags": [
+      "Gaming Gear"
+    ],
+    "createdAt": "2026-12-07T08:10:00.000Z",
+    "slug": "xbox-elite-wireless-controller-series-2-black",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "Pro Gaming Controller"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "Hair Trigger Locks"
+      },
+      {
+        "label": "Key Spec 3",
+        "value": "Bluetooth"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-acc-gaems-monitor",
@@ -533,11 +1256,29 @@
     "description": "GAEMS 19-inch HD LED portable gaming environment monitor built for traveling esports players and console setups.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z767768D76D0305221F0BZ/45/_/1774600733/cc2a1899-5185-479e-b8bb-563b1a010ff0.jpg?width=800"
+      "/images/products/gaems-19-inch-hd-gaming-led-monitor.webp",
+      "/images/products/gaems-19-inch-hd-gaming-led-monitor-2.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Portable Display"],
-    "createdAt": "2026-12-07T08:05:00.000Z"
+    "tags": [
+      "Portable Display"
+    ],
+    "createdAt": "2026-12-07T08:05:00.000Z",
+    "slug": "gaems-19-inch-hd-gaming-led-monitor",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "19\" HD LED Portable Case Monitor"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "Console Ready"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   },
   {
     "id": "mh-acc-bebouze-vanguard",
@@ -551,10 +1292,27 @@
     "description": "bebouze 19-Inch HD LED Vanguard Gaming Monitor enclosed in a rugged travel case for portable gaming across the UAE & GCC.",
     "warranty": "1 Year Seller Warranty",
     "images": [
-      "https://f.nooncdn.com/p/pzsku/Z97868DDDC1D9BDBCEFACZ/45/_/1776947346/0dd90d36-de2b-4132-9c1a-6dc632ec0eee.jpg?width=800"
+      "/images/products/bebouze-19-inch-hd-led-vanguard-gaming-monitor.webp"
     ],
     "stockStatus": "In Stock",
-    "tags": ["Portable Display"],
-    "createdAt": "2026-12-07T08:00:00.000Z"
+    "tags": [
+      "Portable Display"
+    ],
+    "createdAt": "2026-12-07T08:00:00.000Z",
+    "slug": "bebouze-19-inch-hd-led-vanguard-gaming-monitor",
+    "published": true,
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "specifications": [
+      {
+        "label": "Key Spec 1",
+        "value": "19\" HD LED Vanguard Case Display"
+      },
+      {
+        "label": "Key Spec 2",
+        "value": "Black"
+      }
+    ],
+    "imageWidth": 587,
+    "imageHeight": 800
   }
 ]

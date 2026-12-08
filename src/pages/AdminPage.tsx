@@ -24,6 +24,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import {
+  getCatalogPublishStatus,
+  publishProductToSharedCatalog,
+} from '@/lib/catalogRepository';
 import { resizeAndCompressImage } from '@/lib/imageProcessor';
 import {
   deleteSellerProduct,
@@ -32,6 +36,7 @@ import {
   saveSellerProduct,
   updateSellerProduct,
 } from '@/lib/productService';
+import { buildStaticPageMeta, getProductSlug } from '@/lib/seo';
 import {
   ADMIN_PASSCODE,
   isDefaultAdminPasscode,
@@ -49,11 +54,11 @@ import {
 } from '@/types/store';
 
 const CATEGORY_DEFAULT_IMAGE: Record<ProductCategory, string> = {
-  Cameras: './images/products/cam-mirrorless-black.jpg',
-  Lenses: './images/products/lens-prime-black.jpg',
-  Consoles: './images/products/console-ps-tower.jpg',
-  Games: './images/products/game-case-collection.jpg',
-  Accessories: './images/products/acc-controller.jpg',
+  Cameras: '/images/products/cam-mirrorless-black.jpg',
+  Lenses: '/images/products/lens-prime-black.jpg',
+  Consoles: '/images/products/console-ps-tower.jpg',
+  Games: '/images/products/game-case-collection.jpg',
+  Accessories: '/images/products/acc-controller.jpg',
 };
 
 const ADMIN_SESSION_KEY = 'maazhub_v2_admin_unlocked';
@@ -229,16 +234,18 @@ export function AdminPage() {
 
     try {
       if (editingId) {
-        updateSellerProduct(editingId, payload);
+        const updated = updateSellerProduct(editingId, payload);
+        if (updated) void publishProductToSharedCatalog(updated);
         showToast({
           title: 'Product updated',
-          description: `${payload.name} updated in catalog.`,
+          description: `${payload.name} (/products/${getProductSlug(updated ?? { id: editingId, name: payload.name })}) updated (${publishStatus.mode}).`,
         });
       } else {
-        saveSellerProduct(payload);
+        const saved = saveSellerProduct(payload);
+        void publishProductToSharedCatalog(saved);
         showToast({
           title: 'Product added',
-          description: `${payload.name} added to live catalog (${PRICE_ON_REQUEST_LABEL}).`,
+          description: `${payload.name} (/products/${getProductSlug(saved)}) added (${publishStatus.mode}).`,
         });
       }
       setEditingId(null);
@@ -340,14 +347,24 @@ export function AdminPage() {
       )
     : sourceList;
 
+  const publishStatus = getCatalogPublishStatus();
+  const adminMeta = buildStaticPageMeta({
+    path: '/admin',
+    title: `Catalog Admin - ${siteConfig.name}`,
+    description: `Manage ${siteConfig.name} catalog items and export/import product JSON.`,
+    noIndex: true,
+  });
+
   return (
     <PageShell>
-      <PageMeta
-        title={`Catalog Admin — ${siteConfig.name}`}
-        description={`Manage ${siteConfig.name} catalog items and export/import product JSON.`}
-      />
+      <PageMeta meta={adminMeta} title={adminMeta.title} />
 
       <div className="w-full space-y-6 px-4 py-6 sm:px-6 md:py-8 lg:px-10 xl:px-12">
+        {unlocked ? (
+          <div className="rounded-card border border-border bg-surface-raised p-4 text-caption text-text-secondary">
+            <strong className="text-lime">Catalog Mode:</strong> {publishStatus.endpointLabel}
+          </div>
+        ) : null}
         {unlocked && isDefaultAdminPasscode ? (
           <div
             role="alert"
@@ -589,7 +606,7 @@ export function AdminPage() {
 
                     <div className="space-y-1.5">
                       <label htmlFor="prod-rating" className="text-caption font-medium text-text-secondary">
-                        Rating (1–5)
+                        Rating (1-5)
                       </label>
                       <Input
                         id="prod-rating"

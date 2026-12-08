@@ -1,4 +1,5 @@
 import baseProductsData from '@/data/products.json';
+import { getProductSlug } from '@/lib/seo/slug';
 import {
   PRODUCT_CATEGORIES,
   STOCK_STATUSES,
@@ -106,6 +107,8 @@ function writeDeletedBaseIds(ids: string[]): void {
 export function getBaseProducts(): Product[] {
   return (baseProductsData as Product[]).map((item) => ({
     ...item,
+    slug: getProductSlug(item),
+    published: item.published ?? true,
     source: 'base' as const,
   }));
 }
@@ -140,19 +143,27 @@ export function listProducts(): Product[] {
   return Array.from(byId.values());
 }
 
-export function getProductById(id: string): Product | undefined {
-  return listProducts().find((item) => item.id === id);
+export function getProductByIdOrSlug(idOrSlug: string): Product | undefined {
+  const target = idOrSlug.trim().toLowerCase();
+  return listProducts().find(
+    (item) =>
+      getProductSlug(item) === target || item.id.toLowerCase() === target,
+  );
 }
 
 export function saveSellerProduct(
   input: Omit<Product, 'id' | 'createdAt' | 'source'>,
 ): Product {
   const existing = readSellerProductsFromStorage();
-  const slug = input.category.slice(0, 3).toLowerCase();
+  const slugSegment = input.category.slice(0, 3).toLowerCase();
+  const nowIso = new Date().toISOString();
   const newProduct: Product = {
     ...input,
-    id: `mh-sel-${slug}-${Date.now().toString(36)}`,
-    createdAt: new Date().toISOString(),
+    id: `mh-sel-${slugSegment}-${Date.now().toString(36)}`,
+    slug: getProductSlug({ id: `mh-sel-${slugSegment}`, name: input.name, slug: input.slug }),
+    published: input.published ?? true,
+    createdAt: nowIso,
+    updatedAt: nowIso,
     source: 'seller',
   };
   writeSellerProductsToStorage([newProduct, ...existing]);

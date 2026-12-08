@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ExternalLink, MessageCircle } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -10,6 +10,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { isArabicPathname } from '@/lib/seo/canonical';
+import { getProductSlug } from '@/lib/seo/slug';
 import { useToast } from '@/lib/toastContext';
 import { openProductWhatsApp } from '@/lib/whatsapp';
 import type { Product } from '@/types/store';
@@ -35,9 +37,12 @@ export function QuickViewDialog({
 }: QuickViewDialogProps) {
   const [quantity, setQuantity] = useState(1);
   const { showToast } = useToast();
+  const { pathname } = useLocation();
 
   if (!product) return null;
 
+  const localePrefix = isArabicPathname(pathname) ? '/ar' : '';
+  const productUrl = `${localePrefix}/products/${getProductSlug(product)}`;
   const isOutOfStock = product.stockStatus === 'Out of Stock';
 
   return (
@@ -127,7 +132,7 @@ export function QuickViewDialog({
 
               <Button asChild variant="secondary" className="w-full">
                 <Link
-                  to={`/products/${product.id}`}
+                  to={productUrl}
                   onClick={() => onOpenChange(false)}
                 >
                   View Full Details

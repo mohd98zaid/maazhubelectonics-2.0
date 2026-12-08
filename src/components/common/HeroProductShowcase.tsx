@@ -90,7 +90,11 @@ export function HeroProductShowcase({
           <img
             src={currentItem.image}
             alt={currentItem.title}
-            referrerPolicy="no-referrer"
+            width={587}
+            height={800}
+            loading="eager"
+            fetchPriority="high"
+            decoding="sync"
             className="size-full object-contain p-4 pb-16"
           />
         </Link>

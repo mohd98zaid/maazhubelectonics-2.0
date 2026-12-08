@@ -11,7 +11,7 @@ import {
   Sparkles,
   Star,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   BrandMarquee,
   HeroProductShowcase,
@@ -27,6 +27,9 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { SELLER_PROFILE, SELLER_REVIEWS } from '@/data/sellerProfile';
+import { AR_STRINGS } from '@/lib/i18n/ar';
+import { buildHomeJsonLd, buildHomeMeta, isArabicPathname } from '@/lib/seo';
+import { getProductSlug } from '@/lib/seo/slug';
 import {
   PRICE_ON_REQUEST_LABEL,
   PRODUCT_ON_DEMAND_LABEL,
@@ -73,6 +76,10 @@ const PARTNER_GROUPS = [
 export function HomePage() {
   const { products, isLoading } = useCatalog();
   const { showToast } = useToast();
+  const { pathname } = useLocation();
+  const isArabic = isArabicPathname(pathname);
+  const pfx = isArabic ? '/ar' : '';
+  const homeMeta = buildHomeMeta(isArabic);
 
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [quoteForm, setQuoteForm] = useState({
@@ -120,10 +127,10 @@ export function HomePage() {
       title: item.name,
       subtitle: `${item.brand} • ${item.category}`,
       specs: item.shortSpecs,
-      image: item.images[0] ?? './images/products/angle-detail.svg',
-      href: `/products/${item.id}`,
+      image: item.images[0] ?? '/images/products/angle-detail.svg',
+      href: `${pfx}/products/${getProductSlug(item)}`,
     }));
-  }, [products]);
+  }, [products, pfx]);
 
   const [heroRotation, setHeroRotation] = useState<{
     index: number;
@@ -211,12 +218,13 @@ export function HomePage() {
   return (
     <PageShell>
       <PageMeta
-        title={`${siteConfig.name} — ${siteConfig.tagline}`}
-        description={siteConfig.description}
+        meta={homeMeta}
+        title={homeMeta.title}
+        jsonLd={buildHomeJsonLd()}
       />
 
       <div className="w-full space-y-14 px-4 py-6 sm:px-6 md:py-10 lg:px-10 xl:px-12">
-        {/* Mobile Hero (< md) — Single Navbar search handles search cleanly */}
+        {/* Mobile Hero (< md) - Single Navbar search handles search cleanly */}
         <section className="space-y-4 md:hidden" aria-label="Featured company overview">
           <div className="rounded-card-lg border border-border bg-surface p-5">
             <div className="space-y-3">
@@ -225,18 +233,28 @@ export function HomePage() {
                 UAE &amp; GCC Trading
               </Badge>
               <h1 className="text-h2 font-bold leading-tight text-text-primary">
-                Cameras, Optics &amp; Gaming Hardware.
+                {isArabic
+                  ? 'كاميرات، عدسات ومعدات ألعاب في دبي والخليج.'
+                  : 'Cameras, Optics & Gaming Hardware.'}
               </h1>
               <p className="text-caption leading-relaxed text-text-secondary">
-                {siteConfig.name} supplies inspected imaging and gaming gear.{' '}
-                <strong className="text-lime">{PRICE_ON_REQUEST_LABEL}</strong> &middot;{' '}
-                <strong className="text-text-primary">{PRODUCT_ON_DEMAND_LABEL}</strong>.
+                {isArabic
+                  ? `${AR_STRINGS.brandName} توفر أجهزة تصوير وألعاب مفحوصة في الإمارات والخليج.`
+                  : `${siteConfig.name} supplies inspected imaging and gaming gear.`}{' '}
+                <strong className="text-lime">
+                  {isArabic ? AR_STRINGS.labels.priceOnRequest : PRICE_ON_REQUEST_LABEL}
+                </strong>{' '}
+                &middot;{' '}
+                <strong className="text-text-primary">
+                  {isArabic ? AR_STRINGS.labels.productOnDemand : PRODUCT_ON_DEMAND_LABEL}
+                </strong>
+                .
               </p>
               <div className="flex flex-wrap gap-2.5 pt-1">
                 <Button asChild size="sm" className="min-h-11 px-5">
-                  <Link to="/products">
-                    Explore Catalog
-                    <ArrowRight aria-hidden="true" />
+                  <Link to={`${pfx}/products`}>
+                    {isArabic ? AR_STRINGS.labels.exploreCatalog : 'Explore Catalog'}
+                    <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
                   </Link>
                 </Button>
                 <Button
@@ -364,15 +382,15 @@ export function HomePage() {
                 id="featured-catalog-heading"
                 className="text-h2 font-bold uppercase tracking-wide text-text-primary"
               >
-                Featured Equipment
+                {isArabic ? 'أبرز المعدات المتوفرة' : 'Featured Equipment'}
               </h2>
             </div>
             <Link
-              to="/products"
+              to={`${pfx}/products`}
               className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-text-secondary transition-colors hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-9"
             >
-              View Full Catalog
-              <ArrowRight className="size-4" aria-hidden="true" />
+              {isArabic ? 'عرض كل المنتجات' : 'View Full Catalog'}
+              <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
             </Link>
           </div>
 
@@ -428,21 +446,21 @@ export function HomePage() {
               </div>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Button asChild variant="outline">
-                  <Link to="/about">
-                    Read More About Us
-                    <ArrowRight aria-hidden="true" />
+                  <Link to={`${pfx}/about`}>
+                    {isArabic ? 'اقرأ المزيد عنا' : 'Read More About Us'}
+                    <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
                   </Link>
                 </Button>
                 <Button asChild variant="secondary">
-                  <Link to="/brands">
-                    Explore Our Brands
-                    <ArrowRight aria-hidden="true" />
+                  <Link to={`${pfx}/brands`}>
+                    {isArabic ? 'تصفح العلامات' : 'Explore Our Brands'}
+                    <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
                   </Link>
                 </Button>
                 <Button asChild variant="outline">
-                  <Link to="/contact">
-                    Verified UAE Supplier ({SELLER_PROFILE.rating}★)
-                    <ArrowRight aria-hidden="true" />
+                  <Link to={`${pfx}/dubai`}>
+                    {isArabic ? 'مكتب ديرة، دبي' : 'Dubai / Deira Desk'}
+                    <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
                   </Link>
                 </Button>
               </div>
@@ -580,7 +598,7 @@ export function HomePage() {
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="size-4 shrink-0 text-lime" aria-hidden="true" />
-                <span>{PRODUCT_ON_DEMAND_LABEL} — custom model sourcing</span>
+                <span>{PRODUCT_ON_DEMAND_LABEL} - custom model sourcing</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="size-4 shrink-0 text-lime" aria-hidden="true" />
