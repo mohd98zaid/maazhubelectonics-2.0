@@ -57,7 +57,7 @@ export function AboutPage() {
       <div className="w-full space-y-10 px-4 py-8 sm:px-6 lg:px-10 xl:px-12">
         <section className="space-y-4 rounded-card-lg border border-border bg-surface p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge>{siteConfig.location} &middot; Electronics Trading LLC</Badge>
+            <Badge>{siteConfig.shortLocation} &middot; Electronics Trading LLC</Badge>
             <Badge variant="outline">Est. {siteConfig.establishedYear}</Badge>
             <Badge variant="secondary">
               Verified UAE Rating: {SELLER_PROFILE.rating}★ ({SELLER_PROFILE.ratingsCount} Ratings)
@@ -278,7 +278,7 @@ export function AboutPage() {
               <span>Partner With {siteConfig.name}</span>
             </div>
             <p className="text-body text-text-secondary">
-              Browse available hardware or request today&apos;s UAE &amp; GCC quotation.
+              Browse available hardware or reach our Deira office ({siteConfig.location}) on WhatsApp {siteConfig.whatsappDisplay} or landline {siteConfig.landlineDisplay}.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

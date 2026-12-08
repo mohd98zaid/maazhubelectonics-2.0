@@ -12,7 +12,9 @@ function siteMetaHtmlPlugin(): Plugin {
         .replaceAll('%SITE_TITLE%', `${siteMeta.name} — ${siteMeta.tagline}`)
         .replaceAll('%SITE_DESCRIPTION%', siteMeta.description)
         .replaceAll('%SITE_KEYWORDS%', siteMeta.keywords)
-        .replaceAll('%SITE_URL%', siteMeta.siteUrl);
+        .replaceAll('%SITE_URL%', siteMeta.siteUrl)
+        .replaceAll('%SITE_PHONE%', siteMeta.landlineTel)
+        .replaceAll('%SITE_STREET_ADDRESS%', siteMeta.streetAddress);
     },
   };
 }

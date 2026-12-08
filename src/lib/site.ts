@@ -11,10 +11,15 @@ export interface FooterLinkGroup {
 }
 
 const rawSellerWhatsApp = import.meta.env.VITE_SELLER_WHATSAPP?.trim();
+const sanitizedEnvWhatsApp = rawSellerWhatsApp
+  ? rawSellerWhatsApp.replace(/[\s+()-]/g, '')
+  : '';
 export const SELLER_WHATSAPP =
-  rawSellerWhatsApp && rawSellerWhatsApp.length > 0
-    ? rawSellerWhatsApp.replace(/[\s+()-]/g, '')
-    : '971XXXXXXXXX';
+  sanitizedEnvWhatsApp &&
+  !sanitizedEnvWhatsApp.includes('X') &&
+  /^\d{8,15}$/.test(sanitizedEnvWhatsApp)
+    ? sanitizedEnvWhatsApp
+    : siteMeta.whatsappNumber;
 
 const rawAdminPasscode = import.meta.env.VITE_ADMIN_PASSCODE?.trim();
 export const ADMIN_PASSCODE =

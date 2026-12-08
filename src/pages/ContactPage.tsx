@@ -1,4 +1,4 @@
-import { Mail, MessageCircle, ShieldCheck } from 'lucide-react';
+import { Mail, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { PageMeta } from '@/components/common';
 import { PageShell } from '@/components/layout';
@@ -19,7 +19,7 @@ export function ContactPage() {
     <PageShell>
       <PageMeta
         title={`Contact Us — ${siteConfig.name}`}
-        description={`Reach ${siteConfig.name} on WhatsApp or via ${siteConfig.supportEmail}.`}
+        description={`Contact ${siteConfig.name} at ${siteConfig.location} on WhatsApp (${siteConfig.whatsappDisplay}), landline ${siteConfig.landlineDisplay}, or ${siteConfig.supportEmail}.`}
       />
 
       <div className="w-full space-y-8 px-4 py-8 sm:px-6 lg:px-10 xl:px-12">
@@ -35,7 +35,7 @@ export function ContactPage() {
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-3">
           <section className="flex flex-col justify-between gap-4 rounded-card-lg border border-border bg-surface p-6">
             <div className="space-y-2">
               <div className="inline-flex size-12 items-center justify-center rounded-pill bg-surface-raised text-lime">
@@ -47,6 +47,9 @@ export function ContactPage() {
               <p className="text-body text-text-secondary">
                 Fastest way to check real-time pricing, inspection photos, trade-in quotes, or UAE &amp; GCC delivery timelines.
               </p>
+              <p className="pt-1 text-base font-semibold text-lime">
+                {siteConfig.whatsappDisplay}
+              </p>
             </div>
             <Button
               type="button"
@@ -57,7 +60,7 @@ export function ContactPage() {
                   showToast({
                     title: 'Demo Mode Active',
                     description:
-                      'WhatsApp dispatch is disabled on this public preview.',
+                      'WhatsApp dispatch is disabled on this preview.',
                     variant: 'info',
                   });
                 }
@@ -65,6 +68,29 @@ export function ContactPage() {
             >
               <MessageCircle aria-hidden="true" />
               Message on WhatsApp
+            </Button>
+          </section>
+
+          <section className="flex flex-col justify-between gap-4 rounded-card-lg border border-border bg-surface p-6">
+            <div className="space-y-2">
+              <div className="inline-flex size-12 items-center justify-center rounded-pill bg-surface-raised text-lime">
+                <Phone className="size-6" aria-hidden="true" />
+              </div>
+              <h2 className="text-h3 font-semibold text-text-primary">
+                Office Landline
+              </h2>
+              <p className="text-body text-text-secondary">
+                Speak directly with our Dubai trading desk during business hours for stock checks and order coordination.
+              </p>
+              <p className="pt-1 text-base font-semibold text-lime">
+                {siteConfig.landlineDisplay}
+              </p>
+            </div>
+            <Button asChild variant="outline" size="lg">
+              <a href={`tel:${siteConfig.landlineTel}`}>
+                <Phone aria-hidden="true" />
+                Call {siteConfig.landlineDisplay}
+              </a>
             </Button>
           </section>
 
@@ -79,21 +105,37 @@ export function ContactPage() {
               <p className="text-body text-text-secondary">
                 For formal UAE &amp; GCC quotations, studio procurement lists, or custom sourcing inquiries, write directly to our team.
               </p>
-              <p className="pt-1 text-base font-semibold text-lime">
+              <p className="pt-1 break-all text-base font-semibold text-lime">
                 {siteConfig.supportEmail}
               </p>
             </div>
             <Button asChild variant="outline" size="lg">
-              <a href={`mailto:${siteConfig.supportEmail}`}>Send Email</a>
+              <a href={`mailto:${siteConfig.supportEmail}`}>
+                <Mail aria-hidden="true" />
+                Send Email
+              </a>
             </Button>
           </section>
         </div>
 
-        <div className="flex items-start gap-3 rounded-card border border-border bg-surface p-5 text-caption text-text-secondary">
-          <ShieldCheck className="mt-0.5 size-5 shrink-0 text-lime" aria-hidden="true" />
-          <p>
-            Office location: {siteConfig.location}. Trading desk hours: Monday to Saturday, 10:00 AM – 8:00 PM GST. Include the model name and quantity for the fastest quote response.
-          </p>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="flex items-start gap-3 rounded-card border border-border bg-surface p-5 text-caption text-text-secondary">
+            <MapPin className="mt-0.5 size-5 shrink-0 text-lime" aria-hidden="true" />
+            <div className="space-y-0.5">
+              <p className="font-semibold text-text-primary">Dubai Office Address</p>
+              <p>{siteConfig.location}</p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3 rounded-card border border-border bg-surface p-5 text-caption text-text-secondary">
+            <ShieldCheck className="mt-0.5 size-5 shrink-0 text-lime" aria-hidden="true" />
+            <div className="space-y-0.5">
+              <p className="font-semibold text-text-primary">Trading Desk Hours</p>
+              <p>
+                Monday to Saturday, 10:00 AM – 8:00 PM GST. Include the model name and quantity for the fastest quote response.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </PageShell>

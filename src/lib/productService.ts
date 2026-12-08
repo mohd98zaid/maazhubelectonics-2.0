@@ -16,6 +16,18 @@ function emitProductsUpdated(): void {
   }
 }
 
+function isSafeImageUrl(value: unknown): value is string {
+  if (typeof value !== 'string') return false;
+  const trimmed = value.trim();
+  return (
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('./') ||
+    trimmed.startsWith('/') ||
+    trimmed.startsWith('data:image/')
+  );
+}
+
 function isValidProduct(candidate: unknown): candidate is Product {
   if (!candidate || typeof candidate !== 'object') return false;
   const item = candidate as Partial<Product>;
@@ -31,6 +43,7 @@ function isValidProduct(candidate: unknown): candidate is Product {
     typeof item.shortSpecs === 'string' &&
     typeof item.description === 'string' &&
     Array.isArray(item.images) &&
+    item.images.every(isSafeImageUrl) &&
     typeof item.stockStatus === 'string' &&
     (STOCK_STATUSES as readonly string[]).includes(item.stockStatus) &&
     Array.isArray(item.tags) &&
@@ -56,8 +69,14 @@ function readSellerProductsFromStorage(): Product[] {
 function writeSellerProductsToStorage(products: Product[]): void {
   if (typeof window === 'undefined') return;
   const sanitized = products.map(({ source: _source, ...rest }) => rest);
-  window.localStorage.setItem(SELLER_PRODUCTS_KEY, JSON.stringify(sanitized));
-  emitProductsUpdated();
+  try {
+    window.localStorage.setItem(SELLER_PRODUCTS_KEY, JSON.stringify(sanitized));
+    emitProductsUpdated();
+  } catch {
+    throw new Error(
+      'Browser storage limit reached. Export your catalog JSON and remove unused custom images.',
+    );
+  }
 }
 
 function readDeletedBaseIds(): string[] {
@@ -76,8 +95,12 @@ function readDeletedBaseIds(): string[] {
 
 function writeDeletedBaseIds(ids: string[]): void {
   if (typeof window === 'undefined') return;
-  window.localStorage.setItem(DELETED_BASE_IDS_KEY, JSON.stringify(ids));
-  emitProductsUpdated();
+  try {
+    window.localStorage.setItem(DELETED_BASE_IDS_KEY, JSON.stringify(ids));
+    emitProductsUpdated();
+  } catch {
+    throw new Error('Could not update deleted product list in browser storage.');
+  }
 }
 
 export function getBaseProducts(): Product[] {
@@ -249,7 +272,10 @@ export function importCatalogJson(rawJson: string): {
 
     writeSellerProductsToStorage(Array.from(sellerMap.values()));
     return { importedCount };
-  } catch {
+  } catch (err) {
+    if (err instanceof Error && err.message.includes('Browser storage')) {
+      return { importedCount: 0, error: err.message };
+    }
     return { importedCount: 0, error: 'Invalid JSON file format.' };
   }
 }

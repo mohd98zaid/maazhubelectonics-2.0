@@ -96,6 +96,8 @@ export function AdminPage() {
   });
   const [passcodeInput, setPasscodeInput] = useState('');
   const [passcodeError, setPasscodeError] = useState('');
+  const [failedAttempts, setFailedAttempts] = useState(0);
+  const [lockedUntil, setLockedUntil] = useState<number | null>(null);
 
   const [formMode, setFormMode] = useState<'basic' | 'all'>('all');
   const [catalogScope, setCatalogScope] = useState<'seller' | 'all'>('all');
@@ -109,13 +111,30 @@ export function AdminPage() {
 
   const handleLogin = (event: FormEvent) => {
     event.preventDefault();
+    const now = Date.now();
+    if (lockedUntil && now < lockedUntil) {
+      const waitSec = Math.ceil((lockedUntil - now) / 1000);
+      setPasscodeError(`Too many attempts. Try again in ${waitSec}s.`);
+      return;
+    }
+
     if (passcodeInput === ADMIN_PASSCODE) {
       setUnlocked(true);
+      setFailedAttempts(0);
+      setLockedUntil(null);
       setPasscodeError('');
       setPasscodeInput('');
       window.sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
     } else {
-      setPasscodeError('Incorrect admin passcode.');
+      const nextAttempts = failedAttempts + 1;
+      setFailedAttempts(nextAttempts);
+      if (nextAttempts >= 5) {
+        setLockedUntil(now + 30_000);
+        setFailedAttempts(0);
+        setPasscodeError('Too many failed attempts. Locked for 30 seconds.');
+      } else {
+        setPasscodeError('Incorrect admin passcode.');
+      }
     }
   };
 
@@ -208,22 +227,32 @@ export function AdminPage() {
         .filter(Boolean),
     };
 
-    if (editingId) {
-      updateSellerProduct(editingId, payload);
+    try {
+      if (editingId) {
+        updateSellerProduct(editingId, payload);
+        showToast({
+          title: 'Product updated',
+          description: `${payload.name} updated in catalog.`,
+        });
+      } else {
+        saveSellerProduct(payload);
+        showToast({
+          title: 'Product added',
+          description: `${payload.name} added to live catalog (${PRICE_ON_REQUEST_LABEL}).`,
+        });
+      }
+      setEditingId(null);
+      setForm(INITIAL_FORM);
+    } catch (err) {
       showToast({
-        title: 'Product updated',
-        description: `${payload.name} updated in catalog.`,
-      });
-    } else {
-      saveSellerProduct(payload);
-      showToast({
-        title: 'Product added',
-        description: `${payload.name} added to live catalog (${PRICE_ON_REQUEST_LABEL}).`,
+        title: 'Save failed',
+        description:
+          err instanceof Error
+            ? err.message
+            : 'Could not save product to browser storage.',
+        variant: 'error',
       });
     }
-
-    setEditingId(null);
-    setForm(INITIAL_FORM);
   };
 
   const startEdit = (product: Product) => {
@@ -243,16 +272,25 @@ export function AdminPage() {
   };
 
   const handleDelete = (product: Product) => {
-    deleteSellerProduct(product.id);
-    if (editingId === product.id) {
-      setEditingId(null);
-      setForm(INITIAL_FORM);
+    try {
+      deleteSellerProduct(product.id);
+      if (editingId === product.id) {
+        setEditingId(null);
+        setForm(INITIAL_FORM);
+      }
+      showToast({
+        title: 'Product deleted',
+        description: `${product.name} removed from seller catalog.`,
+        variant: 'info',
+      });
+    } catch (err) {
+      showToast({
+        title: 'Delete failed',
+        description:
+          err instanceof Error ? err.message : 'Could not update catalog.',
+        variant: 'error',
+      });
     }
-    showToast({
-      title: 'Product deleted',
-      description: `${product.name} removed from seller catalog.`,
-      variant: 'info',
-    });
   };
 
   const handleExport = () => {
@@ -310,7 +348,7 @@ export function AdminPage() {
       />
 
       <div className="w-full space-y-6 px-4 py-6 sm:px-6 md:py-8 lg:px-10 xl:px-12">
-        {isDefaultAdminPasscode ? (
+        {unlocked && isDefaultAdminPasscode ? (
           <div
             role="alert"
             className="flex items-start gap-3 rounded-card border border-danger/50 bg-danger/10 p-4 text-sm text-text-primary"
@@ -318,10 +356,10 @@ export function AdminPage() {
             <AlertTriangle className="mt-0.5 size-5 shrink-0 text-danger" aria-hidden="true" />
             <div>
               <p className="font-semibold text-danger">
-                Default Admin Passcode Active (&ldquo;changeme&rdquo;)
+                Default Admin Passcode Active
               </p>
               <p className="text-caption text-text-secondary">
-                Set <code className="text-text-primary">VITE_ADMIN_PASSCODE</code> in Vercel or <code className="text-text-primary">.env</code> before deploying to production.
+                Set <code className="text-text-primary">VITE_ADMIN_PASSCODE</code> in Netlify/Vercel or <code className="text-text-primary">.env</code> before public production use. Note: catalog edits stay in browser <code className="text-text-primary">localStorage</code> until exported.
               </p>
             </div>
           </div>

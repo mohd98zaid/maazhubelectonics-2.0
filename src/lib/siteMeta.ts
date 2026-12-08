@@ -10,5 +10,11 @@ export const siteMeta = {
   keywords:
     'Maaz Hub Electronics Trading LLC, Dubai camera shop, UAE cameras and lenses, GCC electronics trading, DJI Osmo Pocket 4 UAE, Sony Alpha 7 IV Dubai, SIGMA 24-70mm Art Dubai, Canon EOS R50 V UAE, Insta360 X6 Dubai, Fujifilm Instax UAE, Nikon Z6 III Dubai, GoPro Max2 UAE, RODE microphones Dubai, Xbox Elite controller UAE, price on request, product on demand',
   supportEmail: 'support@maazhubelectonics.com',
-  location: 'Dubai, UAE',
+  whatsappNumber: '971556347555',
+  whatsappDisplay: '+971 55 634 7555',
+  landlineTel: '+97145538510',
+  landlineDisplay: '(04) 553 8510',
+  streetAddress: 'Al Ain Ahlia Insurance Building, Office 403, Deira',
+  location: 'Al Ain Ahlia Insurance Building, Office 403, Deira, Dubai, UAE',
+  shortLocation: 'Deira, Dubai, UAE',
 } as const;

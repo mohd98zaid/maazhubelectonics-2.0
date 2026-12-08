@@ -30,15 +30,38 @@ export function Footer({ className }: FooterProps) {
             <p className="text-caption text-text-secondary">
               UAE &amp; GCC electronics trading in cameras, lenses, gaming consoles, and accessories. Price on request &amp; product on demand.
             </p>
-            <p className="text-caption">
-              Email:{' '}
-              <a
-                href={`mailto:${siteConfig.supportEmail}`}
-                className="text-text-primary underline-offset-4 hover:text-lime hover:underline"
-              >
-                {siteConfig.supportEmail}
-              </a>
-            </p>
+            <div className="space-y-1 text-caption">
+              <p>
+                WhatsApp:{' '}
+                <a
+                  href={`https://wa.me/${siteConfig.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-text-primary underline-offset-4 hover:text-lime hover:underline"
+                >
+                  {siteConfig.whatsappDisplay}
+                </a>
+              </p>
+              <p>
+                Landline:{' '}
+                <a
+                  href={`tel:${siteConfig.landlineTel}`}
+                  className="text-text-primary underline-offset-4 hover:text-lime hover:underline"
+                >
+                  {siteConfig.landlineDisplay}
+                </a>
+              </p>
+              <p>
+                Email:{' '}
+                <a
+                  href={`mailto:${siteConfig.supportEmail}`}
+                  className="text-text-primary underline-offset-4 hover:text-lime hover:underline"
+                >
+                  {siteConfig.supportEmail}
+                </a>
+              </p>
+              <p className="pt-0.5 text-text-muted">{siteConfig.location}</p>
+            </div>
           </div>
 
           {siteConfig.footerGroups.map((group) => (

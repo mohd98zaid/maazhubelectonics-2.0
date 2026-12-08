@@ -92,7 +92,18 @@ function ProductDetailView({ id }: { id?: string }) {
           brand: { '@type': 'Brand', name: product.brand },
           category: product.category,
           description: product.description,
-          image: product.images,
+          image: (() => {
+            const safeUrls = product.images
+              .filter((img) => !img.startsWith('data:'))
+              .map((img) =>
+                img.startsWith('./')
+                  ? `${siteConfig.siteUrl}/${img.slice(2)}`
+                  : img.startsWith('/')
+                    ? `${siteConfig.siteUrl}${img}`
+                    : img,
+              );
+            return safeUrls.length > 0 ? safeUrls : [`${siteConfig.siteUrl}/favicon.jpg`];
+          })(),
           aggregateRating: {
             '@type': 'AggregateRating',
             ratingValue: product.rating.toFixed(1),

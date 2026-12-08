@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { BrandLogo } from '@/components/common';
@@ -23,6 +23,30 @@ export function Navbar({ className }: NavbarProps) {
   const { products } = useCatalog();
   const navigate = useNavigate();
   const location = useLocation();
+  const searchContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!searchOpen) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        searchContainerRef.current &&
+        !searchContainerRef.current.contains(event.target as Node)
+      ) {
+        setSearchOpen(false);
+      }
+    };
+    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSearchOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [searchOpen]);
 
   const instantTopResults = useMemo(() => {
     const trimmed = searchValue.trim();
@@ -85,7 +109,10 @@ export function Navbar({ className }: NavbarProps) {
           })}
         </nav>
 
-        <div className="relative flex shrink-0 items-center gap-2">
+        <div
+          ref={searchContainerRef}
+          className="relative flex shrink-0 items-center gap-2"
+        >
           {searchOpen ? (
             <form
               onSubmit={handleSearchSubmit}
