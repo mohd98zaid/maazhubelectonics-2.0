@@ -265,9 +265,9 @@ export const BUYING_GUIDES: readonly BuyingGuideArticle[] = [
         heading: '1. Submit Model & Quantity via WhatsApp or Email',
         headingAr: '1. إرسال الموديل والكمية عبر واتساب أو البريد',
         body:
-          'Share exact model names, mounts, and delivery city via WhatsApp (+971 55 634 7555), phone (04) 553 8510, or info@maazhubelectonics.com.',
+          'Share exact model names, mounts, and delivery city via WhatsApp (+971 55 634 7555), phone (04) 553 8510, or info@maazhubelectronics.com.',
         bodyAr:
-          'أرسل أسماء الموديلات والكميات ومدينة التسليم عبر واتساب (+971 55 634 7555) أو الهاتف (04) 553 8510 أو البريد info@maazhubelectonics.com.',
+          'أرسل أسماء الموديلات والكميات ومدينة التسليم عبر واتساب (+971 55 634 7555) أو الهاتف (04) 553 8510 أو البريد info@maazhubelectronics.com.',
       },
       {
         heading: '2. Serial Verification & Dispatch Timing',

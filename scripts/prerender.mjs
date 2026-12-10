@@ -208,7 +208,7 @@ async function run() {
     '  RewriteCond %{HTTP_HOST} !^127\\.0\\.0\\.1 [NC]',
     '  RewriteCond %{HTTPS} !=on [OR]',
     '  RewriteCond %{HTTP_HOST} ^www\\. [NC]',
-    '  RewriteRule ^ https://maazhubelectonics.com%{REQUEST_URI} [R=301,L]',
+    '  RewriteRule ^ https://maazhubelectronics.com%{REQUEST_URI} [R=301,L]',
     '',
     '  # Legacy product ID 301 redirects',
     ...Object.entries(seoBuildContext.legacyProductMap).flatMap(([id, slug]) =>

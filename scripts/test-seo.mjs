@@ -114,7 +114,7 @@ async function runTests() {
     // Indexable English pages -> HTTP 200 + real SSR HTML content (no loading skeletons, Arabic hidden while disabled)
     const homeResInit = await expectHttp('/', 200, [
       /<h1[^>]*>/i,
-      /<link rel="canonical" href="https:\/\/maazhubelectonics\.com\/"/i,
+      /<link rel="canonical" href="https:\/\/maazhubelectronics\.com\/"/i,
       /\/products\/sony-alpha-7-iv/,
     ]);
     if (homeResInit?.text.includes('aria-label="Loading products"')) {
@@ -135,7 +135,7 @@ async function runTests() {
     await expectHttp('/products/sony-alpha-7-iv', 200, [
       /<title>Sony Alpha 7 IV.* \| Maaz Hub<\/title>/i,
       /Sony Alpha 7 IV Full-Frame Mirrorless Camera/i,
-      /<link rel="canonical" href="https:\/\/maazhubelectonics\.com\/products\/sony-alpha-7-iv"/i,
+      /<link rel="canonical" href="https:\/\/maazhubelectronics\.com\/products\/sony-alpha-7-iv"/i,
     ]);
     await expectHttp('/brands/sony', 200, [/Sony Equipment in Dubai/i]);
     await expectHttp('/categories/cameras', 200, [/Cameras in Dubai/i]);
@@ -199,23 +199,23 @@ async function runTests() {
 
     // Sitemap & robots.txt
     const sitemapRes = await expectHttp('/sitemap.xml', 200, [
-      /https:\/\/maazhubelectonics\.com\/products\/sony-alpha-7-iv/,
+      /https:\/\/maazhubelectronics\.com\/products\/sony-alpha-7-iv/,
     ]);
     if (sitemapRes) {
-      if (/https:\/\/maazhubelectonics\.com\/ar\b/.test(sitemapRes.text)) {
+      if (/https:\/\/maazhubelectronics\.com\/ar\b/.test(sitemapRes.text)) {
         failures.push('/sitemap.xml: expected zero /ar URLs while Arabic is hidden');
       } else {
         passed += 1;
       }
       const locs = [...sitemapRes.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
       for (const loc of locs) {
-        const p = loc.replace('https://maazhubelectonics.com', '') || '/';
+        const p = loc.replace('https://maazhubelectronics.com', '') || '/';
         await expectHttp(p, 200);
       }
     }
 
     await expectHttp('/robots.txt', 200, [
-      /Sitemap: https:\/\/maazhubelectonics\.com\/sitemap\.xml/,
+      /Sitemap: https:\/\/maazhubelectronics\.com\/sitemap\.xml/,
     ]);
 
     // Verify internal anchor links extracted from key pages resolve without 404

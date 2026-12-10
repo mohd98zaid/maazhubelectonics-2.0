@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
-const SITE_ORIGIN = 'https://maazhubelectonics.com';
+const SITE_ORIGIN = 'https://maazhubelectronics.com';
 
 function fail(errors) {
   console.error('\nSEO validation failed:');
@@ -196,7 +196,7 @@ for (const filePath of htmlFiles) {
 
 // 4. Validate robots.txt & Netlify _redirects
 const robotsTxt = fs.readFileSync(path.join(DIST_DIR, 'robots.txt'), 'utf-8');
-if (!robotsTxt.includes('Sitemap: https://maazhubelectonics.com/sitemap.xml')) {
+if (!robotsTxt.includes('Sitemap: https://maazhubelectronics.com/sitemap.xml')) {
   errors.push('dist/robots.txt missing canonical Sitemap directive');
 }
 const redirectsPath = path.join(DIST_DIR, '_redirects');

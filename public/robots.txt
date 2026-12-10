@@ -21,5 +21,5 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-# Directory for LLMs: https://maazhubelectonics.com/llms.txt
-Sitemap: https://maazhubelectonics.com/sitemap.xml
+# Directory for LLMs: https://maazhubelectronics.com/llms.txt
+Sitemap: https://maazhubelectronics.com/sitemap.xml
