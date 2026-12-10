@@ -5,7 +5,7 @@ import { PageShell } from '@/components/layout';
 import { Badge } from '@/components/ui/badge';
 import { BUYING_GUIDES } from '@/data/guides';
 import { AR_STRINGS } from '@/lib/i18n/ar';
-import { buildStaticPageMeta, isArabicPathname } from '@/lib/seo';
+import { buildHubListJsonLd, buildStaticPageMeta, isArabicPathname } from '@/lib/seo';
 
 /**
  * Hub page listing all UAE & GCC camera, lens, and procurement guides (/guides and /ar/guides).
@@ -28,7 +28,23 @@ export function GuidesPage() {
 
   return (
     <PageShell>
-      <PageMeta meta={meta} title={meta.title} />
+      <PageMeta
+        meta={meta}
+        title={meta.title}
+        jsonLd={buildHubListJsonLd({
+          name: isArabic ? 'أدلة شراء الكاميرات' : 'UAE & GCC Camera & Lens Buying Guides',
+          description: meta.description,
+          path: `${pfx}/guides`,
+          breadcrumbs: [
+            { name: isArabic ? AR_STRINGS.nav.home : 'Home', path: pfx || '/' },
+            { name: isArabic ? AR_STRINGS.nav.guides : 'Buying Guides', path: `${pfx}/guides` },
+          ],
+          items: BUYING_GUIDES.map((guide) => ({
+            name: isArabic ? guide.titleAr : guide.title,
+            path: `${pfx}/guides/${guide.slug}`,
+          })),
+        })}
+      />
 
       <div className="w-full space-y-8 px-4 py-6 sm:px-6 md:py-10 lg:px-10 xl:px-12">
         <nav
@@ -49,7 +65,7 @@ export function GuidesPage() {
             <BookOpen aria-hidden="true" />
             {isArabic ? 'أدلة ومقارنات عملية' : 'UAE & GCC Equipment Guides'}
           </Badge>
-          <h1 className="text-h1 font-bold text-text-primary">
+          <h1 className="text-h1 font-bold text-text-primary sm:text-display">
             {isArabic
               ? 'أدلة شراء ومقارنة الكاميرات في الإمارات'
               : 'Camera, Lens & Trading Buying Guides'}

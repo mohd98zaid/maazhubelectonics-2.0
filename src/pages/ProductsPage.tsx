@@ -14,7 +14,6 @@ import {
   MobileFilterSheet,
   PageMeta,
   ProductCard,
-  ProductGridSkeleton,
   QuickViewDialog,
 } from '@/components/common';
 import { PageShell } from '@/components/layout';
@@ -83,7 +82,7 @@ function parseCsvList<T extends string>(
  * All products show "Price on request" and include Quick View multi-image slider.
  */
 export function ProductsPage() {
-  const { products, isLoading } = useCatalog();
+  const { products } = useCatalog();
   const { showToast } = useToast();
   const { pathname } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -217,10 +216,10 @@ export function ProductsPage() {
     path: `${pfx}/products`,
     title: isArabic
       ? `المنتجات - ${AR_STRINGS.brandName}`
-      : `Products - ${siteConfig.name}`,
+      : 'Cameras, Lenses & Gaming Catalog Dubai | Maaz Hub',
     description: isArabic
       ? `تصفح الكاميرات والعدسات وأجهزة الألعاب والإكسسوارات المتوفرة في دبي والإمارات بالتسعير عند الطلب.`
-      : `Browse verified cameras, lenses, consoles, and accessories at ${siteConfig.name} across Dubai, UAE & GCC. ${PRICE_ON_REQUEST_LABEL}.`,
+      : `Browse 31+ inspected cameras, cinema lenses, mics, gimbals & gaming gear in Deira, Dubai. Request UAE & GCC WhatsApp quotes or custom sourcing.`,
     noIndex: hasFilterParams,
     isArabic,
   });
@@ -266,7 +265,7 @@ export function ProductsPage() {
 
           <div className="flex items-center gap-3">
             <span className="h-7 w-1 rounded-pill bg-lime" aria-hidden="true" />
-            <h1 className="text-h1 font-bold text-text-primary">
+            <h1 className="text-h1 font-bold text-text-primary sm:text-display">
               {isArabic ? 'كتالوج المنتجات' : 'Product Catalog'}
             </h1>
           </div>
@@ -356,7 +355,7 @@ export function ProductsPage() {
                 <SelectTrigger
                   id="products-sort"
                   aria-label={isArabic ? 'ترتيب المنتجات' : 'Sort products'}
-                  className="min-h-11 w-44 rounded-pill border-border bg-surface text-text-primary sm:min-h-10"
+                  className="h-11 w-44 rounded-pill border-border bg-surface text-text-primary"
                 >
                   <SelectValue />
                 </SelectTrigger>
@@ -412,9 +411,7 @@ export function ProductsPage() {
               ) : null}
             </div>
 
-            {isLoading ? (
-              <ProductGridSkeleton count={8} />
-            ) : paginatedProducts.length === 0 ? (
+            {paginatedProducts.length === 0 ? (
               <EmptyState
                 icon={<PackageSearch className="size-7" aria-hidden="true" />}
                 title={
@@ -455,10 +452,11 @@ export function ProductsPage() {
               />
             ) : (
               <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-                {paginatedProducts.map((product) => (
+                {paginatedProducts.map((product, index) => (
                   <ProductCard
                     key={product.id}
                     product={product}
+                    priority={index === 0}
                     showQuickView
                     onQuickView={setQuickViewProduct}
                   />
@@ -572,6 +570,21 @@ export function ProductsPage() {
                 </PaginationContent>
               </Pagination>
             ) : null}
+            <section
+              aria-label={isArabic ? 'معلومات الشراء والضمان' : 'UAE & GCC Catalog Procurement Guide'}
+              className="rounded-card-lg border border-border bg-surface p-5 text-caption leading-relaxed text-text-secondary"
+            >
+              <h2 className="mb-1.5 text-base font-semibold text-text-primary">
+                {isArabic
+                  ? 'التسعير والشحن في الإمارات ودول الخليج'
+                  : 'UAE & GCC Equipment Sourcing, Verification & Dispatch'}
+              </h2>
+              <p>
+                {isArabic
+                  ? `جميع المنتجات المعروضة في كتالوج ${AR_STRINGS.brandName} بديرة دبي خاضعة للفحص الوظيفي والتحقق من الرقم التسلسلي وتتوفر بنظام ${AR_STRINGS.labels.priceOnRequest} مع الشحن داخل جميع إمارات الدولة ودول مجلس التعاون الخليجي.`
+                  : `Every camera body, lens, microphone, gimbal, and gaming console listed in this Dubai catalog is verified at our Deira trading desk (Office 403, Al Ain Ahlia Insurance Building) and quoted on a transparent ${PRICE_ON_REQUEST_LABEL} basis. Enjoy same-day Dubai courier options, Emirates-wide delivery, insured GCC dispatch to Saudi Arabia, Qatar, Kuwait, Oman, and Bahrain, plus our 7-day inspection coverage.`}
+              </p>
+            </section>
           </div>
         </div>
       </div>

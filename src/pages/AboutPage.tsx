@@ -16,7 +16,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { SELLER_PROFILE, SELLER_REVIEWS } from '@/data/sellerProfile';
 import { AR_STRINGS } from '@/lib/i18n/ar';
-import { buildStaticPageMeta, isArabicPathname } from '@/lib/seo';
+import { buildAboutJsonLd, buildStaticPageMeta, isArabicPathname } from '@/lib/seo';
 import {
   PRICE_ON_REQUEST_LABEL,
   PRODUCT_ON_DEMAND_LABEL,
@@ -67,16 +67,20 @@ export function AboutPage() {
     path: `${pfx}/about`,
     title: isArabic
       ? `من نحن - ${AR_STRINGS.brandName}`
-      : `About Us - ${siteConfig.name}`,
+      : 'About Us (Est. 2013 Dubai Supplier) | Maaz Hub',
     description: isArabic
       ? `تعرف على ${AR_STRINGS.brandName} (منذ 2013) في ديرة دبي لتوريد الكاميرات والعدسات ومعدات الألعاب في الإمارات والخليج.`
-      : `Learn about ${siteConfig.name} (Est. ${siteConfig.establishedYear}) in Deira, Dubai - UAE & GCC electronics trading with 13+ years of experience.`,
+      : `Maaz Hub Electronics Trading LLC (since 2013, Deira Dubai): 13+ years supplying verified cameras, lenses & gaming gear across UAE & GCC.`,
     isArabic,
   });
 
   return (
     <PageShell>
-      <PageMeta meta={aboutMeta} title={aboutMeta.title} />
+      <PageMeta
+        meta={aboutMeta}
+        title={aboutMeta.title}
+        jsonLd={buildAboutJsonLd(`${pfx}/about`)}
+      />
 
       <div className="w-full space-y-10 px-4 py-8 sm:px-6 lg:px-10 xl:px-12">
         <section className="space-y-4 rounded-card-lg border border-border bg-surface p-6 sm:p-8">
@@ -97,7 +101,7 @@ export function AboutPage() {
           </div>
           <div className="flex items-center gap-3">
             <span className="h-7 w-1 rounded-pill bg-lime" aria-hidden="true" />
-            <h1 className="text-h1 font-bold text-text-primary">
+            <h1 className="text-h1 font-bold text-text-primary sm:text-display">
               {isArabic ? `من نحن - ${AR_STRINGS.brandName}` : `About ${siteConfig.name}`}
             </h1>
           </div>
@@ -187,7 +191,7 @@ export function AboutPage() {
               </p>
             </div>
             <div className="col-span-2 rounded-card border border-border bg-surface-raised p-4 lg:col-span-1">
-              <p className="text-h3 font-bold text-lime">
+              <p className="text-h2 font-bold text-lime">
                 {isArabic ? SELLER_PROFILE.partnerSinceAr : SELLER_PROFILE.partnerSince}
               </p>
               <p className="mt-1 text-caption text-text-secondary">

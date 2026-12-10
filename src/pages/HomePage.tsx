@@ -8,7 +8,6 @@ import {
   Globe2,
   MessageCircle,
   ShieldCheck,
-  Sparkles,
   Star,
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
@@ -18,7 +17,6 @@ import {
   HeroPromoSlot,
   PageMeta,
   ProductCard,
-  ProductGridSkeleton,
   QuickViewDialog,
   type HeroShowcaseItem,
 } from '@/components/common';
@@ -95,7 +93,7 @@ const PARTNER_GROUPS_AR = [
  * with About Us section, Featured Catalog ("Price on request"), and Wholesale Quote Request.
  */
 export function HomePage() {
-  const { products, isLoading } = useCatalog();
+  const { products } = useCatalog();
   const { showToast } = useToast();
   const { pathname } = useLocation();
   const isArabic = isArabicPathname(pathname);
@@ -258,89 +256,19 @@ export function HomePage() {
       />
 
       <div className="w-full space-y-14 px-4 py-6 sm:px-6 md:py-10 lg:px-10 xl:px-12">
-        {/* Mobile Hero (< md) - Single Navbar search handles search cleanly */}
+        {/* Responsive Unified Hero Showcase (1 H1 across mobile & desktop) */}
         <section
-          className="space-y-4 md:hidden"
-          aria-label={isArabic ? 'نظرة عامة على الشركة' : 'Featured company overview'}
-        >
-          <div className="rounded-card-lg border border-border bg-surface p-5">
-            <div className="space-y-3">
-              <Badge>
-                <Sparkles aria-hidden="true" />
-                {isArabic ? 'تجارة الإمارات والخليج' : 'UAE & GCC Trading'}
-              </Badge>
-              <h1 className="text-h2 font-bold leading-tight text-text-primary">
-                {isArabic
-                  ? 'كاميرات، عدسات ومعدات ألعاب في دبي والخليج.'
-                  : 'Cameras, Optics & Gaming Hardware.'}
-              </h1>
-              <p className="text-caption leading-relaxed text-text-secondary">
-                {isArabic
-                  ? `${AR_STRINGS.brandName} توفر أجهزة تصوير وألعاب مفحوصة في الإمارات والخليج.`
-                  : `${siteConfig.name} supplies inspected imaging and gaming gear.`}{' '}
-                <strong className="text-lime">
-                  {isArabic ? AR_STRINGS.labels.priceOnRequest : PRICE_ON_REQUEST_LABEL}
-                </strong>{' '}
-                &middot;{' '}
-                <strong className="text-text-primary">
-                  {isArabic ? AR_STRINGS.labels.productOnDemand : PRODUCT_ON_DEMAND_LABEL}
-                </strong>
-                .
-              </p>
-              <div className="grid grid-cols-2 gap-2.5 pt-1">
-                <Button
-                  asChild
-                  size="sm"
-                  className="h-11 w-full px-3 text-xs sm:text-sm"
-                >
-                  <Link to={`${pfx}/products`}>
-                    {isArabic ? AR_STRINGS.labels.exploreCatalog : 'Explore Catalog'}
-                    <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
-                  </Link>
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  className="h-11 w-full px-3 text-xs sm:text-sm"
-                  onClick={() => {
-                    const el = document.getElementById('quote-request');
-                    el?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                >
-                  {isArabic ? 'اطلب عرض سعر' : 'Request Quote'}
-                </Button>
-              </div>
-            </div>
-
-            {heroItems.length > 0 ? (
-              <div className="mt-4">
-                <HeroProductShowcase
-                  items={heroItems}
-                  activeIndex={heroRotation.index}
-                  prevIndex={heroRotation.prevIndex}
-                  turnTick={heroRotation.tick}
-                  onSelectIndex={selectHeroIndex}
-                  onPauseChange={setHeroPaused}
-                />
-              </div>
-            ) : null}
-          </div>
-        </section>
-
-        {/* Desktop Split Hero (>= md) */}
-        <section
-          className="hidden gap-5 md:grid md:grid-cols-12"
+          className="grid grid-cols-1 gap-5 md:grid-cols-12"
           aria-label={isArabic ? 'العرض الرئيسي' : 'Hero showcase'}
         >
-          <div className="relative flex flex-col justify-between overflow-hidden rounded-card-lg border border-border bg-surface p-8 md:col-span-8 lg:flex-row lg:items-center lg:gap-8">
-            <div className="z-10 max-w-xl space-y-4">
-              <Badge>
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-card-lg border border-border bg-surface p-5 sm:p-8 md:col-span-8 lg:flex-row lg:items-center lg:gap-8">
+            <div className="z-10 max-w-xl space-y-3 sm:space-y-4">
+              <Badge className="animate-hero-reveal">
                 <Globe2 aria-hidden="true" />
                 {isArabic ? 'دبي · الإمارات ودول الخليج' : 'DUBAI \u00b7 UAE & GCC'}
               </Badge>
 
-              <h1 className="text-display font-bold tracking-tight text-text-primary">
+              <h1 className="animate-hero-reveal animate-hero-delay-1 text-h1 font-bold leading-tight tracking-tight text-text-primary sm:text-display">
                 {isArabic ? (
                   <>
                     تجارة الكاميرات والإلكترونيات،{' '}
@@ -354,27 +282,55 @@ export function HomePage() {
                 )}
               </h1>
 
-              <p className="text-body leading-relaxed text-text-secondary">
+              <p className="animate-hero-reveal animate-hero-delay-1 text-body leading-relaxed text-text-secondary">
                 {isArabic
-                  ? `توفر ${AR_STRINGS.brandName} كاميرات ميرورليس مفحوصة ومعدات سينما وعدسات وأجهزة ألعاب وإكسسوارات في الإمارات والخليج بنظام ${AR_STRINGS.labels.priceOnRequest} و${AR_STRINGS.labels.productOnDemand}.`
-                  : `${siteConfig.name} supplies verified mirrorless cameras, cinema rigs, lenses, consoles, and accessories across the UAE and GCC. ${PRICE_ON_REQUEST_LABEL} & ${PRODUCT_ON_DEMAND_LABEL.toLowerCase()}.`}
+                  ? `توفر ${AR_STRINGS.brandName} كاميرات ميرورليس مفحوصة ومعدات سينما وعدسات وأجهزة ألعاب وإكسسوارات في الإمارات والخليج بنظام `
+                  : `${siteConfig.name} supplies verified mirrorless cameras, cinema rigs, lenses, consoles, and accessories across the UAE and GCC. `}
+                <strong className="text-lime md:font-semibold">
+                  {isArabic ? AR_STRINGS.labels.priceOnRequest : PRICE_ON_REQUEST_LABEL}
+                </strong>{' '}
+                &middot;{' '}
+                <strong className="text-text-primary md:font-normal">
+                  {isArabic
+                    ? AR_STRINGS.labels.productOnDemand
+                    : PRODUCT_ON_DEMAND_LABEL.toLowerCase()}
+                </strong>
+                .
               </p>
 
-              <div className="flex flex-wrap gap-3 pt-1">
-                <Button asChild size="lg">
+              <div className="animate-hero-reveal animate-hero-delay-2 grid grid-cols-2 gap-2.5 pt-1 md:flex md:flex-wrap md:gap-3">
+                <Button
+                  asChild
+                  className="w-full px-2.5 text-sm md:w-auto md:px-5"
+                >
                   <Link to={`${pfx}/products`}>
                     {isArabic ? AR_STRINGS.labels.exploreCatalog : 'Explore Catalog'}
                     <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
                   </Link>
                 </Button>
-                <Button asChild variant="outline" size="lg">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full px-2.5 text-sm md:hidden"
+                  onClick={() => {
+                    const el = document.getElementById('quote-request');
+                    el?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                >
+                  {isArabic ? 'اطلب عرض سعر' : 'Request Quote'}
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="hidden md:inline-flex"
+                >
                   <Link to={`${pfx}/about`}>
                     {isArabic ? AR_STRINGS.nav.about : 'About Us'}
                   </Link>
                 </Button>
               </div>
 
-              <div className="flex flex-wrap gap-4 pt-3 text-caption text-text-secondary">
+              <div className="hidden flex-wrap gap-4 pt-3 text-caption text-text-secondary md:flex">
                 <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck className="size-4 text-lime" aria-hidden="true" />
                   {isArabic ? 'أجهزة مفحوصة ومضمونة' : 'Verified Hardware'}
@@ -391,7 +347,7 @@ export function HomePage() {
             </div>
 
             {heroItems.length > 0 ? (
-              <div className="mt-6 shrink-0 lg:mt-0">
+              <div className="mt-4 shrink-0 md:mt-6 lg:mt-0">
                 <HeroProductShowcase
                   items={heroItems}
                   activeIndex={heroRotation.index}
@@ -404,7 +360,7 @@ export function HomePage() {
             ) : null}
           </div>
 
-          <div className="grid grid-rows-2 gap-5 md:col-span-4">
+          <div className="hidden grid-rows-2 gap-5 md:col-span-4 md:grid">
             {slot1Current ? (
               <HeroPromoSlot
                 currentItem={slot1Current}
@@ -448,20 +404,17 @@ export function HomePage() {
             </Link>
           </div>
 
-          {isLoading ? (
-            <ProductGridSkeleton count={4} />
-          ) : (
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-              {featuredProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  showQuickView
-                  onQuickView={setQuickViewProduct}
-                />
-              ))}
-            </div>
-          )}
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {featuredProducts.map((product, index) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                priority={index === 0}
+                showQuickView
+                onQuickView={setQuickViewProduct}
+              />
+            ))}
+          </div>
         </section>
 
         {/* About Us Section */}
@@ -482,7 +435,7 @@ export function HomePage() {
               </div>
               <h2
                 id="about-home-heading"
-                className="text-h1 font-bold tracking-tight text-text-primary"
+                className="text-h2 font-bold tracking-tight text-text-primary"
               >
                 {isArabic ? AR_STRINGS.brandName : siteConfig.name}
               </h2>
@@ -537,7 +490,7 @@ export function HomePage() {
                   <span className="inline-block rounded-pill bg-lime px-2.5 py-0.5 text-[11px] font-bold text-on-lime">
                     {isArabic ? item.stepAr : item.step}
                   </span>
-                  <h3 className="mt-2 text-sm font-semibold text-text-primary">
+                  <h3 className="mt-2 text-base font-semibold text-text-primary">
                     {isArabic ? item.titleAr : item.title}
                   </h3>
                   <p className="mt-1 text-caption text-text-secondary">
@@ -563,47 +516,50 @@ export function HomePage() {
                     : `Rated ${SELLER_PROFILE.rating}/5 across ${SELLER_PROFILE.ratingsCount} Customer Ratings (${SELLER_PROFILE.reviewsCount} Reviews)`}
                 </h3>
               </div>
-              <Link
-                to={`${pfx}/about`}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-pill border border-border bg-surface-raised px-4 text-xs font-semibold text-lime transition-colors hover:border-lime"
+              <Button
+                asChild
+                variant="outline"
+                className="text-lime hover:border-lime hover:text-lime"
               >
-                <span>{isArabic ? 'عرض سجل التقييمات' : 'View Track Record'}</span>
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </Link>
+                <Link to={`${pfx}/about`}>
+                  <span>{isArabic ? 'عرض سجل التقييمات' : 'View Track Record'}</span>
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </Link>
+              </Button>
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-input border border-border bg-surface-raised p-3.5">
-                <p className="flex items-center gap-1.5 text-lg font-bold text-lime">
-                  <Star className="size-4 fill-rating text-rating" aria-hidden="true" />
+              <div className="rounded-card border border-border bg-surface-raised p-4">
+                <p className="flex items-center gap-1.5 text-h2 font-bold text-lime">
+                  <Star className="size-5 fill-rating text-rating" aria-hidden="true" />
                   {SELLER_PROFILE.rating}
                 </p>
-                <p className="text-caption text-text-secondary">
+                <p className="mt-1 text-caption text-text-secondary">
                   {SELLER_PROFILE.positiveRatingPercent}{' '}
                   {isArabic ? AR_STRINGS.labels.positiveRatings : 'Positive Ratings'}
                 </p>
               </div>
-              <div className="rounded-input border border-border bg-surface-raised p-3.5">
-                <p className="text-lg font-bold text-text-primary">
+              <div className="rounded-card border border-border bg-surface-raised p-4">
+                <p className="text-h2 font-bold text-text-primary">
                   {SELLER_PROFILE.customersLast90Days}
                 </p>
-                <p className="text-caption text-text-secondary">
+                <p className="mt-1 text-caption text-text-secondary">
                   {isArabic ? AR_STRINGS.labels.customers90Days : 'Customers (Last 90 Days)'}
                 </p>
               </div>
-              <div className="rounded-input border border-border bg-surface-raised p-3.5">
-                <p className="text-lg font-bold text-text-primary">
+              <div className="rounded-card border border-border bg-surface-raised p-4">
+                <p className="text-h2 font-bold text-text-primary">
                   {SELLER_PROFILE.productAsDescribedPercent}
                 </p>
-                <p className="text-caption text-text-secondary">
+                <p className="mt-1 text-caption text-text-secondary">
                   {isArabic ? AR_STRINGS.labels.productAsDescribed : 'Product as Described'}
                 </p>
               </div>
-              <div className="rounded-input border border-border bg-surface-raised p-3.5">
-                <p className="text-lg font-bold text-text-primary">
+              <div className="rounded-card border border-border bg-surface-raised p-4">
+                <p className="text-h2 font-bold text-text-primary">
                   {isArabic ? SELLER_PROFILE.partnerSinceAr : SELLER_PROFILE.partnerSince}
                 </p>
-                <p className="text-caption text-text-secondary">
+                <p className="mt-1 text-caption text-text-secondary">
                   {isArabic ? SELLER_PROFILE.partnerTenureAr : SELLER_PROFILE.partnerTenure}
                 </p>
               </div>
@@ -617,7 +573,7 @@ export function HomePage() {
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-text-primary">
+                      <span className="text-sm font-semibold text-text-primary">
                         {isArabic ? review.authorAr : review.author}
                       </span>
                       <span className="inline-flex items-center gap-1 text-xs font-semibold text-lime">
@@ -652,7 +608,7 @@ export function HomePage() {
             </Badge>
             <h2
               id="quote-heading"
-              className="text-h1 font-bold text-text-primary"
+              className="text-h2 font-bold text-text-primary"
             >
               {isArabic ? 'احصل على عرض سعر خلال 24 ساعة' : 'Get a Quote in 24 Hours'}
             </h2>
@@ -855,8 +811,7 @@ export function HomePage() {
 
             <Button
               type="submit"
-              size="lg"
-              className="h-auto min-h-11 w-full whitespace-normal py-2.5 text-center sm:w-auto sm:whitespace-nowrap"
+              className="w-full whitespace-nowrap sm:w-auto"
             >
               <MessageCircle aria-hidden="true" />
               {isArabic

@@ -143,7 +143,7 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
     slug: 'accessories',
     name: 'Camera & Studio Accessories',
     nameAr: 'إكسسوارات الكاميرات والاستوديو',
-    headline: 'Microphones, Gimbals, Storage & Studio Gear in UAE',
+    headline: 'Microphones, Gimbals & Storage in UAE',
     headlineAr: 'الميكروفونات والمثبتات والتخزين في الإمارات',
     description:
       'Wireless microphones, digital audio recorders, motorized gimbals, rugged external drives, instant film, and action mounts.',
@@ -208,7 +208,7 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
     headline: 'Action & Pocket Cameras in UAE',
     headlineAr: 'كاميرات الأكشن والحركة في الإمارات',
     description:
-      'Waterproof action cameras and gimbal-stabilized pocket vlogging cameras from DJI and GoPro.',
+      'Waterproof action cameras and gimbal-stabilized pocket vlogging cameras from DJI and GoPro, checked in Dubai with UAE & GCC WhatsApp quotes.',
     descriptionAr:
       'كاميرات الحركة المقاومة للماء وكاميرات الفلوق الجيبية المثبتة من DJI وGoPro.',
     buyingGuide:
@@ -243,7 +243,7 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
     descriptionAr:
       'كاميرات 360 درجة من Insta360 وGoPro لتصوير الجولات العقارية والمحتوى الإبداعي بدقة 8K.',
     buyingGuide:
-      'Capture dual-lens 360 footage first and reframe dynamic 16:9 or 9:16 social angles afterward using Insta360 or GoPro software.',
+      'Capture dual-lens 360 footage first and reframe dynamic 16:9 or 9:16 social angles afterward using Insta360 or GoPro software. Every stocked 360 camera and adventure bundle is verified at our Deira, Dubai trading desk before same-day UAE courier dispatch or insured GCC delivery to Saudi Arabia, Qatar, Kuwait, Oman, and Bahrain.',
     buyingGuideAr:
       'التقط المشهد كاملاً بزاوية 360 درجة ثم أعد تأطير اللقطات بمرونة للعرض العمودي أو الأفقي.',
     keywords: ['360 camera dubai', 'insta360 x6 uae', 'gopro max2 dubai'],
@@ -332,11 +332,11 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
     headline: 'Camera Gimbals & Stabilizers in UAE',
     headlineAr: 'مثبتات الكاميرا والحركة في دبي والإمارات',
     description:
-      'Motorized 3-axis gimbals for mirrorless cameras and stabilized pocket cinema rigs from Zhiyun-Tech and DJI.',
+      'Motorized 3-axis gimbals for mirrorless cameras and stabilized pocket rigs from Zhiyun-Tech and DJI, serial-verified in Dubai for UAE creators.',
     descriptionAr:
       'مثبتات 3 محاور للكاميرات الاحترافية من Zhiyun-Tech وDJI لثبات الفيديو السينمائي.',
     buyingGuide:
-      'Check payload margin, wireless image transmission kit support, and sling grip balance before matching a motorized gimbal to a heavy F2.8 zoom lens.',
+      'Check payload margin, wireless image transmission kit support, and sling grip balance before matching a motorized gimbal to a heavy F2.8 zoom lens. Confirm full accessory checklists, battery seals, and UAE & GCC courier timelines with our Deira trading team via WhatsApp or landline before dispatch.',
     buyingGuideAr:
       'تحقق من قدرة التحمل وتوافق الكاميرا والعدسة مع المثبت قبل الشراء لضمان أداء مستقر.',
     keywords: ['camera gimbal dubai', 'zhiyun weebill 2 uae', 'stabilizer dubai'],
@@ -360,14 +360,14 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
     slug: 'gaming-controllers',
     name: 'Gaming Controllers & Displays',
     nameAr: 'وحدات التحكم وشاشات الألعاب',
-    headline: 'Pro Gaming Controllers & Portable Monitors in Dubai',
+    headline: 'Pro Gaming Controllers & Monitors Dubai',
     headlineAr: 'وحدات تحكم الألعاب الاحترافية وشاشات الألعاب في دبي',
     description:
-      'Xbox Elite Wireless Controller Series 2 editions and 19-inch HD LED portable gaming monitors.',
+      'Xbox Elite Wireless Controller Series 2 editions and 19-inch HD LED portable gaming monitors stocked in Dubai for UAE & GCC WhatsApp quotes.',
     descriptionAr:
       'وحدات تحكم Xbox Elite Series 2 وشاشات ألعاب HD محمولة بحجم 19 بوصة.',
     buyingGuide:
-      'Precision adjustable-tension thumbsticks and compact HDMI gaming displays designed for competitive players and LAN travel setups.',
+      'Precision adjustable-tension thumbsticks, rear paddles, and compact HDMI gaming displays designed for competitive players and LAN travel setups. Every controller and portable gaming screen is checked for port integrity, seal condition, and included accessories at our Deira, Dubai trading desk prior to UAE courier or GCC delivery.',
     buyingGuideAr:
       'مصممة للاعبين المحترفين مع عصي تحكم قابلة للتعديل وشاشات ألعاب عالية الدقة سهلة التنقل.',
     keywords: ['xbox elite series 2 dubai', 'gaming monitor dubai', 'gaems monitor uae'],
@@ -391,7 +391,7 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
     slug: 'storage-devices',
     name: 'Storage & Power Accessories',
     nameAr: 'وحدات التخزين والبطاريات',
-    headline: 'Rugged External Drives & Camera Batteries in UAE',
+    headline: 'External Drives & Camera Batteries UAE',
     headlineAr: 'أقراص التخزين المتينة والبطاريات في الإمارات',
     description:
       'Military-grade shock-resistant external drives (Transcend StoreJet), instant film packs, and lithium coin batteries.',

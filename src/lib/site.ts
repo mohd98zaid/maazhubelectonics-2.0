@@ -10,7 +10,7 @@ export interface FooterLinkGroup {
   links: NavLinkItem[];
 }
 
-const rawSellerWhatsApp = import.meta.env.VITE_SELLER_WHATSAPP?.trim();
+const rawSellerWhatsApp = import.meta.env?.VITE_SELLER_WHATSAPP?.trim();
 const sanitizedEnvWhatsApp = rawSellerWhatsApp
   ? rawSellerWhatsApp.replace(/[\s+()-]/g, '')
   : '';
@@ -21,15 +21,32 @@ export const SELLER_WHATSAPP =
     ? sanitizedEnvWhatsApp
     : siteMeta.whatsappNumber;
 
-const rawAdminPasscode = import.meta.env.VITE_ADMIN_PASSCODE?.trim();
-export const ADMIN_PASSCODE =
-  rawAdminPasscode && rawAdminPasscode.length > 0 ? rawAdminPasscode : 'changeme';
+const rawAdminPasscodeHash =
+  import.meta.env?.VITE_ADMIN_PASSCODE_SHA256?.trim().toLowerCase() ?? '';
+const DEFAULT_ADMIN_PASSCODE_SHA256 =
+  '801238cc2187e92b19d2cb404bfc09eed464eebbe0d65ef6829b51c3c58959ad';
+const ACTIVE_ADMIN_PASSCODE_SHA256 = /^[a-f0-9]{64}$/.test(rawAdminPasscodeHash)
+  ? rawAdminPasscodeHash
+  : DEFAULT_ADMIN_PASSCODE_SHA256;
 
-export const isDefaultAdminPasscode = ADMIN_PASSCODE === 'changeme';
+async function sha256Hex(value: string): Promise<string> {
+  const encoded = new TextEncoder().encode(value);
+  const digest = await globalThis.crypto.subtle.digest('SHA-256', encoded);
+  return Array.from(new Uint8Array(digest))
+    .map((byte) => byte.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+export async function verifyAdminPasscode(input: string): Promise<boolean> {
+  if (!input || !globalThis.crypto?.subtle) return false;
+  const inputHash = await sha256Hex(input);
+  return inputHash === ACTIVE_ADMIN_PASSCODE_SHA256;
+}
 export const isPlaceholderWhatsApp =
   SELLER_WHATSAPP.includes('X') || !/^\d{8,15}$/.test(SELLER_WHATSAPP);
 export const isDemoMode = isPlaceholderWhatsApp;
 
+export const ADMIN_PATH = '/iamadmin';
 export const PRICE_ON_REQUEST_LABEL = 'Price on request';
 export const PRODUCT_ON_DEMAND_LABEL = 'Product on demand';
 
@@ -65,13 +82,12 @@ export const siteConfig = {
       ],
     },
     {
-      title: 'Support & Admin',
+      title: 'Support & Legal',
       links: [
         { label: 'Contact Us', href: '/contact' },
         { label: 'Request Price List', href: '/contact?topic=price-list' },
         { label: 'Terms of Service', href: '/terms' },
         { label: 'Return Policy', href: '/returns' },
-        { label: 'Seller Admin', href: '/admin' },
       ],
     },
   ] satisfies FooterLinkGroup[],

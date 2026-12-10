@@ -80,13 +80,12 @@ export const AR_STRINGS = {
       ],
     },
     {
-      title: 'الدعم والإدارة',
+      title: 'الدعم والشؤون القانونية',
       links: [
         { label: 'مكتب المبيعات على واتساب', href: '/ar/contact' },
         { label: 'تواصل معنا', href: '/ar/contact' },
         { label: 'شروط الخدمة', href: '/terms' },
         { label: 'سياسة الإرجاع', href: '/returns' },
-        { label: 'لوحة الإدارة', href: '/admin' },
       ],
     },
   ],

@@ -6,9 +6,9 @@ export const siteMeta = {
   establishedYear: 2013,
   tagline: 'Cameras, Optics & Gaming Gear - UAE & GCC.',
   description:
-    'Maaz Hub Electronics Trading LLC (Est. 2013, Dubai UAE) - Verified Sony, Canon, DJI, SIGMA, Fujifilm, Insta360, Nikon & gaming gear across the UAE and GCC. 4.8★ Rated UAE & GCC Electronics Supplier. Price on request & product on demand.',
+    'Verified Sony, Canon, DJI, SIGMA, Fujifilm & Nikon cameras, lenses & gaming gear in Deira, Dubai. Request UAE & GCC WhatsApp quotes since 2013.',
   keywords:
-    'Maaz Hub Electronics Trading LLC, Dubai camera shop, UAE cameras and lenses, GCC electronics trading, DJI Osmo Pocket 4 UAE, Sony Alpha 7 IV Dubai, SIGMA 24-70mm Art Dubai, Canon EOS R50 V UAE, Insta360 X6 Dubai, Fujifilm Instax UAE, Nikon Z6 III Dubai, GoPro Max2 UAE, RODE microphones Dubai, Xbox Elite controller UAE, price on request, product on demand',
+    'Maaz Hub Electronics Trading LLC, Dubai camera supplier, UAE cameras and lenses, GCC electronics trading, DJI Osmo Pocket 4 UAE, Sony Alpha 7 IV Dubai, SIGMA 24-70mm Art Dubai, Canon EOS R50 V UAE, Insta360 X6 Dubai, Fujifilm Instax UAE, Nikon Z6 III Dubai, GoPro Max2 UAE, RODE microphones Dubai, Xbox Elite controller UAE, price on request, product on demand',
   supportEmail: 'info@maazhubelectonics.com',
   whatsappNumber: '971556347555',
   whatsappDisplay: '+971 55 634 7555',

@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { BrandLogo } from '@/components/common';
 import { AR_STRINGS } from '@/lib/i18n/ar';
@@ -19,27 +18,7 @@ function getDubaiYear(date: Date): number {
   }
 }
 
-let cachedServerYear: number | null = null;
-let serverYearPromise: Promise<number | null> | null = null;
-
-function fetchServerYear(): Promise<number | null> {
-  if (cachedServerYear !== null) return Promise.resolve(cachedServerYear);
-  if (!serverYearPromise) {
-    serverYearPromise = fetch(`${import.meta.env.BASE_URL}robots.txt`, {
-      cache: 'no-store',
-    })
-      .then((response) => {
-        const dateHeader = response.headers.get('date');
-        if (!dateHeader) return null;
-        const parsedServerDate = new Date(dateHeader);
-        if (Number.isNaN(parsedServerDate.getTime())) return null;
-        cachedServerYear = getDubaiYear(parsedServerDate);
-        return cachedServerYear;
-      })
-      .catch(() => null);
-  }
-  return serverYearPromise;
-}
+const CURRENT_DUBAI_YEAR = getDubaiYear(new Date());
 
 export interface FooterProps {
   className?: string;
@@ -52,26 +31,12 @@ export function Footer({ className }: FooterProps) {
   const { pathname } = useLocation();
   const isArabic = isArabicPathname(pathname);
   const localePrefix = isArabic ? '/ar' : '';
-  const [copyrightYear, setCopyrightYear] = useState<number>(
-    () => cachedServerYear ?? getDubaiYear(new Date()),
-  );
-
-  useEffect(() => {
-    let active = true;
-    void fetchServerYear().then((serverYear) => {
-      if (active && serverYear !== null) {
-        setCopyrightYear(serverYear);
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
+  const copyrightYear = CURRENT_DUBAI_YEAR;
 
   return (
     <footer
       className={cn(
-        'border-t border-border bg-bg pb-24 pt-12 text-text-secondary md:pb-10',
+        'border-t border-border bg-bg pb-28 pt-12 text-text-secondary lg:pb-10',
         className,
       )}
     >
@@ -147,7 +112,7 @@ export function Footer({ className }: FooterProps) {
           )}
         </div>
 
-        <div className="mt-10 border-t border-border pt-6 pr-14 text-caption md:pr-48">
+        <div className="mt-10 border-t border-border pt-6 pr-14 text-caption lg:pr-48">
           <p className="text-text-muted">
             &copy; {copyrightYear}{' '}
             {isArabic ? AR_STRINGS.brandName : siteConfig.name} (

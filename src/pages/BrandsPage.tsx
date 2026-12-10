@@ -32,6 +32,7 @@ import {
 } from '@/data/brands';
 import { AR_STRINGS } from '@/lib/i18n/ar';
 import {
+  buildHubListJsonLd,
   buildStaticPageMeta,
   getBrandSlug,
   isArabicPathname,
@@ -116,16 +117,34 @@ export function BrandsPage() {
     path: `${pfx}/brands`,
     title: isArabic
       ? `العلامات التجارية - ${AR_STRINGS.brandName}`
-      : `Our Brands - ${siteConfig.name}`,
+      : 'Camera, Lens & Gaming Brands Dubai, UAE | Maaz Hub',
     description: isArabic
       ? `استعرض ${PORTFOLIO_BRANDS.length}+ علامة تجارية للكاميرات والعدسات وأجهزة الألعاب في الإمارات ودول الخليج.`
-      : `Explore ${PORTFOLIO_BRANDS.length}+ leading camera, audio, gaming, and tech brands supplied across the UAE & GCC by ${siteConfig.name}. ${PRICE_ON_REQUEST_LABEL}.`,
+      : `Explore ${PORTFOLIO_BRANDS.length}+ Sony, Canon, DJI, SIGMA, Nikon, Fujifilm & gaming gear brands supplied across Dubai, UAE & GCC. Request quotes in 24h.`,
     isArabic,
   });
 
+  const eligibleBrandsList = getEligibleBrands();
+
   return (
     <PageShell>
-      <PageMeta meta={brandsMeta} title={brandsMeta.title} />
+      <PageMeta
+        meta={brandsMeta}
+        title={brandsMeta.title}
+        jsonLd={buildHubListJsonLd({
+          name: isArabic ? 'العلامات التجارية' : 'Supplied Tech & Camera Brands',
+          description: brandsMeta.description,
+          path: `${pfx}/brands`,
+          breadcrumbs: [
+            { name: isArabic ? AR_STRINGS.nav.home : 'Home', path: pfx || '/' },
+            { name: isArabic ? AR_STRINGS.nav.brands : 'Brands', path: `${pfx}/brands` },
+          ],
+          items: eligibleBrandsList.map((brand) => ({
+            name: brand.name,
+            path: `${pfx}/brands/${brand.slug}`,
+          })),
+        })}
+      />
 
       <div className="w-full space-y-14 px-4 py-6 sm:px-6 md:py-10 lg:px-10 xl:px-12">
         {/* Hero Header */}
@@ -167,7 +186,7 @@ export function BrandsPage() {
               <div className="flex flex-wrap gap-3 pt-1">
                 <Button
                   type="button"
-                  size="lg"
+                  className="w-full sm:w-auto"
                   onClick={() => {
                     document
                       .getElementById('all-brands')
@@ -180,7 +199,7 @@ export function BrandsPage() {
                 <Button
                   type="button"
                   variant="outline"
-                  size="lg"
+                  className="w-full sm:w-auto"
                   onClick={() =>
                     handleWhatsAppEnquiry('UAE & GCC quote inquiry')
                   }
@@ -199,7 +218,7 @@ export function BrandsPage() {
                   key={stat.label}
                   className="rounded-card border border-border bg-surface-raised p-4 sm:p-5"
                 >
-                  <p className="text-h1 font-bold text-lime">
+                  <p className="text-h2 font-bold text-lime">
                     {isArabic ? stat.valueAr : stat.value}
                   </p>
                   <p className="mt-1 text-caption font-medium text-text-secondary">
@@ -273,7 +292,12 @@ export function BrandsPage() {
                     </span>
                     <div className="flex flex-wrap items-center gap-2">
                       {brand.catalogBrand ? (
-                        <Button asChild variant="outline" size="sm">
+                        <Button
+                          asChild
+                          variant="outline"
+                          size="sm"
+                          className="min-h-11 rounded-pill sm:min-h-9"
+                        >
                           <Link
                             to={`${pfx}/products?brand=${encodeURIComponent(brand.catalogBrand)}`}
                           >
@@ -285,7 +309,7 @@ export function BrandsPage() {
                       <Button
                         type="button"
                         size="sm"
-                        className="min-h-11 rounded-pill"
+                        className="min-h-11 rounded-pill sm:min-h-9"
                         onClick={() =>
                           handleWhatsAppEnquiry(`${brand.name} pricing and availability`)
                         }
@@ -452,7 +476,7 @@ export function BrandsPage() {
                           {brand.name}
                         </h3>
                         {brand.featuredPartner ? (
-                          <span className="shrink-0 rounded-pill border border-border bg-surface-raised px-2 py-0.5 text-[10px] font-semibold text-lime">
+                          <span className="shrink-0 rounded-pill border border-border bg-surface-raised px-2 py-0.5 text-[11px] font-semibold text-lime">
                             {isArabic ? 'مخزون الإمارات' : 'UAE Stock'}
                           </span>
                         ) : null}
@@ -462,7 +486,7 @@ export function BrandsPage() {
                           ? BRAND_CATEGORY_LINE_AR[brand.name] ?? brand.categoryLine
                           : brand.categoryLine}
                       </p>
-                      <p className="text-[11px] font-medium text-lime">
+                      <p className="text-xs font-medium text-lime">
                         {isArabic
                           ? AR_STRINGS.labels.priceOnRequest
                           : PRICE_ON_REQUEST_LABEL}

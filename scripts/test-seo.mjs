@@ -111,13 +111,29 @@ async function runTests() {
   }
 
   try {
-    // Indexable English pages -> HTTP 200 + real SSR HTML content (Arabic hidden while disabled)
-    await expectHttp('/', 200, [
+    // Indexable English pages -> HTTP 200 + real SSR HTML content (no loading skeletons, Arabic hidden while disabled)
+    const homeResInit = await expectHttp('/', 200, [
       /<h1[^>]*>/i,
       /<link rel="canonical" href="https:\/\/maazhubelectonics\.com\/"/i,
+      /\/products\/sony-alpha-7-iv/,
     ]);
+    if (homeResInit?.text.includes('aria-label="Loading products"')) {
+      failures.push('/: expected SSR Featured Equipment cards instead of Loading products skeleton');
+    } else {
+      passed += 1;
+    }
+
+    const catalogRes = await expectHttp('/products', 200, [
+      /<article\b/i,
+      /\/products\/sony-alpha-7-iv/,
+    ]);
+    if (catalogRes?.text.includes('aria-label="Loading products"')) {
+      failures.push('/products: expected SSR product cards instead of Loading products skeleton');
+    } else {
+      passed += 1;
+    }
     await expectHttp('/products/sony-alpha-7-iv', 200, [
-      /<title>Sony Alpha 7 IV.* in Dubai, UAE \| Maaz Hub<\/title>/i,
+      /<title>Sony Alpha 7 IV.* \| Maaz Hub<\/title>/i,
       /Sony Alpha 7 IV Full-Frame Mirrorless Camera/i,
       /<link rel="canonical" href="https:\/\/maazhubelectonics\.com\/products\/sony-alpha-7-iv"/i,
     ]);
@@ -173,8 +189,11 @@ async function runTests() {
       /<meta name="robots" content="noindex, nofollow"/i,
     ]);
 
-    // Admin page stays non-indexable
-    await expectHttp('/admin', 200, [
+    // Old /admin path returns 404, while hidden /iamadmin stays non-indexable
+    await expectHttp('/admin', 404, [
+      /<meta name="robots" content="noindex, nofollow"/i,
+    ]);
+    await expectHttp('/iamadmin', 200, [
       /<meta name="robots" content="noindex, nofollow"/i,
     ]);
 

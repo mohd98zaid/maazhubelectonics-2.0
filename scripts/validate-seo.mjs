@@ -89,7 +89,7 @@ if (!fs.existsSync(sitemapPath)) {
   const seenLocs = new Set();
   for (const loc of locMatches) {
     if (loc.includes('#')) errors.push(`Sitemap URL contains fragment: ${loc}`);
-    if (loc.includes('/admin') || loc.includes('/404')) {
+    if (loc.includes('/iamadmin') || loc.includes('/admin') || loc.includes('/404')) {
       errors.push(`Non-indexable URL leaked into sitemap: ${loc}`);
     }
     if (!loc.startsWith(SITE_ORIGIN)) {
@@ -143,7 +143,7 @@ for (const filePath of htmlFiles) {
     errors.push(`Missing <h1> heading in ${routePath}`);
   }
 
-  if (routePath === '/admin' || routePath === '/404') {
+  if (routePath === '/iamadmin' || routePath === '/404') {
     if (!robots || !robots.includes('noindex')) {
       errors.push(`Expected noindex robots meta on ${routePath}, found "${robots}"`);
     }
@@ -211,6 +211,19 @@ if (!fs.existsSync(redirectsPath)) {
     if (!redirects.includes(`/products/${p.id} /products/${p.slug} 301`)) {
       errors.push(`Missing 301 legacy redirect for /products/${p.id}`);
     }
+  }
+}
+
+const htaccessPath = path.join(DIST_DIR, '.htaccess');
+if (!fs.existsSync(htaccessPath)) {
+  errors.push('Missing dist/.htaccess for Apache / GoDaddy hosting');
+} else {
+  const htaccess = fs.readFileSync(htaccessPath, 'utf-8');
+  if (!htaccess.includes('ErrorDocument 404 /404.html')) {
+    errors.push('dist/.htaccess missing genuine HTTP 404 ErrorDocument');
+  }
+  if (!htaccess.includes('RewriteRule ^cart/?$ /products [R=301,L]')) {
+    errors.push('dist/.htaccess missing /cart 301 rule');
   }
 }
 

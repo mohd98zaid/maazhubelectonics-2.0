@@ -81,6 +81,8 @@ function SlotInner({ item }: { item: HeroShowcaseItem }) {
         <img
           src={item.image}
           alt={item.title}
+          width={96}
+          height={96}
           referrerPolicy="no-referrer"
           className="size-24 rounded-input border border-border bg-text-primary object-contain p-1.5"
         />

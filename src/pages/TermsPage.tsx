@@ -10,7 +10,8 @@ export function TermsPage() {
   const meta = buildStaticPageMeta({
     path: '/terms',
     title: `Terms of Service - ${siteConfig.name}`,
-    description: `Terms of Service for trade inquiries and equipment supply with ${siteConfig.name}.`,
+    description:
+      'Review trade inquiry terms, Price on request quotations, pre-owned inspection checks, and UAE/GCC delivery policies for verified hardware orders.',
     includeArabicAlternates: false,
   });
   return (
@@ -55,17 +56,26 @@ export function TermsPage() {
 
           <section className="space-y-1.5">
             <h2 className="text-h3 font-semibold text-text-primary">
-              4. Contact
+              4. Dispatch, Inspection &amp; Regional Coverage
             </h2>
             <p>
-              Questions about these terms may be sent to{' '}
+              Orders confirmed by our trading desk at {siteConfig.location} ship via Dubai courier, UAE Emirates-wide delivery, or insured GCC transport across Saudi Arabia, Qatar, Kuwait, Oman, and Bahrain, subject to our 7-day inspection policy upon arrival.
+            </p>
+          </section>
+
+          <section className="space-y-1.5">
+            <h2 className="text-h3 font-semibold text-text-primary">
+              5. Contact
+            </h2>
+            <p>
+              Questions about these terms or live trade quotations may be directed to{' '}
               <a
                 href={`mailto:${siteConfig.supportEmail}`}
                 className="text-lime hover:underline"
               >
                 {siteConfig.supportEmail}
               </a>
-              .
+              , WhatsApp {siteConfig.whatsappDisplay}, or landline {siteConfig.landlineDisplay} during trading hours (Monday to Saturday, 10:00 AM - 8:00 PM UAE Time).
             </p>
           </section>
         </div>

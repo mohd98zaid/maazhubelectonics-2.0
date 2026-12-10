@@ -12,7 +12,8 @@ export function ReturnPolicyPage() {
   const meta = buildStaticPageMeta({
     path: '/returns',
     title: `Return Policy - ${siteConfig.name}`,
-    description: `Return and inspection policy for ${siteConfig.name} (${siteConfig.domain}).`,
+    description:
+      'Review our 7-day inspection window, matching serial verification rules, and UAE/GCC return support process through our Deira, Dubai trading desk.',
     includeArabicAlternates: false,
   });
   return (
@@ -49,14 +50,23 @@ export function ReturnPolicyPage() {
               How to Request Inspection Support
             </h2>
             <p>
-              Message our trading desk on WhatsApp or email{' '}
+              Message our trading desk on WhatsApp ({siteConfig.whatsappDisplay}), call landline {siteConfig.landlineDisplay}, or email{' '}
               <a
                 href={`mailto:${siteConfig.supportEmail}`}
                 className="text-lime hover:underline"
               >
                 {siteConfig.supportEmail}
               </a>{' '}
-              with your company or buyer reference so we can coordinate assessment and replacement.
+              with your company or buyer reference and serial confirmation photos so we can coordinate assessment and replacement cleanly.
+            </p>
+          </section>
+
+          <section className="space-y-1.5">
+            <h2 className="text-h3 font-semibold text-text-primary">
+              UAE &amp; GCC Office Verification Desk
+            </h2>
+            <p>
+              Returns and inspection verifications are processed directly through {siteConfig.name} at {siteConfig.location} during Monday to Saturday business hours (10:00 AM - 8:00 PM UAE Time) for orders dispatched across all UAE Emirates and neighboring GCC countries.
             </p>
           </section>
 

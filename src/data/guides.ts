@@ -277,6 +277,14 @@ export const BUYING_GUIDES: readonly BuyingGuideArticle[] = [
         bodyAr:
           'يقوم فريقنا في ديرة بمراجعة الجهاز والأرقام التسلسلية وإرسال العرض النهائي قبل الشحن داخل الإمارات والخليج.',
       },
+      {
+        heading: '3. Trading Hours, Pickup & 7-Day Verification',
+        headingAr: '3. ساعات العمل والاستلام وفحص 7 أيام',
+        body:
+          'Our office at Al Ain Ahlia Insurance Building, Office 403, Deira, Dubai operates Monday to Saturday, 10:00 AM to 8:00 PM UAE Time, supporting direct courier dispatch and our 7-day inspection policy.',
+        bodyAr:
+          'يعمل مكتبنا في مبنى العين الأهلية للتأمين، مكتب 403، ديرة دبي من الاثنين إلى السبت (10 صباحاً حتى 8 مساءً بتوقيت الإمارات) مع فترة فحص 7 أيام.',
+      },
     ],
     relatedProductSlugs: ['sony-alpha-7-iv', 'dji-mic-mini-dmmt01'],
     relatedBrandSlugs: ['sony', 'dji', 'canon'],

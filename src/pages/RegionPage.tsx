@@ -168,8 +168,8 @@ export function RegionPage({ regionKey }: RegionPageProps) {
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-            {featured.map((item) => (
-              <ProductCard key={item.id} product={item} />
+            {featured.map((item, index) => (
+              <ProductCard key={item.id} product={item} priority={index === 0} />
             ))}
           </div>
         </section>

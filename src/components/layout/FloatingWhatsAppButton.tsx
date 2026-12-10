@@ -33,10 +33,14 @@ export function FloatingWhatsAppButton({
       onClick={handleClick}
       aria-label="Chat with MaazHub on WhatsApp"
       className={cn(
-        'fixed right-4 bottom-20 z-30 inline-flex min-h-11 items-center gap-2 rounded-pill bg-lime px-3.5 py-2.5 text-xs font-semibold text-on-lime shadow-xl transition-colors hover:bg-lime-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:right-6 md:bottom-6',
+        'fixed right-4 bottom-22 z-30 inline-flex min-h-11 items-center gap-2 rounded-pill bg-lime px-3.5 py-2.5 text-xs font-semibold text-on-lime shadow-xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-lime-hover active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:right-6 lg:bottom-6',
         className,
       )}
     >
+      <span
+        aria-hidden="true"
+        className="animate-status-beacon pointer-events-none absolute inset-0 rounded-pill border-2 border-lime"
+      />
       <MessageCircle className="size-4" aria-hidden="true" />
       <span className="hidden sm:inline">Chat on WhatsApp</span>
     </button>

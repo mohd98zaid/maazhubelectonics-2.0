@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { ArrowRight, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Search, Sparkles, X } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { BrandLogo } from '@/components/common';
 import { Badge } from '@/components/ui/badge';
@@ -99,12 +99,12 @@ export function Navbar({ className }: NavbarProps) {
         className,
       )}
     >
-      <div className="flex h-20 w-full items-center justify-between gap-2 px-3 sm:px-6 lg:px-8 xl:px-12">
-        <BrandLogo to={localePrefix || '/'} />
+      <div className="relative flex h-20 w-full items-center justify-between gap-2 px-3 sm:px-6 lg:px-8 xl:px-12">
+        <BrandLogo to={localePrefix || '/'} className="shrink-0" />
 
         <nav
           aria-label={isArabic ? 'التنقل الرئيسي' : 'Primary navigation'}
-          className="hidden items-center gap-1 lg:flex xl:gap-2"
+          className="hidden items-center gap-0.5 rounded-pill border border-border bg-surface-raised/85 p-1 shadow-lg shadow-bg/50 backdrop-blur-md lg:flex xl:gap-1"
         >
           {navItems.map((item) => {
             const currentFull = `${location.pathname}${location.search}`;
@@ -118,11 +118,12 @@ export function Navbar({ className }: NavbarProps) {
               <Link
                 key={item.href}
                 to={item.href}
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' })}
                 className={cn(
-                  'rounded-pill px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  'rounded-pill px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:px-3.5 xl:text-sm',
                   isActive
-                    ? 'bg-surface-raised text-lime'
+                    ? 'bg-lime font-semibold text-on-lime shadow-sm shadow-lime/25'
                     : 'text-text-secondary hover:bg-surface hover:text-text-primary',
                 )}
               >
@@ -132,45 +133,62 @@ export function Navbar({ className }: NavbarProps) {
           })}
         </nav>
 
-        <div
-          ref={searchContainerRef}
-          className="relative flex shrink-0 items-center gap-1.5"
+        <button
+          type="button"
+          onClick={() => setSearchOpen(true)}
+          aria-label={isArabic ? 'فتح البحث' : 'Open product search'}
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-pill border border-border bg-surface-raised/80 text-text-secondary transition-colors hover:border-lime hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:size-10"
         >
-          {searchOpen ? (
-            <form
-              onSubmit={handleSearchSubmit}
-              className="flex items-center gap-1.5"
-              role="search"
-            >
-              <Input
-                type="text"
-                value={searchValue}
-                onChange={(e) => setSearchValue(e.target.value)}
-                placeholder={
-                  isArabic
-                    ? 'ابحث عن كاميرا، عدسة، علامة...'
-                    : 'Search any camera, lens, brand...'
-                }
-                aria-label={isArabic ? 'بحث المنتجات' : 'Search products'}
-                className="h-10 w-36 sm:w-52 md:w-60"
-                autoFocus
-              />
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchOpen(false);
-                  setSearchValue('');
-                }}
-                aria-label={isArabic ? 'إغلاق البحث' : 'Close search'}
-                className="inline-flex size-10 items-center justify-center rounded-pill text-text-secondary hover:bg-surface-raised hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          <Search className="size-4.5 sm:size-4" aria-hidden="true" />
+        </button>
+
+        {searchOpen ? (
+          <div
+            ref={searchContainerRef}
+            className="animate-panel-pop absolute inset-0 z-50 flex items-center justify-center bg-bg/98 px-3 backdrop-blur-md sm:px-6 lg:px-8 xl:px-12"
+          >
+            <div className="relative w-full max-w-2xl">
+              <form
+                onSubmit={handleSearchSubmit}
+                className="flex w-full items-center gap-2"
+                role="search"
               >
-                <X className="size-4" aria-hidden="true" />
-              </button>
+                <div className="relative flex-1">
+                  <Search
+                    className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-text-muted"
+                    aria-hidden="true"
+                  />
+                  <Input
+                    type="text"
+                    value={searchValue}
+                    onChange={(e) => setSearchValue(e.target.value)}
+                    placeholder={
+                      isArabic
+                        ? 'ابحث عن كاميرا، عدسة، علامة...'
+                        : 'Search any camera, lens, brand...'
+                    }
+                    aria-label={isArabic ? 'بحث المنتجات' : 'Search products'}
+                    className="h-11 w-full pr-4 pl-10"
+                    autoFocus
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchOpen(false);
+                    setSearchValue('');
+                  }}
+                  aria-label={isArabic ? 'إغلاق البحث' : 'Close search'}
+                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-pill border border-border bg-surface-raised text-text-secondary transition-colors hover:border-lime hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <X className="size-4" aria-hidden="true" />
+                </button>
+              </form>
 
               {searchValue.trim().length > 0 ? (
                 <div
                   aria-label={isArabic ? 'أبرز نتائج البحث' : 'Top search results'}
-                  className="fixed inset-x-3 top-20 z-50 rounded-card border border-border bg-surface p-3 shadow-xl sm:absolute sm:inset-x-auto sm:top-full sm:end-0 sm:mt-2 sm:w-96"
+                  className="absolute inset-x-0 top-full z-50 mt-2 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-card border border-border bg-surface p-3 shadow-2xl"
                 >
                   {instantTopResults.length > 0 ? (
                     <div className="space-y-2">
@@ -222,8 +240,21 @@ export function Navbar({ className }: NavbarProps) {
                         </Link>
                       ))}
                       <button
-                        type="submit"
-                        className="flex min-h-10 w-full items-center justify-between rounded-pill bg-surface-raised px-3.5 text-xs font-semibold text-lime transition-colors hover:bg-lime hover:text-on-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        type="button"
+                        onClick={() => {
+                          const trimmed = searchValue.trim();
+                          setSearchOpen(false);
+                          if (trimmed) {
+                            trackSeoEvent('search_product', { search_term: trimmed });
+                          }
+                          navigate(
+                            trimmed
+                              ? `${localePrefix}/products?q=${encodeURIComponent(trimmed)}&sort=relevance`
+                              : `${localePrefix}/products`,
+                          );
+                          window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+                        }}
+                        className="flex min-h-11 w-full items-center justify-between rounded-pill bg-surface-raised px-3.5 text-xs font-semibold text-lime transition-colors hover:bg-lime hover:text-on-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <span>
                           {isArabic
@@ -245,7 +276,7 @@ export function Navbar({ className }: NavbarProps) {
                           `Product on Demand: ${searchValue.trim()}`,
                         )}`}
                         onClick={() => setSearchOpen(false)}
-                        className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-pill bg-lime px-3 text-xs font-semibold text-on-lime"
+                        className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-pill bg-lime px-3 text-xs font-semibold text-on-lime"
                       >
                         <Sparkles className="size-3.5" aria-hidden="true" />
                         {isArabic
@@ -256,27 +287,9 @@ export function Navbar({ className }: NavbarProps) {
                   )}
                 </div>
               ) : null}
-            </form>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              aria-label={isArabic ? 'فتح البحث' : 'Open product search'}
-              className="inline-flex size-11 items-center justify-center rounded-pill text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:size-10"
-            >
-              <Search className="size-5" aria-hidden="true" />
-            </button>
-          )}
-
-          <Link
-            to="/admin"
-            aria-label={isArabic ? 'لوحة الإدارة' : 'Seller Admin'}
-            title={isArabic ? 'لوحة الإدارة' : 'Seller Admin'}
-            className="hidden size-10 items-center justify-center rounded-pill text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:inline-flex"
-          >
-            <ShieldCheck className="size-5" aria-hidden="true" />
-          </Link>
-        </div>
+            </div>
+          </div>
+        ) : null}
       </div>
     </header>
   );

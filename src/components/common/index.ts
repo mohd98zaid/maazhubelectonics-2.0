@@ -17,10 +17,6 @@ export { PageMeta, type PageMetaProps } from './PageMeta';
 export { PriceTag, type PriceTagProps } from './PriceTag';
 export { ProductCard, type ProductCardProps } from './ProductCard';
 export {
-  ProductGridSkeleton,
-  type ProductGridSkeletonProps,
-} from './ProductGridSkeleton';
-export {
   ProductImageSlider,
   type ProductImageSliderProps,
 } from './ProductImageSlider';

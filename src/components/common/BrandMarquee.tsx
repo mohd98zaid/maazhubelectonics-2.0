@@ -32,15 +32,7 @@ export function BrandMarquee({ className }: BrandMarqueeProps) {
         className,
       )}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 px-5 sm:px-8">
-        <div className="flex items-center gap-2.5">
-          <span className="h-5 w-1 rounded-pill bg-lime" aria-hidden="true" />
-          <h2 className="text-sm font-bold uppercase tracking-wider text-text-primary sm:text-base">
-            {isArabic
-              ? `العلامات التجارية التي نوفرها (${PORTFOLIO_BRANDS.length})`
-              : `Brands We Supply (${PORTFOLIO_BRANDS.length})`}
-          </h2>
-        </div>
+      <div className="flex items-center justify-end px-5 sm:px-8">
         <Link
           to={`${pfx}/brands`}
           className="text-caption font-semibold text-lime underline-offset-4 hover:underline"

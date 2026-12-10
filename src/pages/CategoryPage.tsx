@@ -156,7 +156,7 @@ export function CategoryPage() {
         </section>
 
         <section className="space-y-5">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-h2 font-bold text-text-primary">
               {isArabic
                 ? `${category.nameAr} المتوفرة`
@@ -165,7 +165,6 @@ export function CategoryPage() {
             <Button
               type="button"
               variant="outline"
-              size="sm"
               onClick={() => openProductOnDemandWhatsApp(category.name)}
             >
               <MessageCircle aria-hidden="true" />
@@ -176,8 +175,8 @@ export function CategoryPage() {
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-            {categoryProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {categoryProducts.map((product, index) => (
+              <ProductCard key={product.id} product={product} priority={index === 0} />
             ))}
           </div>
         </section>

@@ -4,7 +4,6 @@ import {
   PRODUCT_CATEGORIES,
   STOCK_STATUSES,
   type Product,
-  type ProductCategory,
 } from '@/types/store';
 
 const SELLER_PRODUCTS_KEY = 'maazhub_seller_products_v1';
@@ -119,11 +118,16 @@ export function listSellerProducts(): Product[] {
   );
 }
 
+export interface ListProductsOptions {
+  includeUnpublished?: boolean;
+}
+
 /**
  * Loads base products from src/data/products.json and merges seller products
- * and overrides stored in localStorage. Designed to be swapped with an API repository later.
+ * and overrides stored in localStorage. Excludes unpublished items by default.
  */
-export function listProducts(): Product[] {
+export function listProducts(options: ListProductsOptions = {}): Product[] {
+  const { includeUnpublished = false } = options;
   const base = getBaseProducts();
   const seller = readSellerProductsFromStorage();
   const deletedIds = new Set(readDeletedBaseIds());
@@ -140,15 +144,32 @@ export function listProducts(): Product[] {
     }
   }
 
-  return Array.from(byId.values());
+  return Array.from(byId.values()).filter(
+    (item) => includeUnpublished || item.published !== false,
+  );
 }
 
-export function getProductByIdOrSlug(idOrSlug: string): Product | undefined {
+export function getProductByIdOrSlug(
+  idOrSlug: string,
+  options: ListProductsOptions = {},
+): Product | undefined {
   const target = idOrSlug.trim().toLowerCase();
-  return listProducts().find(
+  return listProducts(options).find(
     (item) =>
       getProductSlug(item) === target || item.id.toLowerCase() === target,
   );
+}
+
+function resolveUniqueProductSlug(baseSlug: string): string {
+  const usedSlugs = new Set(
+    listProducts({ includeUnpublished: true }).map((item) => getProductSlug(item)),
+  );
+  if (!usedSlugs.has(baseSlug)) return baseSlug;
+  let suffix = 2;
+  while (usedSlugs.has(`${baseSlug}-${suffix}`)) {
+    suffix += 1;
+  }
+  return `${baseSlug}-${suffix}`;
 }
 
 export function saveSellerProduct(
@@ -157,10 +178,12 @@ export function saveSellerProduct(
   const existing = readSellerProductsFromStorage();
   const slugSegment = input.category.slice(0, 3).toLowerCase();
   const nowIso = new Date().toISOString();
+  const id = `mh-sel-${slugSegment}-${Date.now().toString(36)}`;
+  const rawSlug = getProductSlug({ id, name: input.name, slug: input.slug });
   const newProduct: Product = {
     ...input,
-    id: `mh-sel-${slugSegment}-${Date.now().toString(36)}`,
-    slug: getProductSlug({ id: `mh-sel-${slugSegment}`, name: input.name, slug: input.slug }),
+    id,
+    slug: resolveUniqueProductSlug(rawSlug),
     published: input.published ?? true,
     createdAt: nowIso,
     updatedAt: nowIso,
@@ -178,12 +201,14 @@ export function updateSellerProduct(
   updates: Omit<Product, 'id' | 'createdAt' | 'source'>,
 ): Product | null {
   const existing = readSellerProductsFromStorage();
+  const nowIso = new Date().toISOString();
   const idx = existing.findIndex((item) => item.id === id);
   if (idx !== -1) {
     const updated: Product = {
       ...existing[idx],
       ...updates,
       id,
+      updatedAt: nowIso,
       source: 'seller',
     };
     const next = [...existing];
@@ -199,6 +224,7 @@ export function updateSellerProduct(
     ...baseMatch,
     ...updates,
     id,
+    updatedAt: nowIso,
     source: 'seller',
   };
   writeSellerProductsToStorage([overrideProduct, ...existing]);
@@ -229,7 +255,9 @@ export function deleteSellerProduct(id: string): boolean {
 }
 
 export function exportMergedCatalogJson(): string {
-  const merged = listProducts().map(({ source: _source, ...rest }) => rest);
+  const merged = listProducts({ includeUnpublished: true }).map(
+    ({ source: _source, ...rest }) => rest,
+  );
   return JSON.stringify(merged, null, 2);
 }
 
@@ -289,26 +317,4 @@ export function importCatalogJson(rawJson: string): {
     }
     return { importedCount: 0, error: 'Invalid JSON file format.' };
   }
-}
-
-export function getDiscountPercent(price: number, oldPrice?: number): number | null {
-  if (!oldPrice || oldPrice <= price) return null;
-  return Math.round(((oldPrice - price) / oldPrice) * 100);
-}
-
-export function getCategoryCounts(
-  products: Product[],
-): Record<'All' | ProductCategory, number> {
-  const counts: Record<'All' | ProductCategory, number> = {
-    All: products.length,
-    Cameras: 0,
-    Lenses: 0,
-    Consoles: 0,
-    Games: 0,
-    Accessories: 0,
-  };
-  for (const product of products) {
-    counts[product.category] += 1;
-  }
-  return counts;
 }

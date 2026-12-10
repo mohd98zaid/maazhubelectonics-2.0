@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { SEO_CONFIG } from '@/lib/seo/config';
 import { toEnglishPathname } from '@/lib/seo/canonical';
+import { ADMIN_PATH } from '@/lib/site';
 import { AboutPage } from '@/pages/AboutPage';
 import { BrandDetailPage } from '@/pages/BrandDetailPage';
 import { BrandsPage } from '@/pages/BrandsPage';
@@ -77,7 +78,7 @@ export function AppRoutes({ adminElement }: AppRoutesProps) {
       <Route path="/checkout" element={<Navigate to="/products" replace />} />
 
       {/* Non-indexable Admin Route */}
-      <Route path="/admin" element={adminElement} />
+      <Route path={ADMIN_PATH} element={adminElement} />
 
       {/* Explicit 404 & Catch-all */}
       <Route path="/404" element={<NotFoundPage />} />

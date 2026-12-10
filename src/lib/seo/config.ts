@@ -39,7 +39,6 @@ export const SEO_CONFIG = {
     'Oman',
     'Bahrain',
   ] as const,
-  nonIndexablePrefixes: ['/admin', '/ar/admin', '/404'] as const,
   analytics: {
     gaMeasurementId: import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() ?? '',
     gscVerification: import.meta.env.VITE_GSC_VERIFICATION?.trim() ?? '',

@@ -44,6 +44,7 @@ export function buildElectronicsStoreSchema(): Record<string, unknown> {
     url: `${SEO_CONFIG.siteUrl}/`,
     image: SEO_CONFIG.ogImage,
     description: SEO_CONFIG.description,
+    priceRange: 'AED - Price on request',
     foundingDate: SEO_CONFIG.foundingDate,
     email: SEO_CONFIG.email,
     telephone: SEO_CONFIG.telephone,
@@ -146,14 +147,26 @@ export function buildProductJsonLd(
     productNode.gtin = product.gtin;
   }
 
-  // Per Section 13: Omit commercial Offer with fake/zero prices when pricing is "Price on request".
-  // Factual propertyValue specs are included from shortSpecs/specifications only.
+  // Omit commercial Offer with fake/zero prices when pricing is "Price on request".
+  // Emit factual PropertyValue specs from structured specifications or shortSpecs.
   if (product.specifications && product.specifications.length > 0) {
     productNode.additionalProperty = product.specifications.map((spec) => ({
       '@type': 'PropertyValue',
       name: spec.label,
       value: spec.value,
     }));
+  } else if (product.shortSpecs.trim().length > 0) {
+    const specTokens = product.shortSpecs
+      .split('|')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (specTokens.length > 0) {
+      productNode.additionalProperty = specTokens.map((token, index) => ({
+        '@type': 'PropertyValue',
+        name: `Feature ${index + 1}`,
+        value: token,
+      }));
+    }
   }
 
   const breadcrumbs = buildBreadcrumbSchema([
@@ -295,6 +308,58 @@ export function buildContactJsonLd(path = '/contact'): Record<string, unknown> {
       },
       buildElectronicsStoreSchema(),
       buildOrganizationSchema(),
+    ],
+  };
+}
+
+export function buildAboutJsonLd(path = '/about'): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        name: `About ${SEO_CONFIG.businessName}`,
+        description: SEO_CONFIG.description,
+        url: buildCanonicalUrl(path),
+      },
+      buildElectronicsStoreSchema(),
+      buildOrganizationSchema(),
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'About Us', path },
+      ]),
+    ],
+  };
+}
+
+export function buildHubListJsonLd(options: {
+  name: string;
+  description: string;
+  path: string;
+  breadcrumbs: BreadcrumbItem[];
+  items: Array<{ name: string; path: string }>;
+}): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: options.name,
+        description: options.description,
+        url: buildCanonicalUrl(options.path),
+      },
+      {
+        '@type': 'ItemList',
+        name: options.name,
+        numberOfItems: options.items.length,
+        itemListElement: options.items.slice(0, 36).map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          url: buildCanonicalUrl(item.path),
+        })),
+      },
+      buildBreadcrumbSchema(options.breadcrumbs),
     ],
   };
 }

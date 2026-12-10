@@ -198,6 +198,51 @@
   }
 }
 
+@keyframes page-focus-in {
+  0% {
+    opacity: 0.72;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-reveal-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panel-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes status-beacon {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
 .animate-dice-in {
   animation: hero-dice-in 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
   transform-origin: center center;
@@ -214,6 +259,30 @@
 
 .animate-dice-delay-2 {
   animation-delay: 180ms;
+}
+
+.animate-page-focus {
+  animation: page-focus-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-reveal {
+  animation: hero-reveal-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-delay-1 {
+  animation-delay: 90ms;
+}
+
+.animate-hero-delay-2 {
+  animation-delay: 180ms;
+}
+
+.animate-panel-pop {
+  animation: panel-pop-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-status-beacon {
+  animation: status-beacon 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 @keyframes brand-train-rtl {
@@ -239,6 +308,10 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-dice-in,
   .animate-dice-out,
+  .animate-page-focus,
+  .animate-hero-reveal,
+  .animate-panel-pop,
+  .animate-status-beacon,
   .animate-brand-train {
     animation: none;
   }

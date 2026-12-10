@@ -24,10 +24,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import {
-  getCatalogPublishStatus,
-  publishProductToSharedCatalog,
-} from '@/lib/catalogRepository';
 import { resizeAndCompressImage } from '@/lib/imageProcessor';
 import {
   deleteSellerProduct,
@@ -38,10 +34,10 @@ import {
 } from '@/lib/productService';
 import { buildStaticPageMeta, getProductSlug } from '@/lib/seo';
 import {
-  ADMIN_PASSCODE,
-  isDefaultAdminPasscode,
+  ADMIN_PATH,
   PRICE_ON_REQUEST_LABEL,
   siteConfig,
+  verifyAdminPasscode,
 } from '@/lib/site';
 import { useToast } from '@/lib/toastContext';
 import { useCatalog } from '@/lib/useCatalog';
@@ -60,8 +56,6 @@ const CATEGORY_DEFAULT_IMAGE: Record<ProductCategory, string> = {
   Games: '/images/products/game-case-collection.jpg',
   Accessories: '/images/products/acc-controller.jpg',
 };
-
-const ADMIN_SESSION_KEY = 'maazhub_v2_admin_unlocked';
 
 interface ProductFormState {
   name: string;
@@ -88,17 +82,14 @@ const INITIAL_FORM: ProductFormState = {
 };
 
 /**
- * Passcode-protected Seller Admin portal for Maaz Hub Electronics Trading LLC
- * catalog management (add/edit products, multi-image uploads, and JSON export/import).
+ * Local catalog draft & JSON export tool for Maaz Hub Electronics Trading LLC
+ * (no server auth on static hosting; edits stay in browser localStorage until exported).
  */
 export function AdminPage() {
-  const { products, sellerProducts } = useCatalog();
+  const { products, sellerProducts } = useCatalog({ includeUnpublished: true });
   const { showToast } = useToast();
 
-  const [unlocked, setUnlocked] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return window.sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
-  });
+  const [unlocked, setUnlocked] = useState(false);
   const [passcodeInput, setPasscodeInput] = useState('');
   const [passcodeError, setPasscodeError] = useState('');
   const [failedAttempts, setFailedAttempts] = useState(0);
@@ -109,12 +100,13 @@ export function AdminPage() {
   const [catalogSearch, setCatalogSearch] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<ProductFormState>(INITIAL_FORM);
+  const [imagePathInput, setImagePathInput] = useState('');
   const [formError, setFormError] = useState('');
   const [isProcessingImages, setIsProcessingImages] = useState(false);
 
   const importInputRef = useRef<HTMLInputElement>(null);
 
-  const handleLogin = (event: FormEvent) => {
+  const handleLogin = async (event: FormEvent) => {
     event.preventDefault();
     const now = Date.now();
     if (lockedUntil && now < lockedUntil) {
@@ -123,29 +115,28 @@ export function AdminPage() {
       return;
     }
 
-    if (passcodeInput === ADMIN_PASSCODE) {
+    const isValid = await verifyAdminPasscode(passcodeInput);
+    if (isValid) {
       setUnlocked(true);
       setFailedAttempts(0);
       setLockedUntil(null);
       setPasscodeError('');
       setPasscodeInput('');
-      window.sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
     } else {
       const nextAttempts = failedAttempts + 1;
-      setFailedAttempts(nextAttempts);
       if (nextAttempts >= 5) {
-        setLockedUntil(now + 30_000);
         setFailedAttempts(0);
+        setLockedUntil(now + 30_000);
         setPasscodeError('Too many failed attempts. Locked for 30 seconds.');
       } else {
-        setPasscodeError('Incorrect admin passcode.');
+        setFailedAttempts(nextAttempts);
+        setPasscodeError('Incorrect admin password.');
       }
     }
   };
 
   const handleLogout = () => {
     setUnlocked(false);
-    window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
   };
 
   const handleImageUpload = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -235,21 +226,20 @@ export function AdminPage() {
     try {
       if (editingId) {
         const updated = updateSellerProduct(editingId, payload);
-        if (updated) void publishProductToSharedCatalog(updated);
         showToast({
-          title: 'Product updated',
-          description: `${payload.name} (/products/${getProductSlug(updated ?? { id: editingId, name: payload.name })}) updated (${publishStatus.mode}).`,
+          title: 'Product updated (local draft)',
+          description: `${payload.name} (/products/${getProductSlug(updated ?? { id: editingId, name: payload.name })}) saved in this browser.`,
         });
       } else {
         const saved = saveSellerProduct(payload);
-        void publishProductToSharedCatalog(saved);
         showToast({
-          title: 'Product added',
-          description: `${payload.name} (/products/${getProductSlug(saved)}) added (${publishStatus.mode}).`,
+          title: 'Product added (local draft)',
+          description: `${payload.name} (/products/${getProductSlug(saved)}) saved in this browser.`,
         });
       }
       setEditingId(null);
       setForm(INITIAL_FORM);
+      setImagePathInput('');
     } catch (err) {
       showToast({
         title: 'Save failed',
@@ -300,8 +290,36 @@ export function AdminPage() {
     }
   };
 
+  const handleAddImagePath = () => {
+    const cleaned = imagePathInput.trim();
+    if (!cleaned) return;
+    if (!cleaned.startsWith('/images/')) {
+      setFormError(
+        'Product image paths must start with /images/ (e.g. /images/products/item.webp).',
+      );
+      return;
+    }
+    if (form.images.length >= 4) {
+      showToast({
+        title: 'Image limit reached',
+        description: 'You can attach up to 4 images per product.',
+        variant: 'info',
+      });
+      return;
+    }
+    setFormError('');
+    setForm((prev) => ({
+      ...prev,
+      images: [...prev.images, cleaned].slice(0, 4),
+    }));
+    setImagePathInput('');
+  };
+
   const handleExport = () => {
     const json = exportMergedCatalogJson();
+    const hasEmbeddedDataImages = products.some((item) =>
+      item.images[0]?.startsWith('data:'),
+    );
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
@@ -310,8 +328,13 @@ export function AdminPage() {
     anchor.click();
     URL.revokeObjectURL(url);
     showToast({
-      title: 'Catalog exported',
-      description: 'Downloaded merged products.json catalog.',
+      title: hasEmbeddedDataImages
+        ? 'Catalog exported (replace data: images before build)'
+        : 'Catalog exported',
+      description: hasEmbeddedDataImages
+        ? 'Downloaded products.json. Replace any data:image/ URLs with /images/products/*.webp paths before running npm run build.'
+        : 'Downloaded merged products.json catalog.',
+      variant: hasEmbeddedDataImages ? 'info' : 'success',
     });
   };
 
@@ -347,9 +370,8 @@ export function AdminPage() {
       )
     : sourceList;
 
-  const publishStatus = getCatalogPublishStatus();
   const adminMeta = buildStaticPageMeta({
-    path: '/admin',
+    path: ADMIN_PATH,
     title: `Catalog Admin - ${siteConfig.name}`,
     description: `Manage ${siteConfig.name} catalog items and export/import product JSON.`,
     noIndex: true,
@@ -360,27 +382,6 @@ export function AdminPage() {
       <PageMeta meta={adminMeta} title={adminMeta.title} />
 
       <div className="w-full space-y-6 px-4 py-6 sm:px-6 md:py-8 lg:px-10 xl:px-12">
-        {unlocked ? (
-          <div className="rounded-card border border-border bg-surface-raised p-4 text-caption text-text-secondary">
-            <strong className="text-lime">Catalog Mode:</strong> {publishStatus.endpointLabel}
-          </div>
-        ) : null}
-        {unlocked && isDefaultAdminPasscode ? (
-          <div
-            role="alert"
-            className="flex items-start gap-3 rounded-card border border-danger/50 bg-danger/10 p-4 text-sm text-text-primary"
-          >
-            <AlertTriangle className="mt-0.5 size-5 shrink-0 text-danger" aria-hidden="true" />
-            <div>
-              <p className="font-semibold text-danger">
-                Default Admin Passcode Active
-              </p>
-              <p className="text-caption text-text-secondary">
-                Set <code className="text-text-primary">VITE_ADMIN_PASSCODE</code> in Netlify/Vercel or <code className="text-text-primary">.env</code> before public production use. Note: catalog edits stay in browser <code className="text-text-primary">localStorage</code> until exported.
-              </p>
-            </div>
-          </div>
-        ) : null}
 
         {!unlocked ? (
           <section className="mx-auto max-w-md rounded-card-lg border border-border bg-surface p-6 sm:p-8">
@@ -389,22 +390,23 @@ export function AdminPage() {
             </div>
             <h1 className="text-h2 font-bold text-text-primary">Catalog Admin</h1>
             <p className="mt-1 text-body text-text-secondary">
-              Enter your passcode to add, edit, or export products for {siteConfig.name}.
+              Enter your password to add, edit, or export products for {siteConfig.name}.
             </p>
-            <form onSubmit={handleLogin} className="mt-5 space-y-4">
+            <form onSubmit={handleLogin} autoComplete="off" className="mt-5 space-y-4">
               <div className="space-y-1.5">
                 <label
                   htmlFor="admin-passcode"
                   className="block text-sm font-medium text-text-primary"
                 >
-                  Admin Passcode
+                  Admin Password
                 </label>
                 <Input
                   id="admin-passcode"
                   type="password"
+                  autoComplete="new-password"
                   value={passcodeInput}
                   onChange={(e) => setPasscodeInput(e.target.value)}
-                  placeholder="Enter passcode"
+                  placeholder="Enter admin password"
                 />
                 {passcodeError ? (
                   <p className="text-caption text-danger">{passcodeError}</p>
@@ -462,7 +464,7 @@ export function AdminPage() {
             <div className="flex items-start gap-3 rounded-card border border-border bg-surface p-4 text-caption text-text-secondary">
               <Info className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden="true" />
               <p>
-                Storefront displays <strong className="text-lime">{PRICE_ON_REQUEST_LABEL}</strong> for every catalog entry. Click <strong className="text-text-primary">Edit</strong> on any product below to replace its photos or details, or check <strong className="text-text-primary">Feature in Hero Spotlight</strong> to place it on the Home banner. Changes save in browser <code className="text-text-primary">localStorage</code>; export JSON anytime to commit into <code className="text-text-primary">src/data/products.json</code>.
+                <strong className="text-lime">Local Draft Tool:</strong> Storefront displays <strong className="text-lime">{PRICE_ON_REQUEST_LABEL}</strong> for every entry. Edits here save only in this browser&apos;s <code className="text-text-primary">localStorage</code>; to publish publicly, click <strong className="text-text-primary">Export Products</strong>, update <code className="text-text-primary">src/data/products.json</code> with <code className="text-text-primary">/images/products/...</code> file paths, and rebuild <code className="text-text-primary">dist/</code>.
               </p>
             </div>
 
@@ -668,9 +670,31 @@ export function AdminPage() {
                     </div>
                   ) : null}
 
+                  <div className="space-y-2">
+                    <label htmlFor="prod-image-path" className="text-caption font-medium text-text-secondary">
+                      Public Image Path (recommended for export, e.g. /images/products/item.webp)
+                    </label>
+                    <div className="flex gap-2">
+                      <Input
+                        id="prod-image-path"
+                        value={imagePathInput}
+                        onChange={(e) => setImagePathInput(e.target.value)}
+                        placeholder="/images/products/sony-alpha-7-iv.webp"
+                      />
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={handleAddImagePath}
+                        disabled={form.images.length >= 4}
+                      >
+                        Add Path
+                      </Button>
+                    </div>
+                  </div>
+
                   <div className="space-y-1.5">
                     <label htmlFor="prod-images" className="text-caption font-medium text-text-secondary">
-                      Product Images (up to 4, resized to 800px)
+                      Or Preview Image File (local draft only, up to 4)
                     </label>
                     <Input
                       id="prod-images"
@@ -683,6 +707,18 @@ export function AdminPage() {
                   </div>
                 </div>
               </div>
+
+              {form.images.some((src) => src.startsWith('data:')) ? (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2.5 rounded-input border border-border bg-surface-raised p-3 text-caption text-text-secondary"
+                >
+                  <AlertTriangle className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden="true" />
+                  <p>
+                    Local uploaded images are stored as browser <code className="text-text-primary">data:</code> previews (~5 MB browser cap). Save WebP files into <code className="text-text-primary">public/images/products/</code> and use a <code className="text-text-primary">/images/products/...</code> path before committing <code className="text-text-primary">products.json</code> and building.
+                  </p>
+                </div>
+              ) : null}
 
               {form.images.length > 0 ? (
                 <div className="flex flex-wrap gap-3">

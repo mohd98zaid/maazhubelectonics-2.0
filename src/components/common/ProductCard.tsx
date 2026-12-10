@@ -18,6 +18,7 @@ export interface ProductCardProps {
   product: Product;
   onQuickView?: (product: Product) => void;
   showQuickView?: boolean;
+  priority?: boolean;
   className?: string;
 }
 
@@ -29,6 +30,7 @@ export function ProductCard({
   product,
   onQuickView,
   showQuickView = false,
+  priority = false,
   className,
 }: ProductCardProps) {
   const { pathname } = useLocation();
@@ -42,7 +44,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        'group flex flex-col justify-between rounded-card border border-border bg-surface p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-lime/50 sm:p-4',
+        'group flex flex-col justify-between rounded-card border border-border bg-surface p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-lime/50 hover:shadow-lg hover:shadow-bg/60 sm:p-4',
         className,
       )}
     >
@@ -57,7 +59,8 @@ export function ProductCard({
               alt={buildProductImageAlt(product)}
               width={product.imageWidth ?? 587}
               height={product.imageHeight ?? 800}
-              loading="lazy"
+              loading={priority ? 'eager' : 'lazy'}
+              fetchPriority={priority ? 'high' : undefined}
               decoding="async"
               className="size-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.04]"
             />
@@ -116,7 +119,7 @@ export function ProductCard({
             variant="outline"
             size="sm"
             onClick={() => onQuickView(product)}
-            className="min-h-11 w-full rounded-pill border-border text-xs font-semibold hover:border-lime hover:text-lime sm:min-h-9"
+            className="min-h-11 w-full rounded-pill border-border text-xs font-semibold transition-all duration-200 hover:border-lime hover:text-lime active:scale-[0.98] sm:min-h-9"
           >
             {isArabic ? AR_STRINGS.labels.quickView : 'Quick View'}
           </Button>

@@ -306,7 +306,6 @@ function ProductDetailView({ idOrSlug }: { idOrSlug: string }) {
               <div className="grid gap-3 sm:grid-cols-2">
                 <Button
                   type="button"
-                  size="lg"
                   onClick={() => {
                     const result = openProductWhatsApp(product, quantity);
                     if (result.demoMode) {
@@ -327,7 +326,7 @@ function ProductDetailView({ idOrSlug }: { idOrSlug: string }) {
                     ? AR_STRINGS.labels.requestQuoteWhatsapp
                     : 'Request Quote on WhatsApp'}
                 </Button>
-                <Button asChild variant="outline" size="lg">
+                <Button asChild variant="outline">
                   <Link
                     to={`${pfx}/contact?topic=${encodeURIComponent(product.name)}`}
                   >

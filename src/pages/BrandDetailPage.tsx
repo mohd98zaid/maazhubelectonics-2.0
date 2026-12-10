@@ -179,7 +179,6 @@ export function BrandDetailPage() {
               </p>
               <Button
                 type="button"
-                size="sm"
                 className="w-full"
                 onClick={() =>
                   openProductOnDemandWhatsApp(`${brand.name} equipment`)
@@ -213,8 +212,8 @@ export function BrandDetailPage() {
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-            {brandProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {brandProducts.map((product, index) => (
+              <ProductCard key={product.id} product={product} priority={index === 0} />
             ))}
           </div>
         </section>
@@ -240,8 +239,8 @@ export function BrandDetailPage() {
             </h2>
             <p className="text-caption leading-relaxed text-text-secondary">
               {isArabic
-                ? `تبحث عن موديل غير مدرج من ${brand.name}؟ تواصل معنا لتأكيد التوفر والشحن في دبي والخليج.`
-                : `Looking for a specific ${brand.name} SKU not shown above? Request custom UAE & GCC sourcing directly via WhatsApp.`}
+                ? `تبحث عن موديل غير مدرج من ${brand.name}؟ تواصل معنا عبر واتساب أو الهاتف الأرضي لتأكيد التوفر والرقم التسلسلي وتوقيت الشحن في دبي والإمارات ودول الخليج.`
+                : `Looking for a specific ${brand.name} SKU or accessory bundle not shown above? Request custom UAE & GCC sourcing directly via WhatsApp (+971 55 634 7555) or landline (04) 553 8510. Our Deira, Dubai trading desk confirms availability, serial verification, and courier timelines across all seven Emirates, Saudi Arabia, Qatar, Kuwait, Oman, and Bahrain.`}
             </p>
           </div>
         </section>

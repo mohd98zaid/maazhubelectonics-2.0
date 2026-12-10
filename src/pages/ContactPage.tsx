@@ -28,10 +28,10 @@ export function ContactPage() {
     path: contactPath,
     title: isArabic
       ? `تواصل معنا - ${AR_STRINGS.brandName}`
-      : `Contact Us - ${siteConfig.name}`,
+      : 'Contact Deira Dubai Desk (+971 55 634 7555) | Maaz Hub',
     description: isArabic
       ? `تواصل مع ${AR_STRINGS.brandName} في ديرة دبي عبر واتساب (${siteConfig.whatsappDisplay}) أو الهاتف (${siteConfig.landlineDisplay}).`
-      : `Contact ${siteConfig.name} at ${siteConfig.location} on WhatsApp (${siteConfig.whatsappDisplay}), landline ${siteConfig.landlineDisplay}, or ${siteConfig.supportEmail}.`,
+      : `Message Maaz Hub Deira, Dubai on WhatsApp (${siteConfig.whatsappDisplay}), call ${siteConfig.landlineDisplay}, or email ${siteConfig.supportEmail} for quotes.`,
     isArabic,
   });
 
@@ -47,7 +47,7 @@ export function ContactPage() {
         <div className="space-y-3">
           <div className="flex items-center gap-3">
             <span className="h-7 w-1 rounded-pill bg-lime" aria-hidden="true" />
-            <h1 className="text-h1 font-bold text-text-primary">
+            <h1 className="text-h1 font-bold text-text-primary sm:text-display">
               {isArabic
                 ? `تواصل مع ${AR_STRINGS.brandName}`
                 : `Contact ${siteConfig.name}`}
@@ -82,7 +82,6 @@ export function ContactPage() {
             </div>
             <Button
               type="button"
-              size="lg"
               onClick={() => {
                 trackSeoEvent('contact_form_submit', {
                   channel: 'whatsapp',
@@ -126,7 +125,7 @@ export function ContactPage() {
                 {siteConfig.landlineDisplay}
               </p>
             </div>
-            <Button asChild variant="outline" size="lg">
+            <Button asChild variant="outline">
               <a href={`tel:${siteConfig.landlineTel}`}>
                 <Phone aria-hidden="true" />
                 {isArabic
@@ -155,7 +154,7 @@ export function ContactPage() {
                 {siteConfig.supportEmail}
               </p>
             </div>
-            <Button asChild variant="outline" size="lg">
+            <Button asChild variant="outline">
               <a href={`mailto:${siteConfig.supportEmail}`}>
                 <Mail aria-hidden="true" />
                 {isArabic ? 'إرسال بريد إلكتروني' : 'Send Email'}
@@ -184,11 +183,23 @@ export function ContactPage() {
               <p>
                 {isArabic
                   ? 'من الاثنين إلى السبت، 10:00 صباحاً حتى 8:00 مساءً بتوقيت الإمارات. أرسل اسم الموديل والكمية لأسرع استجابة.'
-                  : 'Monday to Saturday, 10:00 AM - 8:00 PM GST. Include the model name and quantity for the fastest quote response.'}
+                  : 'Monday to Saturday, 10:00 AM - 8:00 PM UAE Time. Include the model name and quantity for the fastest quote response.'}
               </p>
             </div>
           </div>
         </div>
+        <section className="rounded-card-lg border border-border bg-surface p-6 text-caption leading-relaxed text-text-secondary">
+          <h2 className="mb-2 text-h3 font-semibold text-text-primary">
+            {isArabic
+              ? 'نطاق التوصيل وإرشادات طلب السعر السريع'
+              : 'UAE & GCC Coverage & Fast Quotation Checklist'}
+          </h2>
+          <p>
+            {isArabic
+              ? 'نخدم جميع إمارات الدولة السبع بما في ذلك دبي وأبوظبي والشارقة والعين، بالإضافة إلى التوريد والشحن لدول الخليج: السعودية وقطر والكويت وعُمان والبحرين. لسرعة الرد، اذكر اسم الموديل والكمية ومدينة الاستلام.'
+              : `From our Deira, Dubai trading office, ${siteConfig.name} supports direct local courier handoffs across Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, and Al Ain, alongside insured commercial and creator dispatches to Saudi Arabia, Qatar, Kuwait, Oman, and Bahrain. Share the exact camera model, lens mount, accessory bundle, quantity, and delivery city for a fast live quotation or Product on demand availability check.`}
+          </p>
+        </section>
       </div>
     </PageShell>
   );

@@ -3,23 +3,22 @@ import {
   listProducts,
   listSellerProducts,
   PRODUCTS_UPDATED_EVENT,
+  type ListProductsOptions,
 } from '@/lib/productService';
 import type { Product } from '@/types/store';
 
-export function useCatalog() {
-  const [products, setProducts] = useState<Product[]>(() => listProducts());
+export function useCatalog(options: ListProductsOptions = {}) {
+  const includeUnpublished = Boolean(options.includeUnpublished);
+  const [products, setProducts] = useState<Product[]>(() =>
+    listProducts({ includeUnpublished }),
+  );
   const [sellerProducts, setSellerProducts] = useState<Product[]>(() =>
     listSellerProducts(),
   );
-  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setIsLoading(false);
-    }, 60);
-
     const refresh = () => {
-      setProducts(listProducts());
+      setProducts(listProducts({ includeUnpublished }));
       setSellerProducts(listSellerProducts());
     };
 
@@ -27,11 +26,10 @@ export function useCatalog() {
     window.addEventListener('storage', refresh);
 
     return () => {
-      window.clearTimeout(timer);
       window.removeEventListener(PRODUCTS_UPDATED_EVENT, refresh);
       window.removeEventListener('storage', refresh);
     };
-  }, []);
+  }, [includeUnpublished]);
 
-  return { products, sellerProducts, isLoading };
+  return { products, sellerProducts };
 }

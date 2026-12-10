@@ -3,6 +3,7 @@ import { getEligibleBrands } from '@/data/brandDetails';
 import { CATEGORY_DEFINITIONS, getCategoryProducts } from '@/data/categories';
 import { BUYING_GUIDES } from '@/data/guides';
 import baseProductsData from '@/data/products.json';
+import { ADMIN_PATH } from '@/lib/site';
 import type { Product } from '@/types/store';
 import { getProductSlug } from './slug';
 
@@ -197,5 +198,5 @@ export function getAllPrerenderPaths(
   catalogProducts: Product[] = baseProductsData as Product[],
 ): string[] {
   const indexable = getIndexableRoutes(catalogProducts).map((r) => r.path);
-  return [...indexable, '/admin', '/404'];
+  return [...indexable, ADMIN_PATH, '/404'];
 }

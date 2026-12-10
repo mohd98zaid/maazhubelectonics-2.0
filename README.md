@@ -15,9 +15,9 @@ npm install
 npm run dev
 ```
 
-## Production Build & Netlify / Vercel Deployment
+## Production Build & Deployment
 
-Configured with `base: '/'` in `vite.config.ts`, `vercel.json`, and `netlify.toml` (Node 22 + SPA redirect):
+Configured with `base: '/'` in `vite.config.ts`, `netlify.toml`, and generated `dist/.htaccess` for Apache / GoDaddy hosting:
 
 ```bash
 npm run lint

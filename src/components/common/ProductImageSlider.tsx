@@ -196,6 +196,8 @@ export function ProductImageSlider({
                 <img
                   src={src}
                   alt={`${alt} thumbnail ${index + 1}`}
+                  width={48}
+                  height={48}
                   draggable={false}
                   referrerPolicy="no-referrer"
                   className="size-full select-none object-contain p-1"

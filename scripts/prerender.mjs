@@ -192,6 +192,72 @@ async function run() {
   ];
   fs.writeFileSync(path.join(DIST_DIR, '_redirects'), redirectLines.join('\n'), 'utf-8');
 
+  // Generate GoDaddy / Apache .htaccess matching Netlify redirects, headers, and genuine 404
+  const htaccessLines = [
+    '# GoDaddy / Apache static SEO configuration for Maaz Hub Electronics Trading LLC',
+    'Options -Indexes',
+    'DirectoryIndex index.html',
+    'DirectorySlash Off',
+    'ErrorDocument 404 /404.html',
+    '',
+    '<IfModule mod_rewrite.c>',
+    '  RewriteEngine On',
+    '',
+    '  # Force HTTPS and non-www canonical host (skip localhost)',
+    '  RewriteCond %{HTTP_HOST} !^localhost [NC]',
+    '  RewriteCond %{HTTP_HOST} !^127\\.0\\.0\\.1 [NC]',
+    '  RewriteCond %{HTTPS} !=on [OR]',
+    '  RewriteCond %{HTTP_HOST} ^www\\. [NC]',
+    '  RewriteRule ^ https://maazhubelectonics.com%{REQUEST_URI} [R=301,L]',
+    '',
+    '  # Legacy product ID 301 redirects',
+    ...Object.entries(seoBuildContext.legacyProductMap).flatMap(([id, slug]) =>
+      arEnabled
+        ? [
+            `  RewriteRule ^products/${id}/?$ /products/${slug} [R=301,L]`,
+            `  RewriteRule ^ar/products/${id}/?$ /ar/products/${slug} [R=301,L]`,
+          ]
+        : [
+            `  RewriteRule ^products/${id}/?$ /products/${slug} [R=301,L]`,
+            `  RewriteRule ^ar/products/${id}/?$ /products/${slug} [R=301,L]`,
+          ],
+    ),
+    ...(!arEnabled
+      ? [
+          '',
+          '  # Redirect Arabic routes to English while Arabic localization is hidden',
+          '  RewriteRule ^ar/?$ / [R=301,L]',
+          '  RewriteRule ^ar/(.*)$ /$1 [R=301,L]',
+        ]
+      : []),
+    '',
+    '  # Legacy retired cart/checkout routes',
+    '  RewriteRule ^cart/?$ /products [R=301,L]',
+    '  RewriteRule ^checkout/?$ /products [R=301,L]',
+    '',
+    '  # Serve prerendered directory/index.html cleanly without trailing-slash redirect',
+    '  RewriteCond %{REQUEST_FILENAME} -d',
+    '  RewriteCond %{REQUEST_FILENAME}/index.html -f',
+    '  RewriteRule ^(.+?)/?$ $1/index.html [L]',
+    '</IfModule>',
+    '',
+    '<IfModule mod_headers.c>',
+    '  Header always set X-Content-Type-Options "nosniff"',
+    '  Header always set X-Frame-Options "DENY"',
+    '  Header always set Referrer-Policy "strict-origin-when-cross-origin"',
+    '  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"',
+    '',
+    '  <FilesMatch "\\.(js|css|woff2)$">',
+    '    Header set Cache-Control "public, max-age=31536000, immutable"',
+    '  </FilesMatch>',
+    '  <FilesMatch "\\.(webp|png|jpg|jpeg|svg)$">',
+    '    Header set Cache-Control "public, max-age=604800"',
+    '  </FilesMatch>',
+    '</IfModule>',
+    '',
+  ];
+  fs.writeFileSync(path.join(DIST_DIR, '.htaccess'), htaccessLines.join('\n'), 'utf-8');
+
   // Clean up temporary SSR bundle artifacts
   fs.rmSync(SSR_DIR, { recursive: true, force: true });
 

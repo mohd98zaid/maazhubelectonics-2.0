@@ -1,4 +1,25 @@
 User-agent: *
 Allow: /
+Disallow: /404
 
+# AI Search & Citation Crawlers
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Directory for LLMs: https://maazhubelectonics.com/llms.txt
 Sitemap: https://maazhubelectonics.com/sitemap.xml

@@ -158,8 +158,8 @@ export function GuideDetailPage() {
                 : 'Featured Equipment Mentioned in This Guide'}
             </h2>
             <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-              {relatedProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
+              {relatedProducts.map((product, index) => (
+                <ProductCard key={product.id} product={product} priority={index === 0} />
               ))}
             </div>
           </section>

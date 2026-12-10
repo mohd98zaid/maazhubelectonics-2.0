@@ -46,14 +46,14 @@ export function ToastProvider({ children }: ToastProviderProps) {
       <div
         aria-live="polite"
         aria-atomic="true"
-        className="pointer-events-none fixed right-4 bottom-20 z-50 flex w-[calc(100vw-2rem)] max-w-sm flex-col gap-2 md:bottom-6"
+        className="pointer-events-none fixed right-4 bottom-22 z-50 flex w-[calc(100vw-2rem)] max-w-sm flex-col gap-2 lg:bottom-6"
       >
         {toasts.map((toast) => (
           <div
             key={toast.id}
             role="status"
             className={cn(
-              'pointer-events-auto flex items-start gap-3 rounded-card border bg-surface-raised p-4 shadow-xl',
+              'animate-panel-pop pointer-events-auto flex items-start gap-3 rounded-card border bg-surface-raised p-4 shadow-xl',
               toast.variant === 'error' ? 'border-danger/60' : 'border-border',
             )}
           >

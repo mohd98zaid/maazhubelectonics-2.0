@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { FloatingWhatsAppButton } from './FloatingWhatsAppButton';
 import { Footer } from './Footer';
@@ -21,10 +22,15 @@ export function PageShell({
   hideFloatingWhatsApp = false,
   className,
 }: PageShellProps) {
+  const { pathname } = useLocation();
   return (
     <div className="flex min-h-screen flex-col bg-bg text-text-primary">
       <Navbar />
-      <main className={cn('flex-1', className)}>{children}</main>
+      <main className={cn('flex-1', className)}>
+        <div key={pathname} className="animate-page-focus">
+          {children}
+        </div>
+      </main>
       {!hideFooter ? <Footer /> : null}
       <MobileTabBar />
       {!hideFloatingWhatsApp ? <FloatingWhatsAppButton /> : null}

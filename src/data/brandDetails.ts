@@ -39,23 +39,23 @@ const BRAND_INTROS: Record<string, { en: string; ar: string }> = {
     ar: 'كاميرات نيكون Z وعدسات NIKKOR التيليفوتو المفحوصة في مكتبنا بديرة دبي.',
   },
   FUJIFILM: {
-    en: 'Hybrid Instax instant cameras and genuine instant film packs supplied across Dubai, UAE, and GCC.',
+    en: 'Hybrid Instax instant cameras and genuine mini film packs verified in Deira, Dubai with fast UAE courier and GCC WhatsApp quoting.',
     ar: 'كاميرات FUJIFILM Instax الفورية وأفلام التصوير الأصلية في دبي والإمارات ودول الخليج.',
   },
   Insta360: {
-    en: 'Dual-lens 360 cameras and modular imaging bundles designed for immersive creator workflows and virtual tours.',
+    en: 'Dual-lens 8K 360 cameras and modular creator bundles verified in Dubai for immersive filming, virtual tours, and UAE/GCC shipping.',
     ar: 'كاميرات Insta360 للتصوير بزاوية 360 درجة والمشاريع الإبداعية والجولات الافتراضية.',
   },
   Tamron: {
-    en: 'Fast F2.8 E-Mount zoom lenses offering compact portability and crisp optical performance for UAE photographers.',
+    en: 'Fast F2.8 E-Mount zoom lenses offering compact portability and crisp optical performance for UAE photographers and studios.',
     ar: 'عدسات تامرون F2.8 المدمجة لكاميرات سوني بأداء بصري متميز في الإمارات.',
   },
   GoPro: {
-    en: '8K 360 action cameras and mounting accessories built for outdoor, marine, and desert filming in the GCC.',
+    en: '8K 360 action cameras and genuine mounting accessories checked in Deira, Dubai for outdoor, marine, and desert shoots across the GCC.',
     ar: 'كاميرات GoPro بدقة 8K وإكسسوارات التثبيت للتصوير الخارجي والرياضات في الخليج.',
   },
   RODE: {
-    en: 'On-camera shotgun microphones and windshield shock-mount kits trusted by filmmakers and broadcast crews.',
+    en: 'On-camera shotgun microphones and windshield shock-mount kits inspected in Dubai for UAE filmmakers, news crews, and studio creators.',
     ar: 'ميكروفونات RODE الاحترافية وأنظمة عزل الرياح لصناع الأفلام والمراسلين.',
   },
 };
@@ -90,7 +90,7 @@ export function getEligibleBrands(
       titleHeadlineAr: `معدات ${brandName} في دبي والإمارات والخليج`,
       intro:
         custom?.en ??
-        `${brandName} ${categories.toLowerCase()} hardware supplied across Dubai, UAE, and GCC by Maaz Hub Electronics Trading LLC (Est. 2013) on a Price on request basis.`,
+        `${brandName} ${categories.toLowerCase()} hardware verified in Deira, Dubai (Est. 2013) with UAE same-day courier and GCC delivery on WhatsApp quote.`,
       introAr:
         custom?.ar ??
         `منتجات ${brandName} (${categories}) متوفرة عبر شركة معاذ هاب لتجارة الإلكترونيات في دبي والإمارات ودول الخليج بالتسعير عند الطلب.`,

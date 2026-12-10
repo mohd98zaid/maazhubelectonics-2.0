@@ -28,8 +28,8 @@ export const REGION_PAGES: Record<'dubai' | 'uae-gcc', RegionPageData> = {
     badgeAr: 'مكتب ديرة، دبي - منذ 2013',
     h1: 'Camera, Lens & Gaming Supplier in Deira, Dubai',
     h1Ar: 'مورد الكاميرات والعدسات وأجهزة الألعاب في ديرة، دبي',
-    seoTitle: `Camera & Electronics Supplier in Dubai, UAE - ${siteConfig.shortName}`,
-    seoDescription: `Visit or contact ${siteConfig.name} at ${siteConfig.location} for cameras, lenses, microphones, gimbals, and gaming gear in Dubai. Call ${siteConfig.landlineDisplay}.`,
+    seoTitle: `Camera & Electronics Supplier Dubai, UAE | ${siteConfig.shortName}`,
+    seoDescription: `Verified Sony, Canon, DJI, SIGMA & Nikon cameras, lenses & gaming gear from our Deira, Dubai office (403). Same-day Dubai courier. Call ${siteConfig.landlineDisplay}.`,
     seoTitleAr: `مورد الكاميرات والإلكترونيات في ديرة دبي - معاذ هاب`,
     seoDescriptionAr: `تواصل مع معاذ هاب لتجارة الإلكترونيات في ديرة دبي (${siteConfig.location}) للاستفسار عن الكاميرات والعدسات وأجهزة الألعاب.`,
     lead: `Operating from ${siteConfig.location} since 2013, our trading desk handles direct studio quotes, physical serial inspection, and same-day Dubai courier handoffs across Deira, Bur Dubai, Business Bay, DIFC, and Media City.`,
@@ -75,7 +75,7 @@ export const REGION_PAGES: Record<'dubai' | 'uae-gcc', RegionPageData> = {
     faqs: [
       {
         question: 'Where is Maaz Hub Electronics located in Dubai?',
-        answer: `${siteConfig.name} operates at ${siteConfig.location}. Office hours are Monday to Saturday, 10:00 AM - 8:00 PM GST.`,
+        answer: `${siteConfig.name} operates at ${siteConfig.location}. Office hours are Monday to Saturday, 10:00 AM - 8:00 PM UAE Time.`,
       },
       {
         question: 'How do I get current Dubai prices for listed cameras?',
@@ -101,8 +101,8 @@ export const REGION_PAGES: Record<'dubai' | 'uae-gcc', RegionPageData> = {
     badgeAr: 'التوزيع الإقليمي - الإمارات ودول الخليج',
     h1: 'UAE & GCC Electronics Supply & Wholesale Sourcing',
     h1Ar: 'توريد وتجارة الكاميرات والإلكترونيات في الإمارات ودول الخليج',
-    seoTitle: `UAE & GCC Camera & Electronics Trading - ${siteConfig.name}`,
-    seoDescription: `Cross-border UAE & GCC camera, lens, audio, and gaming hardware quoting from Dubai to Saudi Arabia, Qatar, Kuwait, Oman, and Bahrain.`,
+    seoTitle: `UAE & GCC Camera & Electronics Supplier | ${siteConfig.shortName}`,
+    seoDescription: `UAE & GCC camera, lens, audio & gaming hardware supply from Dubai to Saudi Arabia, Qatar, Kuwait, Oman & Bahrain. WhatsApp quotes within 24h.`,
     seoTitleAr: `تجارة وتوريد الكاميرات والإلكترونيات في الإمارات والخليج - معاذ هاب`,
     seoDescriptionAr: `خدمات التسعير والتوريد والشحن التجاري للكاميرات والعدسات ومعدات التصوير من دبي إلى الإمارات والسعودية وقطر والكويت وعمان والبحرين.`,
     lead:

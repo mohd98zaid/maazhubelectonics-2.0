@@ -8,7 +8,7 @@ import {
   getCategoryProducts,
 } from '@/data/categories';
 import { AR_STRINGS } from '@/lib/i18n/ar';
-import { buildStaticPageMeta, isArabicPathname } from '@/lib/seo';
+import { buildHubListJsonLd, buildStaticPageMeta, isArabicPathname } from '@/lib/seo';
 import { useCatalog } from '@/lib/useCatalog';
 
 /**
@@ -29,16 +29,32 @@ export function CategoriesIndexPage() {
     path: `${pfx}/categories`,
     title: isArabic
       ? `${AR_STRINGS.labels.allCategories} - ${AR_STRINGS.brandName}`
-      : 'Camera, Lens & Gaming Categories in Dubai & UAE',
+      : 'Camera, Lens & Gaming Categories Dubai',
     description: isArabic
       ? 'تصفح أقسام الكاميرات والعدسات والمثبتات والميكروفونات وأجهزة الألعاب المتوفرة في دبي والإمارات.'
-      : 'Browse verified mirrorless cameras, 360 action cameras, zoom lenses, wireless microphones, gimbals, and gaming categories in Dubai and UAE.',
+      : 'Browse verified mirrorless cameras, 360 action cameras, zoom lenses, wireless microphones, gimbals, and gaming gear in Dubai & UAE.',
     isArabic,
   });
 
   return (
     <PageShell>
-      <PageMeta meta={meta} title={meta.title} />
+      <PageMeta
+        meta={meta}
+        title={meta.title}
+        jsonLd={buildHubListJsonLd({
+          name: isArabic ? 'أقسام المعدات في معاذ هاب دبي' : 'Equipment Categories',
+          description: meta.description,
+          path: `${pfx}/categories`,
+          breadcrumbs: [
+            { name: isArabic ? AR_STRINGS.nav.home : 'Home', path: pfx || '/' },
+            { name: isArabic ? AR_STRINGS.nav.categories : 'Categories', path: `${pfx}/categories` },
+          ],
+          items: populatedCategories.map(({ cat }) => ({
+            name: isArabic ? cat.nameAr : cat.name,
+            path: `${pfx}/categories/${cat.slug}`,
+          })),
+        })}
+      />
 
       <div className="w-full space-y-8 px-4 py-6 sm:px-6 md:py-10 lg:px-10 xl:px-12">
         <nav
@@ -56,7 +72,7 @@ export function CategoriesIndexPage() {
 
         <section className="space-y-3 rounded-card-lg border border-border bg-surface p-6 sm:p-8">
           <Badge>{isArabic ? AR_STRINGS.labels.uaeGccCoverage : 'UAE & GCC Equipment Categories'}</Badge>
-          <h1 className="text-h1 font-bold text-text-primary">
+          <h1 className="text-h1 font-bold text-text-primary sm:text-display">
             {isArabic
               ? 'أقسام المعدات في معاذ هاب دبي'
               : 'Browse Equipment by Category'}
