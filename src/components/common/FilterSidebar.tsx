@@ -5,7 +5,6 @@ import { AR_STRINGS } from '@/lib/i18n/ar';
 import type { ProductFilterState } from '@/lib/productFilters';
 import { isArabicPathname } from '@/lib/seo/canonical';
 import { cn } from '@/lib/utils';
-import { STOCK_STATUSES, type StockStatus } from '@/types/store';
 
 export interface FilterSidebarProps {
   filters: ProductFilterState;
@@ -37,16 +36,6 @@ export function FilterSidebar({
       brands: exists
         ? filters.brands.filter((b) => b !== brand)
         : [...filters.brands, brand],
-    });
-  };
-
-  const toggleAvailability = (status: StockStatus) => {
-    const exists = filters.availability.includes(status);
-    onChange({
-      ...filters,
-      availability: exists
-        ? filters.availability.filter((s) => s !== status)
-        : [...filters.availability, status],
     });
   };
 
@@ -97,34 +86,6 @@ export function FilterSidebar({
                     <span>{brand}</span>
                   </span>
                   <span className="text-text-muted">({brandCounts[brand] ?? 0})</span>
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
-
-        <Separator className="bg-border" />
-
-        <fieldset className="space-y-2.5">
-          <legend className="text-sm font-semibold text-text-primary">
-            {isArabic ? AR_STRINGS.labels.availability : 'Availability'}
-          </legend>
-          <div className="space-y-2 pt-1">
-            {STOCK_STATUSES.map((status) => {
-              const checked = filters.availability.includes(status);
-              const id = `filter-stock-${status.replace(/\s+/g, '-')}`;
-              return (
-                <label
-                  key={status}
-                  htmlFor={id}
-                  className="flex min-h-9 cursor-pointer items-center gap-2.5 text-caption text-text-secondary hover:text-text-primary"
-                >
-                  <Checkbox
-                    id={id}
-                    checked={checked}
-                    onCheckedChange={() => toggleAvailability(status)}
-                  />
-                  <span>{isArabic ? AR_STRINGS.stockMap[status] : status}</span>
                 </label>
               );
             })}

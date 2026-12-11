@@ -1,5 +1,4 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   AR_STRINGS,
@@ -37,7 +36,6 @@ export function ProductCard({
   const isArabic = isArabicPathname(pathname);
   const localePrefix = isArabic ? '/ar' : '';
   const productHref = `${localePrefix}/products/${getProductSlug(product)}`;
-  const isOutOfStock = product.stockStatus === 'Out of Stock';
   const imageSrc = product.images[0] ?? '/images/products/angle-detail.svg';
   const localizedCopy = isArabic ? getArabicProductCopy(product) : product;
 
@@ -65,22 +63,6 @@ export function ProductCard({
               className="size-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.04]"
             />
           </Link>
-
-          <div className="pointer-events-none absolute top-2 left-2 flex flex-wrap gap-1.5">
-            {isOutOfStock ? (
-              <Badge variant="destructive">
-                {isArabic ? AR_STRINGS.stockMap['Out of Stock'] : 'Out of Stock'}
-              </Badge>
-            ) : product.stockStatus === 'Pre Order' ? (
-              <Badge variant="secondary">
-                {isArabic ? AR_STRINGS.stockMap['Pre Order'] : 'Pre Order'}
-              </Badge>
-            ) : (
-              <Badge>
-                {isArabic ? AR_STRINGS.stockMap['In Stock'] : 'In Stock'}
-              </Badge>
-            )}
-          </div>
         </div>
 
         <div className="mt-3 space-y-1">

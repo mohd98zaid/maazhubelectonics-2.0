@@ -78,7 +78,6 @@ export function buildProductWhatsAppMessage(
     `• *Product:* ${product.name}`,
     `• *Brand:* ${product.brand}`,
     `• *Quantity:* ${safeQty}`,
-    `• *Availability:* ${product.stockStatus}`,
     `• *Pricing:* ${PRICE_ON_REQUEST_LABEL}`,
     WA_DIVIDER,
     '*Product Link:*',

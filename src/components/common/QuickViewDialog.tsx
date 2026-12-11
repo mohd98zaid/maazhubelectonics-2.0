@@ -45,7 +45,6 @@ export function QuickViewDialog({
   const isArabic = isArabicPathname(pathname);
   const localePrefix = isArabic ? '/ar' : '';
   const productUrl = `${localePrefix}/products/${getProductSlug(product)}`;
-  const isOutOfStock = product.stockStatus === 'Out of Stock';
   const localizedCopy = isArabic ? getArabicProductCopy(product) : product;
 
   return (
@@ -63,19 +62,6 @@ export function QuickViewDialog({
         <DialogHeader>
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="secondary">{product.brand}</Badge>
-            <Badge
-              variant={
-                isOutOfStock
-                  ? 'destructive'
-                  : product.stockStatus === 'Pre Order'
-                    ? 'outline'
-                    : 'default'
-              }
-            >
-              {isArabic
-                ? AR_STRINGS.stockMap[product.stockStatus]
-                : product.stockStatus}
-            </Badge>
           </div>
           <DialogTitle className="pt-1 text-h2 font-bold text-text-primary">
             {product.name}
@@ -114,7 +100,6 @@ export function QuickViewDialog({
                 <QuantityStepper
                   value={quantity}
                   onChange={setQuantity}
-                  disabled={isOutOfStock}
                 />
               </div>
 

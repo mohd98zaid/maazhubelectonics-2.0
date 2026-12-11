@@ -123,55 +123,83 @@ export function Navbar({ className }: NavbarProps) {
           className,
         )}
       >
-        <div className="relative flex h-20 w-full items-center justify-between gap-2 px-3 sm:px-6 lg:h-24 lg:px-5 xl:px-12">
-          <BrandLogo to={localePrefix || '/'} className="shrink-0" />
+        <div className="relative flex h-20 w-full items-center px-3 sm:px-6 lg:h-24 lg:px-5 xl:px-12">
+          {/* Mobile & Tablet (< lg): Logo Icon left, Brand Name dead-center, Search right */}
+          <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2 lg:hidden">
+            <BrandLogo
+              to={localePrefix || '/'}
+              showText={false}
+              className="justify-self-start"
+            />
+            <BrandLogo
+              to={localePrefix || '/'}
+              showImage={false}
+              className="justify-self-center"
+            />
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label={isArabic ? 'فتح البحث' : 'Open product search'}
+              className="inline-flex size-11 shrink-0 items-center justify-center gap-2 justify-self-end rounded-pill border border-border bg-surface-raised/85 text-xs font-semibold text-text-primary transition-colors hover:border-lime hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:h-11 md:w-auto md:px-4"
+            >
+              <Search className="size-4.5 text-lime" aria-hidden="true" />
+              <span className="hidden md:inline">
+                {isArabic ? 'بحث' : 'Search'}
+              </span>
+            </button>
+          </div>
 
-          <nav
-            aria-label={isArabic ? 'التنقل الرئيسي' : 'Primary navigation'}
-            className="hidden items-center gap-0.5 rounded-pill border border-border bg-surface-raised/85 p-1 shadow-lg shadow-bg/50 backdrop-blur-md lg:flex xl:gap-1.5 xl:p-2"
-          >
-            {navItems.map((item) => {
-              const currentFull = `${location.pathname}${location.search}`;
-              const isActive =
-                item.href === '/' || item.href === '/ar'
-                  ? location.pathname === item.href
-                  : currentFull === item.href ||
-                    (!item.href.includes('?') &&
-                      location.pathname.startsWith(item.href));
-              return (
-                <Link
-                  key={item.href}
-                  to={item.href}
-                  aria-current={isActive ? 'page' : undefined}
-                  onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' })}
-                  className={cn(
-                    'rounded-pill px-2 py-2 text-xs whitespace-nowrap transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:px-4.5 xl:py-2.5 xl:text-body',
-                    item.isBold ? 'font-bold' : 'font-medium',
-                    isActive
-                      ? 'bg-lime font-semibold text-on-lime shadow-sm shadow-lime/25'
-                      : item.isBold
-                        ? 'text-lime hover:bg-surface hover:text-lime-hover'
-                        : 'text-text-secondary hover:bg-surface hover:text-text-primary',
-                    isActive && item.isBold && 'font-bold',
-                  )}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+          {/* Desktop (>= lg): Brand Lockup left, Enlarged Nav Pill center, Search right */}
+          <div className="hidden w-full items-center justify-between gap-2 lg:flex">
+            <BrandLogo to={localePrefix || '/'} className="shrink-0" />
 
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            aria-label={isArabic ? 'فتح البحث' : 'Open product search'}
-            className="inline-flex size-11 shrink-0 items-center justify-center gap-2 rounded-pill border border-border bg-surface-raised/85 text-xs font-semibold text-text-primary transition-colors hover:border-lime hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:h-11 md:w-auto md:px-4 lg:size-11 lg:px-0 xl:h-12 xl:w-auto xl:px-5 xl:text-sm"
-          >
-            <Search className="size-4.5 text-lime xl:size-4" aria-hidden="true" />
-            <span className="hidden md:inline lg:hidden xl:inline">
-              {isArabic ? 'بحث' : 'Search'}
-            </span>
-          </button>
+            <nav
+              aria-label={isArabic ? 'التنقل الرئيسي' : 'Primary navigation'}
+              className="flex items-center gap-0.5 rounded-pill border border-border bg-surface-raised/85 p-1 shadow-lg shadow-bg/50 backdrop-blur-md xl:gap-1.5 xl:p-2"
+            >
+              {navItems.map((item) => {
+                const currentFull = `${location.pathname}${location.search}`;
+                const isActive =
+                  item.href === '/' || item.href === '/ar'
+                    ? location.pathname === item.href
+                    : currentFull === item.href ||
+                      (!item.href.includes('?') &&
+                        location.pathname.startsWith(item.href));
+                return (
+                  <Link
+                    key={item.href}
+                    to={item.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' })}
+                    className={cn(
+                      'rounded-pill px-2 py-2 text-xs whitespace-nowrap transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:px-4.5 xl:py-2.5 xl:text-body',
+                      item.isBold ? 'font-bold' : 'font-medium',
+                      isActive
+                        ? 'bg-lime font-semibold text-on-lime shadow-sm shadow-lime/25'
+                        : item.isBold
+                          ? 'text-lime hover:bg-surface hover:text-lime-hover'
+                          : 'text-text-secondary hover:bg-surface hover:text-text-primary',
+                      isActive && item.isBold && 'font-bold',
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label={isArabic ? 'فتح البحث' : 'Open product search'}
+              className="inline-flex size-11 shrink-0 items-center justify-center gap-2 rounded-pill border border-border bg-surface-raised/85 text-xs font-semibold text-text-primary transition-colors hover:border-lime hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:h-12 xl:w-auto xl:px-5 xl:text-sm"
+            >
+              <Search className="size-4.5 text-lime xl:size-4" aria-hidden="true" />
+              <span className="hidden xl:inline">
+                {isArabic ? 'بحث' : 'Search'}
+              </span>
+            </button>
+          </div>
         </div>
       </header>
 

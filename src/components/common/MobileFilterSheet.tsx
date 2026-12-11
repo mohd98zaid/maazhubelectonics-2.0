@@ -61,7 +61,7 @@ export function MobileFilterSheet({
           <SheetDescription className="text-text-secondary">
             {isArabic
               ? AR_STRINGS.labels.filterCatalogDesc
-              : 'Narrow down products by brand or stock availability.'}
+              : 'Narrow down catalog equipment by brand.'}
           </SheetDescription>
         </SheetHeader>
         <FilterSidebar

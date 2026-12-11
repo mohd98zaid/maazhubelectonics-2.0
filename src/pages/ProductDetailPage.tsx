@@ -125,7 +125,6 @@ function ProductDetailView({ idOrSlug }: { idOrSlug: string }) {
     );
   }
 
-  const isOutOfStock = product.stockStatus === 'Out of Stock';
   const brandSlug = getBrandSlug(product.brand);
   const categorySlug = getCategorySlug(product.category);
   const productMeta = buildProductMeta(product, isArabic);
@@ -225,19 +224,6 @@ function ProductDetailView({ idOrSlug }: { idOrSlug: string }) {
                       : product.category}
                   </Badge>
                 </Link>
-                <Badge
-                  variant={
-                    isOutOfStock
-                      ? 'destructive'
-                      : product.stockStatus === 'Pre Order'
-                        ? 'secondary'
-                        : 'default'
-                  }
-                >
-                  {isArabic
-                    ? AR_STRINGS.stockMap[product.stockStatus]
-                    : product.stockStatus}
-                </Badge>
                 {product.modelNumber ? (
                   <Badge variant="outline">
                     {isArabic ? AR_STRINGS.labels.modelNumber : 'Model'}:{' '}
@@ -284,14 +270,6 @@ function ProductDetailView({ idOrSlug }: { idOrSlug: string }) {
             </div>
 
             <div className="space-y-4 pt-2">
-              {isOutOfStock ? (
-                <p className="rounded-input border border-danger/40 bg-danger/10 px-4 py-3 text-sm font-medium text-danger">
-                  {isArabic
-                    ? 'غير متوفر حالياً. تواصل معنا لطلب التوفير وتأكيد موعد الوصول.'
-                    : 'Currently out of stock. Message our trading desk for restock timelines and sourcing requests.'}
-                </p>
-              ) : null}
-
               <div className="flex items-center justify-between gap-4">
                 <span className="text-sm font-medium text-text-secondary">
                   {isArabic ? 'الكمية المطلوبة' : 'Inquiry Quantity'}
@@ -299,7 +277,6 @@ function ProductDetailView({ idOrSlug }: { idOrSlug: string }) {
                 <QuantityStepper
                   value={quantity}
                   onChange={setQuantity}
-                  disabled={isOutOfStock}
                 />
               </div>
 

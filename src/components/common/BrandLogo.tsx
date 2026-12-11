@@ -5,13 +5,20 @@ import { cn } from '@/lib/utils';
 export interface BrandLogoProps {
   className?: string;
   to?: string;
+  showImage?: boolean;
+  showText?: boolean;
 }
 
 /**
  * Stacked corporate brand lockup:
  * custom icon + "MAAZ HUB / - ELECTRONICS TRADING LLC -" on mobile & desktop.
  */
-export function BrandLogo({ className, to = '/' }: BrandLogoProps) {
+export function BrandLogo({
+  className,
+  to = '/',
+  showImage = true,
+  showText = true,
+}: BrandLogoProps) {
   return (
     <Link
       to={to}
@@ -21,23 +28,27 @@ export function BrandLogo({ className, to = '/' }: BrandLogoProps) {
         className,
       )}
     >
-      <img
-        src="/favicon.jpg"
-        alt={`${siteConfig.shortName} logo`}
-        width={40}
-        height={40}
-        className="h-8 w-auto shrink-0 rounded-sm object-contain sm:h-10"
-      />
-      <div className="flex min-w-0 flex-col items-center text-center leading-none">
-        <span className="whitespace-nowrap text-sm font-extrabold uppercase tracking-[0.16em] text-text-primary sm:text-base sm:tracking-[0.2em]">
-          Maaz <span className="text-lime">Hub</span>
-        </span>
-        <div className="mt-1 flex items-center gap-1.5 text-[8px] font-semibold uppercase tracking-[0.04em] text-text-secondary sm:text-[10px] sm:tracking-[0.14em]">
-          <span className="hidden h-px w-4 shrink-0 bg-text-muted sm:block" aria-hidden="true" />
-          <span className="whitespace-nowrap">Electronics Trading LLC</span>
-          <span className="hidden h-px w-4 shrink-0 bg-text-muted sm:block" aria-hidden="true" />
+      {showImage ? (
+        <img
+          src="/favicon.jpg"
+          alt={`${siteConfig.shortName} logo`}
+          width={40}
+          height={40}
+          className="h-8 w-auto shrink-0 rounded-sm object-contain sm:h-10"
+        />
+      ) : null}
+      {showText ? (
+        <div className="flex min-w-0 flex-col items-center text-center leading-none">
+          <span className="whitespace-nowrap text-sm font-extrabold uppercase tracking-[0.16em] text-text-primary sm:text-base sm:tracking-[0.2em]">
+            Maaz <span className="text-lime">Hub</span>
+          </span>
+          <div className="mt-1 flex items-center gap-1.5 text-[8px] font-semibold uppercase tracking-[0.04em] text-text-secondary sm:text-[10px] sm:tracking-[0.14em]">
+            <span className="hidden h-px w-4 shrink-0 bg-text-muted sm:block" aria-hidden="true" />
+            <span className="whitespace-nowrap">Electronics Trading LLC</span>
+            <span className="hidden h-px w-4 shrink-0 bg-text-muted sm:block" aria-hidden="true" />
+          </div>
         </div>
-      </div>
+      ) : null}
     </Link>
   );
 }
