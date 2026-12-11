@@ -8,16 +8,16 @@ export interface BrandLogoProps {
 }
 
 /**
- * Stacked corporate brand lockup matching the screenshot aesthetic:
- * custom icon + "MAAZ HUB / - ELECTRONICS TRADING LLC - / Est. 2013" on mobile & desktop.
+ * Stacked corporate brand lockup:
+ * custom icon + "MAAZ HUB / - ELECTRONICS TRADING LLC -" on mobile & desktop.
  */
 export function BrandLogo({ className, to = '/' }: BrandLogoProps) {
   return (
     <Link
       to={to}
-      aria-label={`${siteConfig.name} - Est. ${siteConfig.establishedYear}`}
+      aria-label={siteConfig.name}
       className={cn(
-        'inline-flex min-w-0 items-center gap-2 rounded-pill px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-3',
+        'inline-flex min-w-0 items-center gap-1.5 rounded-pill px-0 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-3 sm:px-1',
         className,
       )}
     >
@@ -37,9 +37,6 @@ export function BrandLogo({ className, to = '/' }: BrandLogoProps) {
           <span className="whitespace-nowrap">Electronics Trading LLC</span>
           <span className="hidden h-px w-4 shrink-0 bg-text-muted sm:block" aria-hidden="true" />
         </div>
-        <span className="mt-0.5 text-[9px] font-bold tracking-[0.16em] text-lime sm:text-[10px]">
-          Est. {siteConfig.establishedYear}
-        </span>
       </div>
     </Link>
   );

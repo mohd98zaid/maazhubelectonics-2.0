@@ -312,6 +312,27 @@ export function buildContactJsonLd(path = '/contact'): Record<string, unknown> {
   };
 }
 
+export function buildServiceJsonLd(path = '/service'): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        name: `After-Sales & Repair Service - ${SEO_CONFIG.businessName}`,
+        description:
+          'Submit camera, lens, or gaming hardware repair requests, warranty claims, and after-sales complaints at our Deira, Dubai service desk.',
+        url: buildCanonicalUrl(path),
+      },
+      buildElectronicsStoreSchema(),
+      buildOrganizationSchema(),
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'After-Sales & Repair', path },
+      ]),
+    ],
+  };
+}
+
 export function buildAboutJsonLd(path = '/about'): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',

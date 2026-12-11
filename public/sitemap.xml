@@ -64,6 +64,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://maazhubelectronics.com/contact" />
   </url>
   <url>
+    <loc>https://maazhubelectronics.com/service</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://maazhubelectronics.com/terms</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>

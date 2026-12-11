@@ -67,7 +67,7 @@ export function AboutPage() {
     path: `${pfx}/about`,
     title: isArabic
       ? `من نحن - ${AR_STRINGS.brandName}`
-      : 'About Us (Est. 2013 Dubai Supplier) | Maaz Hub',
+      : 'About Us - Dubai Tech Supplier | Maaz Hub',
     description: isArabic
       ? `تعرف على ${AR_STRINGS.brandName} (منذ 2013) في ديرة دبي لتوريد الكاميرات والعدسات ومعدات الألعاب في الإمارات والخليج.`
       : `Maaz Hub Electronics Trading LLC (since 2013, Deira Dubai): 13+ years supplying verified cameras, lenses & gaming gear across UAE & GCC.`,

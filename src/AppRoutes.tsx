@@ -17,6 +17,7 @@ import { ProductDetailPage } from '@/pages/ProductDetailPage';
 import { ProductsPage } from '@/pages/ProductsPage';
 import { RegionPage } from '@/pages/RegionPage';
 import { ReturnPolicyPage } from '@/pages/ReturnPolicyPage';
+import { ServicePage } from '@/pages/ServicePage';
 import { TermsPage } from '@/pages/TermsPage';
 
 export interface AppRoutesProps {
@@ -46,6 +47,7 @@ export function AppRoutes({ adminElement }: AppRoutesProps) {
       <Route path="/guides/:slug" element={<GuideDetailPage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/contact" element={<ContactPage />} />
+      <Route path="/service" element={<ServicePage />} />
       <Route path="/terms" element={<TermsPage />} />
       <Route path="/returns" element={<ReturnPolicyPage />} />
 

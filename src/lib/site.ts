@@ -47,6 +47,7 @@ export const isPlaceholderWhatsApp =
 export const isDemoMode = isPlaceholderWhatsApp;
 
 export const ADMIN_PATH = '/iamadmin';
+export const SERVICE_PATH = '/service';
 export const PRICE_ON_REQUEST_LABEL = 'Price on request';
 export const PRODUCT_ON_DEMAND_LABEL = 'Product on demand';
 
@@ -84,6 +85,7 @@ export const siteConfig = {
     {
       title: 'Support & Legal',
       links: [
+        { label: 'After-Sales & Repair', href: '/service' },
         { label: 'Contact Us', href: '/contact' },
         { label: 'Request Price List', href: '/contact?topic=price-list' },
         { label: 'Terms of Service', href: '/terms' },

@@ -7,6 +7,7 @@ export type SeoEventName =
   | 'whatsapp_click'
   | 'request_quote'
   | 'contact_form_submit'
+  | 'service_request_submit'
   | 'search_product';
 
 declare global {

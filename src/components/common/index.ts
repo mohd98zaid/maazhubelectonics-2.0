@@ -1,6 +1,7 @@
 export { BrandLogo, type BrandLogoProps } from './BrandLogo';
 export { BrandLogoMark, type BrandLogoMarkProps } from './BrandLogoMark';
 export { BrandMarquee, type BrandMarqueeProps } from './BrandMarquee';
+export { ComboField, type ComboFieldProps } from './ComboField';
 export { EmptyState, type EmptyStateProps } from './EmptyState';
 export { FilterSidebar, type FilterSidebarProps } from './FilterSidebar';
 export {

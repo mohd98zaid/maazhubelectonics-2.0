@@ -142,6 +142,10 @@ async function runTests() {
     await expectHttp('/dubai', 200, [/Deira, Dubai/i]);
     await expectHttp('/uae-gcc', 200, [/UAE &amp; GCC Electronics Supply/i]);
     await expectHttp('/guides/best-mirrorless-cameras-uae', 200, [/"@type":"Article"/i]);
+    await expectHttp('/service', 200, [
+      /After-Sales/i,
+      /<link rel="canonical" href="https:\/\/maazhubelectronics\.com\/service"/i,
+    ]);
 
     // Arabic switcher button & footer link removed from public HTML, and /ar routes redirect 301 -> English
     const homeResForAr = await expectHttp('/', 200);

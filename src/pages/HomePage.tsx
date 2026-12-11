@@ -13,6 +13,7 @@ import {
 import { Link, useLocation } from 'react-router-dom';
 import {
   BrandMarquee,
+  ComboField,
   HeroProductShowcase,
   HeroPromoSlot,
   PageMeta,
@@ -25,6 +26,11 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { SELLER_PROFILE, SELLER_REVIEWS } from '@/data/sellerProfile';
+import {
+  getProductModelOptions,
+  PORTFOLIO_BRAND_OPTIONS,
+  UAE_GCC_LOCATION_OPTIONS,
+} from '@/lib/catalogOptions';
 import {
   AR_STRINGS,
   getArabicProductCopy,
@@ -112,6 +118,25 @@ export function HomePage() {
   });
   const [quoteError, setQuoteError] = useState('');
 
+  const [heroOrderIds, setHeroOrderIds] = useState<string[] | null>(null);
+
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      const eligible = products.filter(
+        (item) => item.stockStatus !== 'Out of Stock',
+      );
+      const pool = eligible.length >= 3 ? [...eligible] : [...products];
+      for (let i = pool.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      setHeroOrderIds(
+        pool.slice(0, Math.min(9, pool.length)).map((item) => item.id),
+      );
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [products]);
+
   const heroItems: HeroShowcaseItem[] = useMemo(() => {
     const isHeroTagged = (item: Product) =>
       item.tags.some((tag) => {
@@ -123,21 +148,27 @@ export function HomePage() {
     const seenIds = new Set<string>();
 
     const addUnique = (item?: Product) => {
-      if (!item || seenIds.has(item.id) || selected.length >= 3) return;
+      if (!item || seenIds.has(item.id)) return;
       seenIds.add(item.id);
       selected.push(item);
     };
 
-    for (const item of products) {
-      if (item.source === 'seller' && isHeroTagged(item)) addUnique(item);
-    }
-    for (const item of products) {
-      if (isHeroTagged(item)) addUnique(item);
-    }
-    addUnique(products.find((item) => item.id === 'mh-cam-sony-a7iv'));
-    addUnique(products.find((item) => item.id === 'mh-lns-sigma-2470'));
-    for (const item of products) {
-      addUnique(item);
+    if (heroOrderIds) {
+      for (const id of heroOrderIds) {
+        addUnique(products.find((item) => item.id === id));
+      }
+    } else {
+      for (const item of products) {
+        if (item.source === 'seller' && isHeroTagged(item)) addUnique(item);
+      }
+      for (const item of products) {
+        if (isHeroTagged(item)) addUnique(item);
+      }
+      addUnique(products.find((item) => item.id === 'mh-cam-sony-a7iv'));
+      addUnique(products.find((item) => item.id === 'mh-lns-sigma-2470'));
+      for (const item of products) {
+        if (selected.length < 6) addUnique(item);
+      }
     }
 
     return selected.map((item) => {
@@ -153,7 +184,7 @@ export function HomePage() {
         href: `${pfx}/products/${getProductSlug(item)}`,
       };
     });
-  }, [products, pfx, isArabic]);
+  }, [products, heroOrderIds, pfx, isArabic]);
 
   const [heroRotation, setHeroRotation] = useState<{
     index: number;
@@ -200,6 +231,16 @@ export function HomePage() {
   const slot2Exiting = getSlotItem(2, heroRotation.prevIndex);
 
   const featuredProducts = products.slice(0, 4);
+  const rfqModelOptions = useMemo(
+    () => getProductModelOptions(products, quoteForm.brand),
+    [products, quoteForm.brand],
+  );
+  const rfqQuantityOptions = [
+    '1 Unit',
+    '2–5 Units',
+    '5–10 Units',
+    '10+ Units (Bulk)',
+  ] as const;
 
   const handleQuoteSubmit = (event: FormEvent) => {
     event.preventDefault();
@@ -716,14 +757,13 @@ export function HomePage() {
                 >
                   {isArabic ? AR_STRINGS.labels.brand : 'Brand'}
                 </label>
-                <Input
+                <ComboField
                   id="rfq-brand"
                   value={quoteForm.brand}
-                  onChange={(e) =>
-                    setQuoteForm({ ...quoteForm, brand: e.target.value })
-                  }
+                  onChange={(brand) => setQuoteForm({ ...quoteForm, brand })}
+                  options={PORTFOLIO_BRAND_OPTIONS}
                   placeholder={
-                    isArabic ? 'مثال: Sony, Canon, Fujifilm' : 'e.g. Sony, Canon, Fujifilm'
+                    isArabic ? 'مثال: Sony, Canon, Fujifilm' : 'Select or type brand'
                   }
                 />
               </div>
@@ -735,16 +775,15 @@ export function HomePage() {
                 >
                   {isArabic ? 'المنتج / الموديل *' : 'Product / Model *'}
                 </label>
-                <Input
+                <ComboField
                   id="rfq-model"
                   value={quoteForm.model}
-                  onChange={(e) =>
-                    setQuoteForm({ ...quoteForm, model: e.target.value })
-                  }
+                  onChange={(model) => setQuoteForm({ ...quoteForm, model })}
+                  options={rfqModelOptions}
                   placeholder={
                     isArabic
                       ? 'مثال: Alpha A7 IV, Osmo Pocket 4'
-                      : 'e.g. Alpha A7 IV, X-T5, PS5 Slim'
+                      : 'Select or type model (e.g. Alpha 7 IV)'
                   }
                 />
               </div>
@@ -756,13 +795,12 @@ export function HomePage() {
                 >
                   {isArabic ? 'الكمية' : 'Quantity'}
                 </label>
-                <Input
+                <ComboField
                   id="rfq-qty"
                   value={quoteForm.quantity}
-                  onChange={(e) =>
-                    setQuoteForm({ ...quoteForm, quantity: e.target.value })
-                  }
-                  placeholder={isArabic ? 'مثال: 5 وحدات' : 'e.g. 5 units'}
+                  onChange={(quantity) => setQuoteForm({ ...quoteForm, quantity })}
+                  options={rfqQuantityOptions}
+                  placeholder={isArabic ? 'مثال: 5 وحدات' : 'Select or type quantity'}
                 />
               </div>
 
@@ -773,13 +811,12 @@ export function HomePage() {
                 >
                   {isArabic ? 'المدينة / الدولة' : 'Location / Country'}
                 </label>
-                <Input
+                <ComboField
                   id="rfq-country"
                   value={quoteForm.country}
-                  onChange={(e) =>
-                    setQuoteForm({ ...quoteForm, country: e.target.value })
-                  }
-                  placeholder={isArabic ? 'دبي، الإمارات' : 'Dubai, UAE'}
+                  onChange={(country) => setQuoteForm({ ...quoteForm, country })}
+                  options={UAE_GCC_LOCATION_OPTIONS}
+                  placeholder={isArabic ? 'دبي، الإمارات' : 'Select or type city / country'}
                 />
               </div>
             </div>

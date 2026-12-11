@@ -112,6 +112,14 @@ export function getIndexableRoutes(
       kind: 'static',
     },
     {
+      path: '/service',
+      changefreq: 'monthly',
+      priority: '0.80',
+      lastmod: DEFAULT_LASTMOD,
+      includeArabicAlternate: false,
+      kind: 'static',
+    },
+    {
       path: '/terms',
       changefreq: 'yearly',
       priority: '0.40',

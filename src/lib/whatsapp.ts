@@ -26,6 +26,24 @@ export interface WholesaleQuoteInput {
   notes?: string;
 }
 
+export interface ServiceRequestInput {
+  ticketId: string;
+  name: string;
+  phone: string;
+  email?: string;
+  location: string;
+  serviceType: string;
+  category: string;
+  brand: string;
+  productName: string;
+  serialNumber?: string;
+  purchaseDate: string;
+  purchasedFrom: string;
+  invoiceRef?: string;
+  serviceMethod: string;
+  issueDescription: string;
+}
+
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${SELLER_WHATSAPP}?text=${encodeURIComponent(message)}`;
 }
@@ -46,18 +64,27 @@ export function openWhatsAppMessage(
   return { url, opened: Boolean(popup), demoMode: false };
 }
 
+const WA_DIVIDER = '----------------------------------------';
+
 export function buildProductWhatsAppMessage(
   product: Product,
   quantity = 1,
 ): string {
   const safeQty = Math.max(1, quantity);
   return [
-    `Quote Inquiry - ${siteConfig.name}`,
-    `Product: ${product.name} (${product.brand})`,
-    `Inquiry Qty: ${safeQty}`,
-    `Pricing: ${PRICE_ON_REQUEST_LABEL}`,
-    `Availability: ${product.stockStatus}`,
-    `URL: ${siteConfig.siteUrl}/products/${getProductSlug(product)}`,
+    '*PRODUCT QUOTE INQUIRY*',
+    `*${siteConfig.name}*`,
+    WA_DIVIDER,
+    `• *Product:* ${product.name}`,
+    `• *Brand:* ${product.brand}`,
+    `• *Quantity:* ${safeQty}`,
+    `• *Availability:* ${product.stockStatus}`,
+    `• *Pricing:* ${PRICE_ON_REQUEST_LABEL}`,
+    WA_DIVIDER,
+    '*Product Link:*',
+    `${siteConfig.siteUrl}/products/${getProductSlug(product)}`,
+    '',
+    '_Please share live pricing, availability & UAE/GCC delivery timeline._',
   ].join('\n');
 }
 
@@ -77,15 +104,24 @@ export function openQuoteRequestWhatsApp(quote: WholesaleQuoteInput) {
     country: quote.country,
   });
   const message = [
-    `${requestType} - ${siteConfig.name}`,
-    `Name: ${quote.name}`,
-    `Company: ${quote.company}`,
-    `Country: ${quote.country}`,
-    `Brand / Line: ${quote.brand}`,
-    `Model / SKU: ${quote.model}`,
-    `Quantity: ${quote.quantity}`,
-    `Pricing: ${PRICE_ON_REQUEST_LABEL}`,
-    `Notes: ${quote.notes?.trim() ? quote.notes.trim() : 'None'}`,
+    `*${requestType.toUpperCase()}*`,
+    `*${siteConfig.name}*`,
+    WA_DIVIDER,
+    '*Customer Details*',
+    `• *Name:* ${quote.name}`,
+    `• *Company / Studio:* ${quote.company.trim() || 'Individual Buyer'}`,
+    `• *Location:* ${quote.country}`,
+    '',
+    '*Hardware Requested*',
+    `• *Brand / Line:* ${quote.brand.trim() || 'Any'}`,
+    `• *Model / SKU:* \`${quote.model}\``,
+    `• *Quantity:* ${quote.quantity.trim() || '1'}`,
+    `• *Pricing:* ${PRICE_ON_REQUEST_LABEL}`,
+    '',
+    '*Additional Notes*',
+    quote.notes?.trim() ? quote.notes.trim() : 'None',
+    WA_DIVIDER,
+    `_Sent via ${siteConfig.domain}_`,
   ].join('\n');
   return openWhatsAppMessage(message, {
     context: 'rfq_form',
@@ -94,9 +130,18 @@ export function openQuoteRequestWhatsApp(quote: WholesaleQuoteInput) {
 }
 
 export function openProductOnDemandWhatsApp(requestedModel?: string) {
-  const message = requestedModel?.trim()
-    ? `Hi ${siteConfig.name} team, I would like to source "${requestedModel.trim()}" (${PRODUCT_ON_DEMAND_LABEL} / ${PRICE_ON_REQUEST_LABEL}).`
-    : `Hi ${siteConfig.name} team, I am looking to source a custom model (${PRODUCT_ON_DEMAND_LABEL} / ${PRICE_ON_REQUEST_LABEL}).`;
+  const hasModel = Boolean(requestedModel?.trim());
+  const message = [
+    `*${PRODUCT_ON_DEMAND_LABEL.toUpperCase()} REQUEST*`,
+    `*${siteConfig.name}*`,
+    WA_DIVIDER,
+    ...(hasModel
+      ? [`• *Requested Model:* \`${requestedModel!.trim()}\``]
+      : ['• *Requested Model:* Custom Sourcing Inquiry']),
+    `• *Inquiry Type:* ${PRODUCT_ON_DEMAND_LABEL} (${PRICE_ON_REQUEST_LABEL})`,
+    '',
+    '_Please confirm sourcing availability, lead time & UAE/GCC quote._',
+  ].join('\n');
   return openWhatsAppMessage(message, {
     context: 'product_on_demand',
     item: requestedModel?.trim() || 'custom',
@@ -104,11 +149,60 @@ export function openProductOnDemandWhatsApp(requestedModel?: string) {
 }
 
 export function openGeneralWhatsApp(topic?: string) {
-  const message = topic
-    ? `Hi ${siteConfig.name} team, I would like a quote / information regarding ${topic}.`
-    : `Hi ${siteConfig.name} team, I would like to request pricing and stock availability.`;
+  const message = [
+    '*SALES & AVAILABILITY INQUIRY*',
+    `*${siteConfig.name}*`,
+    WA_DIVIDER,
+    ...(topic ? [`• *Topic:* ${topic}`] : ['• *Topic:* Live Stock & Price Inquiry']),
+    '',
+    `_Hi ${siteConfig.shortName} team, please share availability and pricing details._`,
+  ].join('\n');
   return openWhatsAppMessage(message, {
     context: 'general_inquiry',
     item: topic,
+  });
+}
+
+export function buildServiceTicketSummary(input: ServiceRequestInput): string {
+  return [
+    '*AFTER-SALES & REPAIR SERVICE TICKET*',
+    `*${siteConfig.name}*`,
+    WA_DIVIDER,
+    `• *Ticket Ref:* \`${input.ticketId}\``,
+    `• *Request Type:* ${input.serviceType}`,
+    `• *Service Handover:* ${input.serviceMethod}`,
+    '',
+    '*Customer Details*',
+    `• *Name:* ${input.name}`,
+    `• *Phone / WhatsApp:* ${input.phone}`,
+    `• *Email:* ${input.email?.trim() || 'Not provided'}`,
+    `• *Location:* ${input.location}`,
+    '',
+    '*Product & Purchase Info*',
+    `• *Category:* ${input.category}`,
+    `• *Brand:* ${input.brand}`,
+    `• *Product / Model:* ${input.productName}`,
+    `• *Serial Number:* \`${input.serialNumber?.trim() || 'Not provided'}\``,
+    `• *Date of Purchase:* ${input.purchaseDate}`,
+    `• *Purchased From:* ${input.purchasedFrom}`,
+    `• *Invoice / Order Ref:* \`${input.invoiceRef?.trim() || 'Not provided'}\``,
+    '',
+    '*Issue / Complaint Description*',
+    input.issueDescription,
+    WA_DIVIDER,
+    `_Submitted via ${siteConfig.domain}/service_`,
+  ].join('\n');
+}
+
+export function openServiceRequestWhatsApp(input: ServiceRequestInput) {
+  trackSeoEvent('service_request_submit', {
+    request_type: input.serviceType,
+    category: input.category,
+    brand: input.brand,
+  });
+  const summary = buildServiceTicketSummary(input);
+  return openWhatsAppMessage(summary, {
+    context: 'after_sales_service',
+    item: `${input.brand} ${input.productName}`,
   });
 }
