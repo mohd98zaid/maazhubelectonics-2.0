@@ -94,6 +94,23 @@ const PARTNER_GROUPS_AR = [
   'الشركات في الإمارات والخليج',
 ] as const;
 
+const NON_GADGET_HOME_PATTERN =
+  /battery|cr2032|film|paper|strap|blimp|drive|spider-man/i;
+const FLAGSHIP_GADGET_PATTERN =
+  /mic|recorder|weebill|gimbal|controller|monitor/i;
+
+function isHomeShowcaseProduct(item: Product): boolean {
+  if (NON_GADGET_HOME_PATTERN.test(`${item.name} ${item.slug ?? ''}`)) {
+    return false;
+  }
+  return (
+    item.category === 'Cameras' ||
+    item.category === 'Lenses' ||
+    item.category === 'Consoles' ||
+    FLAGSHIP_GADGET_PATTERN.test(item.name)
+  );
+}
+
 /**
  * Simple corporate-clean B2B showcase homepage for Maaz Hub Electronics Trading LLC
  * with About Us section, Featured Catalog ("Price on request"), and Wholesale Quote Request.
@@ -122,9 +139,7 @@ export function HomePage() {
 
   useEffect(() => {
     const raf = window.requestAnimationFrame(() => {
-      const eligible = products.filter(
-        (item) => item.stockStatus !== 'Out of Stock',
-      );
+      const eligible = products.filter(isHomeShowcaseProduct);
       const pool = eligible.length >= 3 ? [...eligible] : [...products];
       for (let i = pool.length - 1; i > 0; i -= 1) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -342,17 +357,20 @@ export function HomePage() {
               <div className="animate-hero-reveal animate-hero-delay-2 grid grid-cols-2 gap-2.5 pt-1 md:flex md:flex-wrap md:gap-3">
                 <Button
                   asChild
-                  className="w-full px-2.5 text-sm md:w-auto md:px-5"
+                  className="w-full gap-1.5 px-2.5 text-xs sm:gap-2 sm:px-5 sm:text-sm md:w-auto"
                 >
                   <Link to={`${pfx}/products`}>
                     {isArabic ? AR_STRINGS.labels.exploreCatalog : 'Explore Catalog'}
-                    <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
+                    <ArrowRight
+                      className="size-3.5 shrink-0 sm:size-4 rtl:rotate-180"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </Button>
                 <Button
                   type="button"
                   variant="outline"
-                  className="w-full px-2.5 text-sm md:hidden"
+                  className="w-full px-2.5 text-xs sm:px-5 sm:text-sm md:hidden"
                   onClick={() => {
                     const el = document.getElementById('quote-request');
                     el?.scrollIntoView({ behavior: 'smooth' });
@@ -453,6 +471,15 @@ export function HomePage() {
                 priority={index === 0}
                 showQuickView
                 onQuickView={setQuickViewProduct}
+                className={
+                  index === 0
+                    ? 'animate-card-reveal animate-stagger-0'
+                    : index === 1
+                      ? 'animate-card-reveal animate-stagger-1'
+                      : index === 2
+                        ? 'animate-card-reveal animate-stagger-2'
+                        : 'animate-card-reveal animate-stagger-3'
+                }
               />
             ))}
           </div>

@@ -42,7 +42,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        'group flex flex-col justify-between rounded-card border border-border bg-surface p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-lime/50 hover:shadow-lg hover:shadow-bg/60 sm:p-4',
+        'group flex flex-col justify-between rounded-card border border-border bg-surface p-3 transition-all duration-200 hover:-translate-y-1 hover:border-lime/60 hover:shadow-xl hover:shadow-bg/70 active:scale-[0.985] sm:p-4',
         className,
       )}
     >

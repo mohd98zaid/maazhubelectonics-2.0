@@ -7,6 +7,7 @@ export interface BrandLogoProps {
   to?: string;
   showImage?: boolean;
   showText?: boolean;
+  compact?: boolean;
 }
 
 /**
@@ -18,13 +19,15 @@ export function BrandLogo({
   to = '/',
   showImage = true,
   showText = true,
+  compact = false,
 }: BrandLogoProps) {
   return (
     <Link
       to={to}
       aria-label={siteConfig.name}
       className={cn(
-        'inline-flex min-w-0 items-center gap-1.5 rounded-pill px-0 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-3 sm:px-1',
+        'inline-flex min-w-0 items-center gap-1.5 rounded-pill px-0 py-0.5 transition-transform duration-300 ease-out will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-3 sm:px-1',
+        compact && 'scale-[0.9]',
         className,
       )}
     >
@@ -34,7 +37,7 @@ export function BrandLogo({
           alt={`${siteConfig.shortName} logo`}
           width={40}
           height={40}
-          className="h-8 w-auto shrink-0 rounded-sm object-contain sm:h-10"
+          className="h-8 w-auto shrink-0 rounded-sm object-contain sm:h-9"
         />
       ) : null}
       {showText ? (
